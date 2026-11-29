@@ -4,7 +4,7 @@ import type { NextRequest } from "next/server";
 const DIAGNOSTIC_PATH = "/freedom-by-design";
 
 /**
- * diagnostic.theelevatedleader.com serves the Freedom By Design Diagnostic.
+ * diagnostic.theelevatedleader.com.au serves the Freedom By Design Diagnostic.
  * Its paths map onto /freedom-by-design, so "/" on the subdomain is the landing page.
  * Locally, test with http://diagnostic.localhost:3000.
  */
