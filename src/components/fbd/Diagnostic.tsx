@@ -46,7 +46,7 @@ export const btnSecondary = btn + " border border-[rgba(6,7,8,0.6)] text-obsidia
 // On phones, Back and Continue stay pinned to the bottom of the screen so Continue
 // is always in reach. On larger screens the bar sits in the page as normal.
 const actionBar =
-  "sticky bottom-0 z-10 -mx-6 mt-10 flex justify-between gap-3 border-t border-warm-stone bg-ivory px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:static md:mx-0 md:border-0 md:bg-transparent md:p-0";
+  "sticky bottom-0 z-10 -mx-6 mt-6 flex justify-between gap-3 border-t border-warm-stone bg-ivory px-6 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:static md:mx-0 md:mt-10 md:border-0 md:bg-transparent md:p-0";
 const barButton = " flex-1 md:flex-none";
 
 export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | null; placesFull: boolean }) {
@@ -102,7 +102,9 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
 
   if (!loaded) return <div className="min-h-[60vh]" />;
 
-  const h1 = "font-heading text-[clamp(28px,3.4vw,40px)] leading-[1.18] text-obsidian outline-none";
+  // Phones: a smaller statement so it, all four answers and the action bar fit on one screen.
+  const h1 =
+    "font-heading text-[22px] leading-[1.3] text-obsidian outline-none md:text-[clamp(28px,3.4vw,40px)] md:leading-[1.18]";
 
   if (s.view === "landing") {
     return (
@@ -200,7 +202,7 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
           <span>{COPY.statements.period}</span>
         </div>
         <div
-          className="mb-10 mt-3 h-[3px] bg-warm-stone"
+          className="mb-5 mt-3 h-[3px] bg-warm-stone md:mb-10"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={DISPLAY_ORDER.length}
@@ -221,7 +223,7 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
               {STATEMENTS[id]}
             </h1>
           </legend>
-          <div className="mt-8 grid gap-3">
+          <div className="mt-5 grid gap-2 md:mt-8 md:gap-3">
             {SCALE.map((label, i) => (
               <Choice
                 key={label}
@@ -363,7 +365,7 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
 }
 
 function Column({ children }: { children: React.ReactNode }) {
-  return <div className="fbd-enter mx-auto max-w-[760px] px-6 py-14 md:py-20">{children}</div>;
+  return <div className="fbd-enter mx-auto max-w-[760px] px-6 pb-10 pt-6 md:py-20">{children}</div>;
 }
 
 function Question({
@@ -384,13 +386,13 @@ function Question({
   return (
     <fieldset>
       <legend className="contents">
-        <span className="mb-5 block text-xs font-semibold uppercase tracking-[0.2em] text-bronze">{eyebrow}</span>
+        <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.2em] text-bronze md:mb-5">{eyebrow}</span>
         <h1 ref={headingRef} tabIndex={-1} className={h1}>
           {question}
         </h1>
       </legend>
-      <p className="mt-4 text-[15px] text-slate">{hint}</p>
-      <div className="mt-8 grid gap-3">{children}</div>
+      <p className="mt-3 text-[14px] text-slate md:mt-4 md:text-[15px]">{hint}</p>
+      <div className="mt-5 grid gap-2 md:mt-8 md:gap-3">{children}</div>
     </fieldset>
   );
 }
@@ -415,7 +417,7 @@ function Choice({
   return (
     <label
       className={cn(
-        "flex cursor-pointer items-start gap-4 border px-5 py-4 leading-[1.55] transition-colors duration-150",
+        "flex cursor-pointer items-start gap-3 border px-4 py-3 leading-[1.5] transition-colors duration-150 md:gap-4 md:px-5 md:py-4 md:leading-[1.55]",
         checked ? "border-rosewood bg-white shadow-[inset_0_0_0_1px_#7b4444]" : "border-[rgba(50,56,71,0.3)] hover:bg-[rgba(255,255,255,0.7)]",
         disabled && "cursor-not-allowed opacity-50",
       )}

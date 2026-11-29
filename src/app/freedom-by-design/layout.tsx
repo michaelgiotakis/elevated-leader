@@ -13,8 +13,8 @@ export default function DiagnosticLayout({ children }: { children: React.ReactNo
   return (
     <>
       <header className="fbd-chrome border-b border-warm-stone bg-ivory">
-        <div className="mx-auto flex h-20 max-w-[1280px] items-center justify-between gap-6 px-6 md:px-10">
-          <span className="font-heading text-xl tracking-tight text-obsidian">The Elevated Leader</span>
+        <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-6 px-6 md:h-20 md:px-10">
+          <span className="font-heading text-lg tracking-tight text-obsidian md:text-xl">The Elevated Leader</span>
           <span className="hidden text-[11px] font-medium uppercase tracking-[0.2em] text-rosewood sm:inline">
             Freedom By Design Diagnostic
           </span>
