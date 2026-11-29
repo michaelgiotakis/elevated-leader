@@ -213,8 +213,12 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
         </div>
         {s.idx === 0 && (
           <>
-            <p className="mb-4 max-w-[64ch] leading-[1.75] text-slate">{COPY.statements.intro}</p>
-            <p className="mb-10 max-w-[64ch] border-l-2 border-rosewood py-1 pl-5 italic leading-[1.75] text-slate">{COPY.statements.note}</p>
+            <p className="mb-3 max-w-[64ch] text-[13.5px] leading-[1.55] text-slate md:mb-4 md:text-base md:leading-[1.75]">
+              {COPY.statements.intro}
+            </p>
+            <p className="mb-5 max-w-[64ch] border-l-2 border-rosewood py-0.5 pl-4 text-[13.5px] italic leading-[1.55] text-slate md:mb-10 md:py-1 md:pl-5 md:text-base md:leading-[1.75]">
+              {COPY.statements.note}
+            </p>
           </>
         )}
         <fieldset>
@@ -417,7 +421,7 @@ function Choice({
   return (
     <label
       className={cn(
-        "flex cursor-pointer items-start gap-3 border px-4 py-3 leading-[1.5] transition-colors duration-150 md:gap-4 md:px-5 md:py-4 md:leading-[1.55]",
+        "flex cursor-pointer items-start gap-3 border px-4 py-2.5 text-[15px] leading-[1.45] transition-colors duration-150 md:gap-4 md:px-5 md:py-4 md:text-base md:leading-[1.55]",
         checked ? "border-rosewood bg-white shadow-[inset_0_0_0_1px_#7b4444]" : "border-[rgba(50,56,71,0.3)] hover:bg-[rgba(255,255,255,0.7)]",
         disabled && "cursor-not-allowed opacity-50",
       )}
@@ -432,7 +436,7 @@ function Choice({
       />
       <span>
         {children}
-        {description && <small className="mt-1 block text-[14px] text-slate">{description}</small>}
+        {description && <small className="mt-0.5 block text-[13px] leading-[1.45] text-slate md:mt-1 md:text-[14px]">{description}</small>}
       </span>
     </label>
   );
