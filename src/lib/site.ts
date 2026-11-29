@@ -1,6 +1,6 @@
 export const SITE_NAME = "The Elevated Leader";
 export const SITE_TAGLINE = "Lead a business that runs itself.";
-export const SITE_URL = "https://theelevatedleader.com";
+export const SITE_URL = "https://theelevatedleader.com.au";
 
 export interface NavDropdownModule {
   label: string;
