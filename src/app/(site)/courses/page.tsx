@@ -41,7 +41,7 @@ export default function CoursesPage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-5">
-                <Button href={CTA_LINKS.diagnostic} variant="primary" external>
+                <Button href={CTA_LINKS.diagnostic} variant="primary">
                   Take the Diagnostic
                 </Button>
               </div>
@@ -119,7 +119,7 @@ export default function CoursesPage() {
             <p className="font-sans text-sm text-obsidian/50">
               Not sure where to start?{" "}
               <Link
-                href="/diagnostic"
+                href={CTA_LINKS.diagnostic}
                 className="text-bronze font-medium underline underline-offset-2 decoration-1 hover:text-obsidian transition-colors duration-150"
               >
                 Take the diagnostic first →

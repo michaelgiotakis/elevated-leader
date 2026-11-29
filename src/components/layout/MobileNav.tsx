@@ -33,8 +33,6 @@ export function MobileNav() {
       {/* Compact utility CTA */}
       <a
         href={CTA_LINKS.diagnostic}
-        target="_blank"
-        rel="noopener noreferrer"
         className="font-sans text-[10px] font-semibold tracking-widest uppercase bg-bronze text-ivory rounded px-3 py-1.5 hover:bg-rosewood transition-colors duration-200"
       >
         Diagnostic
@@ -164,8 +162,6 @@ export function MobileNav() {
           <div className="px-6 py-8 border-t border-warm-stone shrink-0">
             <a
               href={CTA_LINKS.diagnostic}
-              target="_blank"
-              rel="noopener noreferrer"
               onClick={closeAll}
               className="block w-full font-sans text-sm font-semibold tracking-widest uppercase bg-bronze text-ivory hover:bg-rosewood transition-colors duration-200 text-center py-5"
             >

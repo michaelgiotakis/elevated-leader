@@ -118,7 +118,7 @@ export default function StreamlineYourStructurePage() {
                 <Button href="/courses" variant="primary">
                   Choose Structure Modules
                 </Button>
-                <Button href={CTA_LINKS.diagnostic} variant="ghost" external>
+                <Button href={CTA_LINKS.diagnostic} variant="ghost">
                   Take the Diagnostic
                 </Button>
               </div>
@@ -407,7 +407,7 @@ export default function StreamlineYourStructurePage() {
         primaryLabel="Choose Structure Modules"
         primaryHref="/courses"
         secondaryLabel="Take the Diagnostic"
-        secondaryHref="/diagnostic"
+        secondaryHref={CTA_LINKS.diagnostic}
       />
     </>
   );

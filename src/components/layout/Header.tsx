@@ -134,7 +134,7 @@ export function Header() {
           </nav>
 
           <div className="hidden md:block">
-            <Button href={CTA_LINKS.diagnostic} variant="primary" external>
+            <Button href={CTA_LINKS.diagnostic} variant="primary">
               Take the Diagnostic
             </Button>
           </div>

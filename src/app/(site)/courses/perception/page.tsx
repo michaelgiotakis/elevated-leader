@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
+import { CTA_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "PERCEPTION — The Evolution Model | Elevate Your Self | The Elevated Leader",
@@ -705,7 +706,7 @@ export default function PerceptionPage() {
             </div>
 
             <Link
-              href="/diagnostic"
+              href={CTA_LINKS.diagnostic}
               className="font-sans text-sm text-ivory/35 hover:text-ivory/60 transition-colors duration-150 underline underline-offset-4 decoration-1"
             >
               Not sure where to start? Take the Diagnostic →

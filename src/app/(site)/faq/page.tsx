@@ -32,7 +32,6 @@ export default function FAQPage() {
         subheading="Start with the diagnostic — it will point you in the right direction."
         primaryLabel="Take the Diagnostic"
         primaryHref={CTA_LINKS.diagnostic}
-        primaryExternal
       />
     </>
   );

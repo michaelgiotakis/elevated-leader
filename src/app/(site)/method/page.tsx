@@ -159,7 +159,7 @@ export default function MethodPage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-5">
-                <Button href={CTA_LINKS.diagnostic} variant="primary" external>
+                <Button href={CTA_LINKS.diagnostic} variant="primary">
                   Take the Diagnostic
                 </Button>
                 <Button href="/courses" variant="ghost">
@@ -577,7 +577,7 @@ export default function MethodPage() {
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-              <Button href={CTA_LINKS.diagnostic} variant="primary" external>
+              <Button href={CTA_LINKS.diagnostic} variant="primary">
                 Take the Diagnostic
               </Button>
               <Link
@@ -665,7 +665,6 @@ export default function MethodPage() {
         subheading="Lead with clarity. Scale with structure. Operate with leverage."
         primaryLabel="Take the Diagnostic"
         primaryHref={CTA_LINKS.diagnostic}
-        primaryExternal
         secondaryLabel="Explore Courses"
         secondaryHref="/courses"
       />

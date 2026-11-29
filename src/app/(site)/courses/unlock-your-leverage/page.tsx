@@ -118,7 +118,7 @@ export default function UnlockYourLeveragePage() {
                 <Button href="/courses" variant="primary">
                   Choose Leverage Modules
                 </Button>
-                <Button href={CTA_LINKS.diagnostic} variant="ghost" external>
+                <Button href={CTA_LINKS.diagnostic} variant="ghost">
                   Take the Diagnostic
                 </Button>
               </div>
@@ -409,7 +409,7 @@ export default function UnlockYourLeveragePage() {
         primaryLabel="Choose Leverage Modules"
         primaryHref="/courses"
         secondaryLabel="Take the Diagnostic"
-        secondaryHref="/diagnostic"
+        secondaryHref={CTA_LINKS.diagnostic}
       />
     </>
   );

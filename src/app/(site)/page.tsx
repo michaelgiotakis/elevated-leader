@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { Section } from "@/components/ui/Section";
+import { CTA_LINKS } from "@/lib/site";
 
 // ─── Placeholder data ────────────────────────────────────────────────────────
 
@@ -156,7 +157,7 @@ export default function HomePage() {
                 done with generic advice and ready for clear, grounded direction.
               </p>
               <div className="flex flex-col sm:flex-row gap-5 mb-10">
-                <Button href="/diagnostic" variant="primary">
+                <Button href={CTA_LINKS.diagnostic} variant="primary">
                   Take the Diagnostic
                 </Button>
                 <Button href="/method" variant="ghost">
@@ -458,7 +459,7 @@ export default function HomePage() {
             <p className="font-sans text-base md:text-lg font-semibold text-obsidian mb-8 leading-snug">
               Start with the diagnostic. Then build what actually matters.
             </p>
-            <Button href="/diagnostic" variant="primary">
+            <Button href={CTA_LINKS.diagnostic} variant="primary">
               Take the Diagnostic
             </Button>
           </div>
@@ -595,7 +596,7 @@ export default function HomePage() {
             <Button href="/courses" variant="primary">
               Explore the Full System
             </Button>
-            <Button href="/diagnostic" variant="secondary">
+            <Button href={CTA_LINKS.diagnostic} variant="secondary">
               Take the Diagnostic
             </Button>
           </div>
@@ -712,7 +713,7 @@ export default function HomePage() {
             <Button href="/courses" variant="primary">
               Explore the System
             </Button>
-            <Button href="/diagnostic" variant="ghost">
+            <Button href={CTA_LINKS.diagnostic} variant="ghost">
               Take the Diagnostic
             </Button>
           </div>
@@ -934,7 +935,7 @@ export default function HomePage() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-start gap-5 mb-10">
-              <Button href="/diagnostic" variant="primary">
+              <Button href={CTA_LINKS.diagnostic} variant="primary">
                 Take the Diagnostic
               </Button>
               <Button href="/courses" variant="ghost">

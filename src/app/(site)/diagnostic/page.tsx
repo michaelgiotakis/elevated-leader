@@ -173,7 +173,7 @@ export default function DiagnosticPage() {
 
               {/* CTA */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-10">
-                <Button href={CTA_LINKS.diagnostic} variant="primary" external>
+                <Button href={CTA_LINKS.diagnostic} variant="primary">
                   Start The Diagnostic
                 </Button>
                 <p className="font-sans text-sm text-ivory/40 leading-tight">
@@ -562,7 +562,7 @@ export default function DiagnosticPage() {
               The full diagnostic experience is being finalised. In the
               meantime, take the diagnostic directly.
             </p>
-            <Button href={CTA_LINKS.diagnostic} variant="primary" external>
+            <Button href={CTA_LINKS.diagnostic} variant="primary">
               Start The Diagnostic
             </Button>
           </div>
@@ -586,7 +586,7 @@ export default function DiagnosticPage() {
               precisely identified.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button href={CTA_LINKS.diagnostic} variant="primary" external>
+              <Button href={CTA_LINKS.diagnostic} variant="primary">
                 Start The Diagnostic
               </Button>
               <Button href="/method" variant="ghost">

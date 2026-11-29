@@ -68,7 +68,7 @@ export const FOOTER_LINKS = [
 ] as const;
 
 export const CTA_LINKS = {
-  diagnostic: "https://scoreapp.com/placeholder", // TODO: replace with live ScoreApp URL
+  diagnostic: "https://diagnostic.theelevatedleader.com.au",
   flagship: "/flagship",
   checkout: "https://buy.stripe.com/placeholder", // TODO: replace with live Stripe payment URL
 } as const;
