@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { Results as ResultsData } from "@/lib/fbd/engine";
 import { AREA_BANDS, COPY } from "@/lib/fbd/content";
 import { cn } from "@/lib/utils";
@@ -36,13 +37,16 @@ export function Results({
   results: r,
   placesFull,
   onBook,
+  onRetake,
   headingRef,
 }: {
   results: ResultsData;
   placesFull: boolean;
   onBook: () => void;
+  onRetake: () => void;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
 }) {
+  const [confirmRetake, setConfirmRetake] = useState(false);
   return (
     <article className="fbd-enter mx-auto max-w-[800px] px-6 py-14 md:py-20">
       <h1 ref={headingRef} tabIndex={-1} className="font-heading text-[clamp(32px,4vw,48px)] leading-[1.15] text-obsidian outline-none">
@@ -165,13 +169,47 @@ export function Results({
           </div>
         ))}
       </details>
-      <button
-        type="button"
-        onClick={() => window.print()}
-        className={cn(btn, "fbd-no-print mt-6 border border-[rgba(6,7,8,0.6)] text-obsidian hover:bg-obsidian hover:text-ivory")}
-      >
-        Download or print your results
-      </button>
+      <div className="fbd-no-print mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className={cn(btn, "border border-[rgba(6,7,8,0.6)] text-obsidian hover:bg-obsidian hover:text-ivory")}
+        >
+          Download or print your results
+        </button>
+        {!confirmRetake && (
+          <button
+            type="button"
+            onClick={() => setConfirmRetake(true)}
+            className="cursor-pointer py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-rosewood underline-offset-4 hover:underline"
+          >
+            Retake the diagnostic
+          </button>
+        )}
+      </div>
+      {confirmRetake && (
+        <div className="fbd-no-print mt-6 border-l-2 border-rosewood py-1 pl-5" role="group" aria-label="Retake the diagnostic">
+          <p className="mb-4 max-w-[60ch] text-[15px] leading-[1.7] text-slate">
+            Starting again clears these results from this browser. If you&apos;d like to keep them, download or print them first.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={onRetake}
+              className={cn(btn, "bg-[#A07848] text-ivory hover:bg-[#8B6035]")}
+            >
+              Start again
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmRetake(false)}
+              className={cn(btn, "border border-[rgba(6,7,8,0.6)] text-obsidian hover:bg-obsidian hover:text-ivory")}
+            >
+              Keep my results
+            </button>
+          </div>
+        </div>
+      )}
     </article>
   );
 }

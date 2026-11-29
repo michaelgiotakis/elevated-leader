@@ -141,7 +141,15 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
   }
 
   if (s.view === "results" && results) {
-    return <Results results={results} placesFull={placesFull} onBook={() => go("book")} headingRef={headingRef} />;
+    return (
+      <Results
+        results={results}
+        placesFull={placesFull}
+        onBook={() => go("book")}
+        onRetake={() => setS({ ...initial, view: "c01" })}
+        headingRef={headingRef}
+      />
+    );
   }
 
   if (s.view === "book") {
