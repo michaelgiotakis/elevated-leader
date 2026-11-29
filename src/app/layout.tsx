@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Montserrat } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -36,9 +34,7 @@ export default function RootLayout({
       className={`${playfair.variable} ${montserrat.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-ivory text-obsidian font-sans antialiased">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );
