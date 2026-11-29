@@ -43,6 +43,12 @@ export const btn =
 export const btnPrimary = btn + " bg-[#A07848] text-ivory hover:bg-[#8B6035] disabled:hover:bg-[#A07848]";
 export const btnSecondary = btn + " border border-[rgba(6,7,8,0.6)] text-obsidian hover:bg-obsidian hover:text-ivory";
 
+// On phones, Back and Continue stay pinned to the bottom of the screen so Continue
+// is always in reach. On larger screens the bar sits in the page as normal.
+const actionBar =
+  "sticky bottom-0 z-10 -mx-6 mt-10 flex justify-between gap-3 border-t border-warm-stone bg-ivory px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:static md:mx-0 md:border-0 md:bg-transparent md:p-0";
+const barButton = " flex-1 md:flex-none";
+
 export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | null; placesFull: boolean }) {
   const [s, setS] = useState<State>(initial);
   const [loaded, setLoaded] = useState(false);
@@ -327,11 +333,11 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
               A few answers are missing. Go back to complete them, and your results will be ready.
             </p>
           )}
-          <nav className="mt-10 flex flex-wrap justify-between gap-3">
-            <button type="button" className={btnSecondary} onClick={() => go("c04")}>
+          <nav className={actionBar}>
+            <button type="button" className={btnSecondary + barButton} onClick={() => go("c04")}>
               {COPY.email.back}
             </button>
-            <button type="submit" className={btnPrimary} disabled={!complete}>
+            <button type="submit" className={btnPrimary + barButton} disabled={!complete}>
               {COPY.email.submit}
             </button>
           </nav>
@@ -344,11 +350,11 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
   return (
     <Column>
       {body}
-      <nav className="mt-10 flex flex-wrap justify-between gap-3">
-        <button type="button" className={btnSecondary} onClick={onBack}>
+      <nav className={actionBar}>
+        <button type="button" className={btnSecondary + barButton} onClick={onBack}>
           Back
         </button>
-        <button type="button" className={btnPrimary} disabled={!canContinue} onClick={onNext}>
+        <button type="button" className={btnPrimary + barButton} disabled={!canContinue} onClick={onNext}>
           Continue
         </button>
       </nav>
