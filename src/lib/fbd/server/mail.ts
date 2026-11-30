@@ -3,7 +3,7 @@ import { Resend } from "resend";
 import { buildEmail, type EmailKind } from "../emails";
 import { db, links, resultsFromRow, type DiagnosticRow } from "./db";
 
-export const FROM = process.env.FBD_EMAIL_FROM ?? "Sam at The Elevated Leader <sam@theelevatedleader.com.au>";
+export const FROM = process.env.FBD_EMAIL_FROM ?? "The Elevated Leader <info@theelevatedleader.com.au>";
 const placesFull = () => process.env.FBD_PLACES_FULL === "true";
 
 let resend: Resend | null = null;
