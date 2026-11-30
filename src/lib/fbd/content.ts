@@ -251,6 +251,35 @@ export const C04: readonly string[] = [
   "Enough pay, profit and time freedom; my challenges are elsewhere",
 ];
 
+/** Call request form (spec: "Call request page"). */
+export const CALL_TIMES = ["Morning", "Afternoon", "Evening"] as const;
+export const CALL_TOPICS = [
+  "Where the business still relies on me most",
+  "Where my effort isn't matched by what I get back",
+  "Where my instinct differs from my answers",
+  "The strengths my business runs on",
+] as const;
+
+/** Call preparation questions (spec: "Call request confirmation page"). */
+export const PREP_QUESTIONS = [
+  {
+    key: "situation",
+    label: "A real situation.",
+    question: "What's one recent situation, connected to your results, that needed you when it perhaps shouldn't have?",
+  },
+  { key: "happened", label: "What actually happened.", question: "What was decided, by whom, and what did you have to step in to do?" },
+  { key: "explain", label: "What might explain it.", question: "What do you think explains it? Is there another explanation you haven't ruled out?" },
+  { key: "cost", label: "What it cost.", question: "What did it cost you, in time, money or attention?" },
+  { key: "instead", label: "What you'd want instead.", question: "If the business carried this without you, what would that look like?" },
+] as const;
+
+/** "in the morning", "in the morning or afternoon", "in the morning, afternoon or evening". */
+export function callTimePhrase(times: readonly string[]): string {
+  const t = CALL_TIMES.filter((x) => times.includes(x)).map((x) => x.toLowerCase());
+  if (!t.length) return "";
+  return "in the " + (t.length === 1 ? t[0] : `${t.slice(0, -1).join(", ")} or ${t[t.length - 1]}`);
+}
+
 export const COPY = {
   landing: {
     eyebrow: "Freedom By Design Diagnostic",
@@ -296,17 +325,36 @@ export const COPY = {
     body: "Where should we send them? Your results will appear on screen straight away, and a copy will arrive in your inbox.",
     firstName: "First name",
     email: "Email",
+    phone: "Mobile number",
+    phoneHint: "So a TEL founder can reach you about your results.",
     consent:
       "Yes, send me three short emails that go deeper into my results, and other occasional leadership and business insights. I can unsubscribe at any time.",
     back: "Back",
     submit: "Show my results",
     privacy:
-      "Your answers are stored securely and never sold or shared with third parties for marketing. They're used to produce your results and are handled under our Privacy Policy.",
+      "Your answers and contact details are stored securely and never sold or shared with third parties for marketing. They're used to produce your results and are handled under our Privacy Policy.",
   },
   placesOpen:
-    "Booking doesn't commit you to anything. Until TEL launches in late 2027, each founder works with up to three owners at a time.",
+    "Requesting a call doesn't commit you to anything. Until TEL launches in late 2027, each founder works with up to three owners at a time.",
   placesFull:
-    "All places are currently taken. You can still book a call, and if working together is right for both of you, you'll join the waiting list.",
+    "All places are currently taken. You can still request a call, and if working together is right for both of you, you'll join the waiting list.",
+  call: {
+    button: "Request my results call",
+    eyebrow: "Your results call · By phone",
+    heading: "Request your results call",
+    body: "A TEL founder will phone you within one business day to clarify your results and talk through whether a 60-minute results analysis on Zoom is right for you.",
+    phone: "Mobile number",
+    times: "Best time to call",
+    timesHint: "Choose any.",
+    topic: "Which result would you most like to talk through?",
+    back: "Back to my results",
+    done: "Your call request is in.",
+    notesHeading: "Bring one real situation to your call",
+    notesIntro:
+      "These questions are optional. A few notes are enough, and they help the founder make the most of your call. Only the founder you're speaking with will see them.",
+    notesButton: "Send my notes to the founder",
+    notesAlt: "You can also bring your notes to the call instead.",
+  },
   about:
     "About your results: this is a self-assessment based on your own answers about the last 90 days. It isn't a benchmark against other founders, a financial analysis or a scientifically validated psychometric test.",
 } as const;

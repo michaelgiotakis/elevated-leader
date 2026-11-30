@@ -1,15 +1,27 @@
-// The four diagnostic emails (spec v2.5, "Emails"). Pure functions: given results and links,
-// they return the subject, preview, HTML and plain text. Sending lives in server/mail.ts.
+// The diagnostic emails (spec, "Emails"), her call request confirmation, and the internal
+// notifications to info@. Pure functions: given results and links, they return the subject,
+// preview, HTML and plain text. Sending lives in server/mail.ts.
 import type { Results } from "./engine.ts";
-import { COPY } from "./content.ts";
+import { COPY, callTimePhrase } from "./content.ts";
+import { formatPhone } from "./phone.ts";
 
-export type EmailKind = "day0" | "day2" | "day5" | "day9";
+/** Emails to her. "call" confirms her call request. */
+export type EmailKind = "day0" | "day2" | "day5" | "day9" | "call";
+/** Internal emails to info@. */
+export type NotifyKind = "notify_new" | "notify_call" | "notify_notes";
 
 export interface EmailLinks {
   results: string;
-  book: string;
+  /** Opens the call request form (or her confirmation, once she has requested). */
+  call: string;
   /** Present when she can unsubscribe (every consented email). */
   unsubscribe: string | null;
+}
+
+/** What her call request said, for the confirmation email. */
+export interface CallDetails {
+  phone: string;
+  times: string[];
 }
 
 export interface EmailContent {
@@ -21,13 +33,12 @@ export interface EmailContent {
 
 type Block = { p: string } | { button: string; href: string } | { link: string; before: string; href: string };
 
-const BOOK = "Book my results call";
 const SEE = "See your full results";
 
-export function buildEmail(kind: EmailKind, r: Results, links: EmailLinks, placesFull: boolean): EmailContent {
+export function buildEmail(kind: EmailKind, r: Results, links: EmailLinks, placesFull: boolean, call?: CallDetails): EmailContent {
   const hi = { p: `Hi ${r.firstName},` };
   const full: Block[] = placesFull ? [{ p: COPY.placesFull }] : [];
-  const book: Block = { button: BOOK, href: links.book };
+  const book: Block = { button: COPY.call.button, href: links.call };
   let subject: string;
   let preview: string;
   let blocks: Block[];
@@ -44,7 +55,7 @@ export function buildEmail(kind: EmailKind, r: Results, links: EmailLinks, place
       { p: `The strengths your business runs on: ${r.email.strengths}` },
       { button: SEE, href: links.results },
       {
-        p: "If you'd like to talk them through, you can book a 60-minute video call with a TEL founder. It covers where you want to take the business, what has stood in the way so far, and whether TEL's methodology is what you need to overcome those obstacles. Booking doesn't commit you to anything.",
+        p: "If you'd like to talk them through, you can request a call with a TEL founder to clarify your results and talk through whether a 60-minute results analysis on Zoom is right for you. The analysis covers where you want to take the business, what has stood in the way so far, and whether TEL's methodology is what you need to overcome those obstacles. Requesting a call doesn't commit you to anything.",
       },
       { ...book },
     ];
@@ -57,7 +68,7 @@ export function buildEmail(kind: EmailKind, r: Results, links: EmailLinks, place
       { p: `When you completed the Diagnostic, you told us: ${lowerFirst(f.c4Answer)}.` },
       { p: effortParagraph(r) },
       {
-        p: "These are exactly the questions a results call is for. It's 60 minutes on video, built from your results, and you leave with a clear understanding of what needs to change, whether or not you work with TEL.",
+        p: "These are exactly the questions a results analysis is for. It's 60 minutes on Zoom, built from your results, and you leave with a clear understanding of what needs to change, whether or not you work with TEL. The first step is a short call with a TEL founder.",
       },
       ...full,
       book,
@@ -79,22 +90,125 @@ export function buildEmail(kind: EmailKind, r: Results, links: EmailLinks, place
       ...full,
       book,
     ];
-  } else {
+  } else if (kind === "day9") {
     subject = "Your results call";
     preview = "The last email in this series.";
     blocks = [
       hi,
       { p: "This is the last email in this series." },
       {
-        p: "If you'd like to talk your results through, a 60-minute video call with a TEL founder covers three things: where you want to take the business, what has stood in the way so far, and whether TEL's methodology is what you need to overcome those obstacles. You leave with a clear understanding of what needs to change, whether or not you work with TEL.",
+        p: "If you'd like to talk your results through, request a call with a TEL founder. If it's right for you, a 60-minute results analysis on Zoom then covers three things: where you want to take the business, what has stood in the way so far, and whether TEL's methodology is what you need to overcome those obstacles. You leave with a clear understanding of what needs to change, whether or not you work with TEL.",
       },
       ...full,
       book,
       { before: "If now isn't the right time, your results are still here: ", link: SEE, href: links.results },
     ];
+  } else {
+    // Her call request confirmation (spec: repeats when the founder will call, links back to the notes page).
+    const when = call ? callTimePhrase(call.times) : "";
+    subject = COPY.call.done.replace(/\.$/, "");
+    preview = "A TEL founder will phone you within one business day.";
+    blocks = [
+      hi,
+      {
+        p: `A TEL founder will phone you${call ? ` on ${formatPhone(call.phone)}` : ""} within one business day${when ? `, ${when},` : ""} to clarify your results and talk through whether a 60-minute results analysis on Zoom is right for you.`,
+      },
+      {
+        p: "Before your call, you're welcome to note down one real situation connected to your results. These questions are optional, and a few notes are enough to help the founder make the most of your call.",
+      },
+      { button: "Add notes for your call", href: links.call },
+      { before: "Your results are still here: ", link: SEE, href: links.results },
+    ];
   }
 
   return { subject, preview, html: renderHtml(blocks, preview, links), text: renderText(blocks, links) };
+}
+
+/** Everything info@ needs about one prospect. Built from her stored row in server/notify.ts. */
+export interface ProspectSummary {
+  firstName: string;
+  email: string;
+  phone: string | null;
+  /** Already formatted in Sydney time. */
+  completedAt: string;
+  consent: boolean;
+  source: string | null;
+  goal: string;
+  instinct: string;
+  dependsOn: string;
+  effortReturn: string;
+  resultType: Results["type"];
+  resultHeading: string;
+  areas: { lead: number; design: number; operate: number };
+  focusAreas: string | null;
+  resultsUrl: string;
+  call?: { times: string[]; topic: string | null };
+  notes?: { label: string; answer: string }[];
+}
+
+const TYPE_LABEL: Record<Results["type"], string> = {
+  one: "One clear area",
+  multi: "More than one area",
+  strong: "Strong across all three",
+  uneven: "Uneven, no single area",
+};
+
+/** Internal emails to info@ (spec: "Completion notification" and the call request notification). */
+export function buildNotification(kind: NotifyKind, s: ProspectSummary): { subject: string; html: string; text: string } {
+  const subject =
+    kind === "notify_new"
+      ? `New diagnostic: ${s.firstName} · ${TYPE_LABEL[s.resultType]}`
+      : kind === "notify_call"
+        ? `Call request: ${s.firstName}${s.phone ? ` · ${s.phone}` : ""}`
+        : `Call notes: ${s.firstName}`;
+  const intro =
+    kind === "notify_new"
+      ? `${s.firstName} has just completed the Freedom By Design Diagnostic.`
+      : kind === "notify_call"
+        ? `${s.firstName} has requested a results call. Phone her within one business day.`
+        : `${s.firstName} has sent notes for her results call.`;
+
+  const rows: [string, string][] = [];
+  if (kind === "notify_call" && s.call) {
+    rows.push(["Best time to call", s.call.times.join(", ") || "Not given"]);
+    rows.push(["Wants to talk through", s.call.topic ?? "Not given"]);
+  }
+  rows.push(
+    ["Name", s.firstName],
+    ["Email", s.email],
+    ["Mobile", s.phone ?? "Not given"],
+    ["Completed", s.completedAt],
+    ["Follow-up emails", s.consent ? "Yes, consented" : "No"],
+    ["Source", s.source ?? "Direct"],
+    ["Result", `${TYPE_LABEL[s.resultType]}: ${s.resultHeading}`],
+    ["Area totals", `Lead ${s.areas.lead} · Design ${s.areas.design} · Operate ${s.areas.operate}`],
+    ["Focus areas", s.focusAreas ?? "None"],
+    ["Wants to make happen (C01)", s.goal],
+    ["Greatest value (C02)", s.instinct],
+    ["Still depends on her (C03)", s.dependsOn],
+    ["Effort and return (C04)", s.effortReturn],
+  );
+  const notes = kind === "notify_notes" ? (s.notes ?? []).filter((n) => n.answer.trim()) : [];
+
+  const td = `font-family:${SANS};font-size:14px;line-height:1.6;color:#060708;padding:6px 12px 6px 0;vertical-align:top`;
+  const cell = (label: string, value: string, href?: string) =>
+    `<tr><td style="${td};color:#5b6070;white-space:nowrap">${esc(label)}</td><td style="${td}">${href ? `<a href="${esc(href)}" style="color:#7B4444">${esc(value)}</a>` : esc(value)}</td></tr>`;
+  const hrefFor = (label: string, value: string) =>
+    label === "Email" ? `mailto:${value}` : label === "Mobile" && s.phone ? `tel:${s.phone.replace(/\s/g, "")}` : undefined;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(subject)}</title></head>
+<body style="margin:0;padding:24px;background:#ffffff">
+<p style="font-family:${SANS};font-size:15px;line-height:1.6;color:#060708;margin:0 0 18px">${esc(intro)}</p>
+${notes.map((n) => `<p style="font-family:${SANS};font-size:14px;line-height:1.6;color:#060708;margin:0 0 14px"><b>${esc(n.label)}</b><br>${esc(n.answer).replace(/\n/g, "<br>")}</p>`).join("")}
+<table role="presentation" cellpadding="0" cellspacing="0">${rows.map(([l, v]) => cell(l, v, hrefFor(l, v))).join("")}</table>
+<p style="font-family:${SANS};font-size:14px;margin:20px 0 0"><a href="${esc(s.resultsUrl)}" style="color:#7B4444">Open her results</a></p>
+</body></html>`;
+  const text = [
+    intro,
+    ...notes.map((n) => `${n.label}\n${n.answer}`),
+    rows.map(([l, v]) => `${l}: ${v}`).join("\n"),
+    `Her results: ${s.resultsUrl}`,
+  ].join("\n\n");
+  return { subject, html, text };
 }
 
 /** Day 2 paragraph for her C04 answer. A pointer that's empty drops the sentence that names it. */

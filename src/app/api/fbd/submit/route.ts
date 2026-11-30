@@ -1,7 +1,8 @@
 import { after, NextResponse } from "next/server";
 import { validate } from "@/lib/fbd/engine";
 import { CONSENT_TEXT, db, summaryColumns, type DiagnosticRow } from "@/lib/fbd/server/db";
-import { sendDiagnosticEmail } from "@/lib/fbd/server/mail";
+import { sendDiagnosticEmail, sendNotification } from "@/lib/fbd/server/mail";
+import { normalisePhone } from "@/lib/fbd/phone";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
@@ -24,6 +25,7 @@ export async function POST(request: Request) {
 
   const firstName = clip(body.firstName, 80);
   const email = clip(body.email, 254)?.toLowerCase() ?? null;
+  const phone = normalisePhone(String(body.phone ?? ""));
   const input = {
     answers: body.answers as number[],
     c1: body.c1 as number,
@@ -32,7 +34,7 @@ export async function POST(request: Request) {
     c4: body.c4 as number,
     firstName: firstName ?? "",
   };
-  if (!firstName || !email || !EMAIL.test(email) || validate(input)) {
+  if (!firstName || !email || !EMAIL.test(email) || !phone || validate(input)) {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
 
@@ -54,6 +56,7 @@ export async function POST(request: Request) {
     .insert({
       first_name: firstName,
       email,
+      phone,
       consent,
       consent_at: consent ? now : null,
       consent_text: consent ? CONSENT_TEXT : null,
@@ -83,7 +86,7 @@ export async function POST(request: Request) {
       .eq("email", email)
       .neq("id", row.id)
       .is("sequence_stopped_at", null);
-    await sendDiagnosticEmail(row, "day0");
+    await Promise.all([sendDiagnosticEmail(row, "day0"), sendNotification(row, "notify_new")]);
   });
 
   return NextResponse.json({ id: row.id });

@@ -28,9 +28,18 @@ export interface DiagnosticRow {
   c3: number[];
   c4: number;
   answers: number[];
+  phone: string | null;
   sequence_stopped_at: string | null;
   unsubscribed_at: string | null;
-  booked_at: string | null;
+  call_requested_at: string | null;
+  call_best_time: string[] | null;
+  call_topic: string | null;
+  prep_notes: Record<string, string> | null;
+  prep_notes_at: string | null;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
+  referrer: string | null;
 }
 
 export function inputFromRow(row: DiagnosticRow): DiagnosticAnswers {
@@ -45,7 +54,7 @@ export function links(row: Pick<DiagnosticRow, "id" | "consent">) {
   const results = `${BASE_URL}/results/${row.id}`;
   return {
     results,
-    book: `${results}?book=1`,
+    call: `${results}?call=1`,
     unsubscribe: row.consent ? `${BASE_URL}/unsubscribe?id=${row.id}` : null,
   };
 }

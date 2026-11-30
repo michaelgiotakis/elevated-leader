@@ -36,13 +36,13 @@ function Track({ pct, on, small, label }: { pct: number; on: boolean; small?: bo
 export function Results({
   results: r,
   placesFull,
-  onBook,
+  onRequestCall,
   onRetake,
   headingRef,
 }: {
   results: ResultsData;
   placesFull: boolean;
-  onBook: () => void;
+  onRequestCall: () => void;
   onRetake: () => void;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
 }) {
@@ -124,10 +124,11 @@ export function Results({
       <section className="fbd-print-dark mt-16 bg-[#161D29] px-7 py-10 text-ivory md:px-10 md:py-12">
         <h2 className="mb-5 font-sans text-[clamp(22px,2.4vw,28px)] font-semibold">Your results call</h2>
         <p className="mb-4 max-w-[64ch] leading-[1.8]">
-          Your results are yours to explore on your own. If you&apos;d like to talk them through, you can book a 60-minute video call
-          with a TEL founder. Before it, the founder will phone you briefly to confirm your time and introduce themselves.
+          Your results are yours to explore on your own. If you&apos;d like to talk them through, you can request a call. A TEL
+          founder will phone you within one business day to clarify your results and talk through whether a 60-minute results
+          analysis on Zoom is right for you.
         </p>
-        <p className="mb-3 leading-[1.8]">The call covers three things:</p>
+        <p className="mb-3 leading-[1.8]">The results analysis covers three things:</p>
         <ol className="mb-6 ml-5 list-decimal space-y-3 leading-[1.75]">
           <li>
             <b className="font-semibold">Where you want to take the business, and the life you want it to support.</b> You told us:{" "}
@@ -145,8 +146,8 @@ export function Results({
           You leave with a clear understanding of what needs to change, whether or not you work with TEL. At the end, you and the
           founder decide whether working together is right for both of you.
         </p>
-        <button type="button" onClick={onBook} className={cn(btn, "fbd-no-print bg-ivory text-obsidian hover:bg-warm-stone")}>
-          Book my results call
+        <button type="button" onClick={onRequestCall} className={cn(btn, "fbd-no-print bg-ivory text-obsidian hover:bg-warm-stone")}>
+          {COPY.call.button}
         </button>
         <p className="mt-6 max-w-[64ch] text-[14px] leading-[1.7] text-warm-stone">{placesFull ? COPY.placesFull : COPY.placesOpen}</p>
       </section>

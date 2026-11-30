@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { btnPrimary } from "./Diagnostic";
+import { btnPrimary } from "./styles";
 
 /** Asks before unsubscribing, so a mail scanner opening the link can't unsubscribe her. */
 export function Unsubscribe({ id }: { id: string }) {

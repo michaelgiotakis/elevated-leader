@@ -5,10 +5,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { C01, C02, C03, C03_MAX, C03_NONE, C03_NONE_LABEL, C04, COPY, DISPLAY_ORDER, SCALE, STATEMENTS } from "@/lib/fbd/content";
 import { buildResults } from "@/lib/fbd/engine";
 import { cn } from "@/lib/utils";
+import { normalisePhone } from "@/lib/fbd/phone";
 import { Results } from "./Results";
-import { Booking } from "./Booking";
+import { CallRequest, type CallState } from "./CallRequest";
+import { btnPrimary, btnSecondary, field, label } from "./styles";
 
-type View = "landing" | "c01" | "c02" | "q" | "c03" | "c04" | "email" | "results" | "book";
+type View = "landing" | "c01" | "c02" | "q" | "c03" | "c04" | "email" | "results" | "call";
 
 interface State {
   view: View;
@@ -20,7 +22,10 @@ interface State {
   c4: number | null;
   firstName: string;
   email: string;
+  phone: string;
   consent: boolean;
+  /** Her call request, once she makes one. */
+  call: Omit<CallState, "phone">;
   /** Set once the diagnostic is saved. */
   diagnosticId: string | null;
   /** Where she came from, captured on arrival. */
@@ -28,7 +33,7 @@ interface State {
   referrer: string;
 }
 
-export type SavedDiagnostic = Pick<State, "answers" | "c1" | "c2" | "c3" | "c4" | "firstName" | "email" | "consent" | "diagnosticId">;
+export type SavedDiagnostic = Pick<State, "answers" | "c1" | "c2" | "c3" | "c4" | "firstName" | "email" | "phone" | "consent" | "call" | "diagnosticId">;
 
 const STORAGE_KEY = "fbd-diagnostic-v1";
 
@@ -42,7 +47,9 @@ const initial: State = {
   c4: null,
   firstName: "",
   email: "",
+  phone: "",
   consent: false,
+  call: { times: [], topic: null, requested: false, notesSent: false },
   diagnosticId: null,
   utm: {},
   referrer: "",
@@ -50,10 +57,6 @@ const initial: State = {
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 
-export const btn =
-  "inline-flex min-h-12 items-center justify-center px-8 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-colors duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40";
-export const btnPrimary = btn + " bg-[#A07848] text-ivory hover:bg-[#8B6035] disabled:hover:bg-[#A07848]";
-export const btnSecondary = btn + " border border-[rgba(6,7,8,0.6)] text-obsidian hover:bg-obsidian hover:text-ivory";
 
 // On phones, Back and Continue stay pinned to the bottom of the screen so Continue
 // is always in reach. On larger screens the bar sits in the page as normal.
@@ -62,22 +65,23 @@ const actionBar =
 const barButton = " flex-1 md:flex-none";
 
 export function Diagnostic({
-  calendlyUrl,
   placesFull,
   saved,
-  openBooking,
+  openCall,
 }: {
-  calendlyUrl: string | null;
   placesFull: boolean;
   /** A results link: show these saved results instead of this tab's progress. */
   saved?: SavedDiagnostic;
-  openBooking?: boolean;
+  /** Open the call request page (or her confirmation) instead of the results. */
+  openCall?: boolean;
 }) {
   const [s, setS] = useState<State>(() =>
-    saved ? { ...initial, ...saved, view: openBooking ? "book" : "results", idx: DISPLAY_ORDER.length - 1 } : initial,
+    saved ? { ...initial, ...saved, view: openCall ? "call" : "results", idx: DISPLAY_ORDER.length - 1 } : initial,
   );
   const [loaded, setLoaded] = useState(!!saved);
   const [submitting, setSubmitting] = useState(false);
+  // A number she's still typing isn't wrong yet: check it once she leaves the field.
+  const [phoneTouched, setPhoneTouched] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   // Keep answers through a refresh. Storage can be unavailable; the flow works without it.
@@ -122,7 +126,7 @@ export function Diagnostic({
     s.answers.every((a) => a !== null) && s.c1 !== null && s.c2 !== null && s.c3.length > 0 && s.c4 !== null;
 
   const results = useMemo(() => {
-    if (!complete || !(s.view === "results" || s.view === "book")) return null;
+    if (!complete || !(s.view === "results" || s.view === "call")) return null;
     return buildResults({
       answers: s.answers as number[],
       c1: s.c1!,
@@ -148,7 +152,7 @@ export function Diagnostic({
 
   // Saves the diagnostic and sends her results email. Her results show either way.
   const submit = async () => {
-    if (!complete || submitting) return;
+    if (!complete || submitting || normalisePhone(s.phone) === null) return;
     if (s.diagnosticId) return go("results");
     setSubmitting(true);
     let diagnosticId: string | null = null;
@@ -164,6 +168,7 @@ export function Diagnostic({
           c4: s.c4,
           firstName: s.firstName,
           email: s.email,
+          phone: s.phone,
           consent: s.consent,
           utm: s.utm,
           referrer: s.referrer,
@@ -176,6 +181,8 @@ export function Diagnostic({
     setSubmitting(false);
     set({ view: "results", diagnosticId });
   };
+
+  const phoneOk = normalisePhone(s.phone) !== null;
 
   if (!loaded) return <div className="min-h-[60vh]" />;
 
@@ -222,20 +229,19 @@ export function Diagnostic({
       <Results
         results={results}
         placesFull={placesFull}
-        onBook={() => go("book")}
+        onRequestCall={() => go("call")}
         onRetake={retake}
         headingRef={headingRef}
       />
     );
   }
 
-  if (s.view === "book") {
+  if (s.view === "call" && results) {
     return (
-      <Booking
-        calendlyUrl={calendlyUrl}
-        firstName={s.firstName}
-        email={s.email}
+      <CallRequest
         diagnosticId={s.diagnosticId}
+        call={{ ...s.call, phone: s.phone }}
+        onChange={({ phone, ...rest }) => set({ ...(phone !== undefined && { phone }), call: { ...s.call, ...rest } })}
         onBack={() => go("results")}
         headingRef={headingRef}
       />
@@ -387,7 +393,7 @@ export function Diagnostic({
             submit();
           }}
         >
-          <label className="mb-2 mt-6 block text-[14px] font-semibold" htmlFor="fbd-name">
+          <label className={label} htmlFor="fbd-name">
             {COPY.email.firstName}
           </label>
           <input
@@ -396,9 +402,9 @@ export function Diagnostic({
             autoComplete="given-name"
             value={s.firstName}
             onChange={(e) => set({ firstName: e.target.value })}
-            className="w-full border border-[rgba(50,56,71,0.4)] bg-white px-4 py-3 text-[16px] outline-none focus:border-rosewood"
+            className={field}
           />
-          <label className="mb-2 mt-6 block text-[14px] font-semibold" htmlFor="fbd-email">
+          <label className={label} htmlFor="fbd-email">
             {COPY.email.email}
           </label>
           <input
@@ -408,8 +414,27 @@ export function Diagnostic({
             autoComplete="email"
             value={s.email}
             onChange={(e) => set({ email: e.target.value })}
-            className="w-full border border-[rgba(50,56,71,0.4)] bg-white px-4 py-3 text-[16px] outline-none focus:border-rosewood"
+            className={field}
           />
+          <label className={label} htmlFor="fbd-phone">
+            {COPY.email.phone}
+          </label>
+          <input
+            id="fbd-phone"
+            type="tel"
+            required
+            autoComplete="tel"
+            inputMode="tel"
+            value={s.phone}
+            onChange={(e) => set({ phone: e.target.value })}
+            onBlur={() => setPhoneTouched(true)}
+            aria-describedby="fbd-phone-hint"
+            aria-invalid={phoneTouched && !phoneOk}
+            className={field}
+          />
+          <p id="fbd-phone-hint" className={cn("mt-2 text-[13px]", phoneTouched && !phoneOk ? "text-rosewood" : "text-slate")}>
+            {phoneTouched && !phoneOk ? "Please check your mobile number." : COPY.email.phoneHint}
+          </p>
           {/* Hidden from people; catches form-filling bots. */}
           <div aria-hidden="true" className="absolute left-[-10000px] h-px w-px overflow-hidden">
             <label htmlFor="fbd-website">Website</label>
@@ -433,7 +458,7 @@ export function Diagnostic({
             <button type="button" className={btnSecondary + barButton} onClick={() => go("c04")}>
               {COPY.email.back}
             </button>
-            <button type="submit" className={btnPrimary + barButton} disabled={!complete || submitting}>
+            <button type="submit" className={btnPrimary + barButton} disabled={!complete || !phoneOk || submitting}>
               {submitting ? "Preparing your results…" : COPY.email.submit}
             </button>
           </nav>

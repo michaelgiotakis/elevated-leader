@@ -21,7 +21,7 @@ function sydneyHour(now: Date) {
 
 /**
  * Hourly (vercel.json "schedules"). Sends the Day 2, 5 and 9 emails to everyone who consented,
- * hasn't unsubscribed, hasn't booked and hasn't retaken the diagnostic since.
+ * hasn't unsubscribed, hasn't requested a call and hasn't retaken the diagnostic since.
  */
 export async function POST(request: Request) {
   const secret = process.env.CRON_SECRET;
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     .eq("consent", true)
     .is("unsubscribed_at", null)
     .is("sequence_stopped_at", null)
-    .is("booked_at", null)
+    .is("call_requested_at", null)
     .lte("created_at", new Date(now.getTime() - 2 * DAY).toISOString())
     .gte("created_at", new Date(now.getTime() - 12 * DAY).toISOString())
     .returns<DiagnosticRow[]>();
