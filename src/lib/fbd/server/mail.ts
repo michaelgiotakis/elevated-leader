@@ -29,7 +29,9 @@ export async function sendDiagnosticEmail(row: DiagnosticRow, kind: EmailKind): 
     .single();
   if (claimError || !claim) return "skipped"; // already sent (or being sent)
 
-  const l = links(row);
+  // The results email is the one she asked for, so it carries no unsubscribe link or header:
+  // Gmail reads those as newsletter signals. Days 2, 5 and 9 keep them.
+  const l = kind === "day0" ? { ...links(row), unsubscribe: null } : links(row);
   const email = buildEmail(kind, resultsFromRow(row), l, placesFull());
   const headers: Record<string, string> = {};
   if (l.unsubscribe) {
