@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "fbd-nurture": {
+      "schedule": "0 * * * *",
+      "timezone": "Australia/Sydney",
+      "path": "/api/fbd/nurture",
+      "requestMethod": "POST"
+    }
+  }
+}

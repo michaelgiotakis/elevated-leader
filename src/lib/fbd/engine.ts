@@ -222,6 +222,7 @@ export interface Results {
   };
   /** Values for the Day 2 and Day 5 emails. */
   followUp: {
+    c4: number;
     c4Answer: string;
     timePointer: string | null;
     moneyPointer: string | null;
@@ -435,6 +436,7 @@ export function buildResults(input: DiagnosticAnswers): Results {
       strengths: lines[0] ?? "You told us nothing in particular depends on you that someone else could handle.",
     },
     followUp: {
+      c4: input.c4,
       c4Answer: C04[input.c4],
       timePointer: r.timePointer !== null ? PRACTICES[r.timePointer] : null,
       moneyPointer: r.moneyPointer !== null ? PRACTICES[r.moneyPointer] : null,

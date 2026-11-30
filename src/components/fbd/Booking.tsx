@@ -13,12 +13,14 @@ export function Booking({
   calendlyUrl,
   firstName,
   email,
+  diagnosticId,
   onBack,
   headingRef,
 }: {
   calendlyUrl: string | null;
   firstName: string;
   email: string;
+  diagnosticId: string | null;
   onBack: () => void;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
 }) {
@@ -28,11 +30,21 @@ export function Booking({
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== "https://calendly.com") return;
-      if (e.data?.event === "calendly.event_scheduled") setBooked(true);
+      if (e.data?.event !== "calendly.event_scheduled") return;
+      setBooked(true);
+      // Stops the follow-up emails. Booking still succeeds if this call fails.
+      if (diagnosticId) {
+        fetch("/api/fbd/booked", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: diagnosticId }),
+          keepalive: true,
+        }).catch(() => {});
+      }
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, []);
+  }, [diagnosticId]);
 
   let src: string | null = null;
   if (calendlyUrl) {
@@ -42,6 +54,8 @@ export function Booking({
     url.searchParams.set("hide_gdpr_banner", "1");
     if (firstName) url.searchParams.set("name", firstName.trim());
     if (email) url.searchParams.set("email", email.trim());
+    // Lets the Calendly webhook match the booking to her stored results.
+    if (diagnosticId) url.searchParams.set("utm_content", diagnosticId);
     src = url.toString();
   }
 

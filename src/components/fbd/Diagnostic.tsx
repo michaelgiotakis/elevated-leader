@@ -21,7 +21,14 @@ interface State {
   firstName: string;
   email: string;
   consent: boolean;
+  /** Set once the diagnostic is saved. */
+  diagnosticId: string | null;
+  /** Where she came from, captured on arrival. */
+  utm: Record<string, string>;
+  referrer: string;
 }
+
+export type SavedDiagnostic = Pick<State, "answers" | "c1" | "c2" | "c3" | "c4" | "firstName" | "email" | "consent" | "diagnosticId">;
 
 const STORAGE_KEY = "fbd-diagnostic-v1";
 
@@ -36,7 +43,12 @@ const initial: State = {
   firstName: "",
   email: "",
   consent: false,
+  diagnosticId: null,
+  utm: {},
+  referrer: "",
 };
+
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 
 export const btn =
   "inline-flex min-h-12 items-center justify-center px-8 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-colors duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40";
@@ -49,27 +61,48 @@ const actionBar =
   "sticky bottom-0 z-10 -mx-6 mt-6 flex justify-between gap-3 border-t border-warm-stone bg-ivory px-6 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:static md:mx-0 md:mt-10 md:border-0 md:bg-transparent md:p-0";
 const barButton = " flex-1 md:flex-none";
 
-export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | null; placesFull: boolean }) {
-  const [s, setS] = useState<State>(initial);
-  const [loaded, setLoaded] = useState(false);
+export function Diagnostic({
+  calendlyUrl,
+  placesFull,
+  saved,
+  openBooking,
+}: {
+  calendlyUrl: string | null;
+  placesFull: boolean;
+  /** A results link: show these saved results instead of this tab's progress. */
+  saved?: SavedDiagnostic;
+  openBooking?: boolean;
+}) {
+  const [s, setS] = useState<State>(() =>
+    saved ? { ...initial, ...saved, view: openBooking ? "book" : "results", idx: DISPLAY_ORDER.length - 1 } : initial,
+  );
+  const [loaded, setLoaded] = useState(!!saved);
+  const [submitting, setSubmitting] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   // Keep answers through a refresh. Storage can be unavailable; the flow works without it.
   useEffect(() => {
+    if (saved) return;
+    let restored: Partial<State> = {};
     try {
-      const saved = sessionStorage.getItem(STORAGE_KEY);
-      // Restoring from browser storage after hydration is the intended external sync here.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (saved) setS({ ...initial, ...JSON.parse(saved) });
+      const stored = sessionStorage.getItem(STORAGE_KEY);
+      if (stored) restored = JSON.parse(stored);
     } catch {}
+    // Capture the guide's UTM tags and the referring page on arrival.
+    const params = new URLSearchParams(window.location.search);
+    const utm = Object.fromEntries(UTM_KEYS.filter((k) => params.get(k)).map((k) => [k, params.get(k)!]));
+    const arrival = Object.keys(utm).length ? { utm, referrer: document.referrer } : {};
+    // Restoring from browser storage after hydration is the intended external sync here.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setS({ ...initial, ...restored, ...arrival, referrer: (arrival as Partial<State>).referrer ?? restored.referrer ?? document.referrer });
     setLoaded(true);
-  }, []);
+  }, [saved]);
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || saved) return;
     try {
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(s));
     } catch {}
-  }, [s, loaded]);
+  }, [s, loaded, saved]);
 
   // Each screen starts at the top, with focus on its heading.
   const firstRender = useRef(true);
@@ -99,6 +132,50 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
       firstName: s.firstName.trim(),
     });
   }, [complete, s]);
+
+  // Starting again keeps where she came from. On a results link, it returns to the start page.
+  const retake = () => {
+    const fresh: State = { ...initial, view: "c01", utm: s.utm, referrer: s.referrer };
+    if (saved) {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+      } catch {}
+      window.location.assign("/");
+      return;
+    }
+    setS(fresh);
+  };
+
+  // Saves the diagnostic and sends her results email. Her results show either way.
+  const submit = async () => {
+    if (!complete || submitting) return;
+    if (s.diagnosticId) return go("results");
+    setSubmitting(true);
+    let diagnosticId: string | null = null;
+    try {
+      const res = await fetch("/api/fbd/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          answers: s.answers,
+          c1: s.c1,
+          c2: s.c2,
+          c3: s.c3,
+          c4: s.c4,
+          firstName: s.firstName,
+          email: s.email,
+          consent: s.consent,
+          utm: s.utm,
+          referrer: s.referrer,
+          page: window.location.origin + window.location.pathname,
+          website: (document.getElementById("fbd-website") as HTMLInputElement | null)?.value ?? "",
+        }),
+      });
+      if (res.ok) diagnosticId = (await res.json()).id ?? null;
+    } catch {}
+    setSubmitting(false);
+    set({ view: "results", diagnosticId });
+  };
 
   if (!loaded) return <div className="min-h-[60vh]" />;
 
@@ -146,7 +223,7 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
         results={results}
         placesFull={placesFull}
         onBook={() => go("book")}
-        onRetake={() => setS({ ...initial, view: "c01" })}
+        onRetake={retake}
         headingRef={headingRef}
       />
     );
@@ -158,6 +235,7 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
         calendlyUrl={calendlyUrl}
         firstName={s.firstName}
         email={s.email}
+        diagnosticId={s.diagnosticId}
         onBack={() => go("results")}
         headingRef={headingRef}
       />
@@ -306,8 +384,7 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
           className="mt-8"
           onSubmit={(e) => {
             e.preventDefault();
-            if (!complete) return;
-            go("results");
+            submit();
           }}
         >
           <label className="mb-2 mt-6 block text-[14px] font-semibold" htmlFor="fbd-name">
@@ -333,6 +410,11 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
             onChange={(e) => set({ email: e.target.value })}
             className="w-full border border-[rgba(50,56,71,0.4)] bg-white px-4 py-3 text-[16px] outline-none focus:border-rosewood"
           />
+          {/* Hidden from people; catches form-filling bots. */}
+          <div aria-hidden="true" className="absolute left-[-10000px] h-px w-px overflow-hidden">
+            <label htmlFor="fbd-website">Website</label>
+            <input id="fbd-website" name="website" tabIndex={-1} autoComplete="off" />
+          </div>
           <label className="mt-7 flex cursor-pointer items-start gap-3 text-[15px] leading-[1.65]">
             <input
               type="checkbox"
@@ -351,8 +433,8 @@ export function Diagnostic({ calendlyUrl, placesFull }: { calendlyUrl: string | 
             <button type="button" className={btnSecondary + barButton} onClick={() => go("c04")}>
               {COPY.email.back}
             </button>
-            <button type="submit" className={btnPrimary + barButton} disabled={!complete}>
-              {COPY.email.submit}
+            <button type="submit" className={btnPrimary + barButton} disabled={!complete || submitting}>
+              {submitting ? "Preparing your results…" : COPY.email.submit}
             </button>
           </nav>
         </form>
