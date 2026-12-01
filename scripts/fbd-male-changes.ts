@@ -2,6 +2,10 @@
 // scripts/fbd-male-doc.ts puts it at the top of the doc.
 export const CHANGES: [string, string][] = [
   [
+    "2 Dec 2026",
+    "Header: the text name \"The Elevated Leader\" is replaced with the real logo (mountain mark in a circle with the wordmark), in warm stone on the dark header.",
+  ],
+  [
     "1 Dec 2026",
     "Landing intro: \"and clarity on what to fix first\" is now \"and get clarity on what to fix first\".",
   ],
