@@ -1,6 +1,6 @@
 import { after, NextResponse } from "next/server";
-import { PREP_QUESTIONS } from "@/lib/fbd/content";
 import { db, type DiagnosticRow } from "@/lib/fbd/server/db";
+import { PACK_W } from "@/lib/fbd/text-w";
 import { sendNotification } from "@/lib/fbd/server/mail";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -18,8 +18,9 @@ export async function POST(request: Request) {
   }
   const id = String(body.id ?? "");
   const raw = (body.notes ?? {}) as Record<string, unknown>;
+  // The question keys are the same in every version.
   const notes = Object.fromEntries(
-    PREP_QUESTIONS.map((q) => [q.key, typeof raw[q.key] === "string" ? (raw[q.key] as string).trim().slice(0, 4000) : ""]),
+    PACK_W.PREP_QUESTIONS.map((q) => [q.key, typeof raw[q.key] === "string" ? (raw[q.key] as string).trim().slice(0, 4000) : ""]),
   );
   if (!UUID.test(id) || !Object.values(notes).some(Boolean)) return NextResponse.json({ error: "invalid" }, { status: 400 });
 

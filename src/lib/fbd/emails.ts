@@ -2,7 +2,9 @@
 // notifications to info@. Pure functions: given results and links, they return the subject,
 // preview, HTML and plain text. Sending lives in server/mail.ts.
 import type { Results } from "./engine.ts";
-import { COPY, callTimePhrase } from "./content.ts";
+import { callTimePhrase } from "./content.ts";
+import type { Pack } from "./pack.ts";
+import { PACK_W } from "./text-w.ts";
 import { formatPhone } from "./phone.ts";
 
 /** Emails to her. "call" confirms her call request. */
@@ -33,9 +35,15 @@ export interface EmailContent {
 
 type Block = { p: string } | { button: string; href: string } | { link: string; before: string; href: string };
 
-const SEE = "See your full results";
-
-export function buildEmail(kind: EmailKind, r: Results, links: EmailLinks, placesFull: boolean, call?: CallDetails): EmailContent {
+export function buildEmail(
+  kind: EmailKind,
+  r: Results,
+  links: EmailLinks,
+  placesFull: boolean,
+  call?: CallDetails,
+  pack: Pack = PACK_W,
+): EmailContent {
+  const { E, COPY } = pack;
   const hi = { p: `Hi ${r.firstName},` };
   const full: Block[] = placesFull ? [{ p: COPY.placesFull }] : [];
   const book: Block = { button: COPY.call.button, href: links.call };
@@ -44,84 +52,55 @@ export function buildEmail(kind: EmailKind, r: Results, links: EmailLinks, place
   let blocks: Block[];
 
   if (kind === "day0") {
-    subject = "Your Freedom By Design results";
-    preview = "Where your business still relies on you, and where it doesn't need to.";
+    subject = E.day0.subject;
+    preview = E.day0.preview;
     blocks = [
       hi,
-      { p: "Here are your Freedom By Design results, as promised." },
-      { p: `Your instinct and your answers: ${r.email.instinct}` },
-      { p: `Where the business still relies on you most: ${r.email.relies}` },
-      { p: `Effort and return: ${r.email.effort}` },
-      { p: `The strengths your business runs on: ${r.email.strengths}` },
-      { button: SEE, href: links.results },
-      {
-        p: "If you'd like to talk them through, you can request a call with a TEL founder to clarify your results and talk through whether a 60-minute results analysis on Zoom is right for you. The analysis covers where you want to take the business, what has stood in the way so far, and whether TEL's methodology is what you need to overcome those obstacles. Requesting a call doesn't commit you to anything.",
-      },
+      { p: E.day0.intro },
+      { p: `${E.day0.instinct}: ${r.email.instinct}` },
+      { p: `${E.day0.relies}: ${r.email.relies}` },
+      { p: `${E.day0.effort}: ${r.email.effort}` },
+      { p: `${E.day0.strengths}: ${r.email.strengths}` },
+      { button: E.see, href: links.results },
+      { p: E.day0.call },
       { ...book },
     ];
   } else if (kind === "day2") {
-    subject = "Where your effort goes";
-    preview = "What you told us about your return, and what it points to.";
-    const f = r.followUp;
-    blocks = [
-      hi,
-      { p: `When you completed the Diagnostic, you told us: ${lowerFirst(f.c4Answer)}.` },
-      { p: effortParagraph(r) },
-      {
-        p: "These are exactly the questions a results analysis is for. It's 60 minutes on Zoom, built from your results, and you leave with a clear understanding of what needs to change, whether or not you work with TEL. The first step is a short call with a TEL founder.",
-      },
-      ...full,
-      book,
-    ];
+    subject = E.day2.subject;
+    preview = E.day2.preview;
+    blocks = [hi, { p: E.day2.told(lowerFirst(r.followUp.c4Answer)) }, { p: effortParagraph(r, pack) }, { p: E.day2.call }, ...full, book];
   } else if (kind === "day5") {
-    subject = "The strengths your business runs on";
-    preview = "What still depends on you is also what the business trusts you with.";
+    subject = E.day5.subject;
+    preview = E.day5.preview;
     const f = r.followUp;
-    const opening = f.returns
-      ? `You told us that ${f.returns} still ${f.verb} on you. It's easy to read that as a problem. It's also a measure of what the business trusts you with.`
-      : `You told us nothing in particular depends on you that someone else could handle. Your answers show the business running on ${f.strengthsList}.`;
-    blocks = [
-      hi,
-      { p: opening },
-      ...r.part4.lines.map((line) => ({ p: line })),
-      {
-        p: "Where a strength sits matters as much as the strength itself. If you'd like to explore where yours would do more for you, a results call is a good place to start.",
-      },
-      ...full,
-      book,
-    ];
+    const opening = f.returns ? E.day5.opening(f.returns, f.verb) : pack.R.day5None(f.strengthsList);
+    blocks = [hi, { p: opening }, ...r.part4.lines.map((line) => ({ p: line })), { p: E.day5.call }, ...full, book];
   } else if (kind === "day9") {
-    subject = "Your results call";
-    preview = "The last email in this series.";
+    subject = E.day9.subject;
+    preview = E.day9.preview;
     blocks = [
       hi,
-      { p: "This is the last email in this series." },
-      {
-        p: "If you'd like to talk your results through, request a call with a TEL founder. If it's right for you, a 60-minute results analysis on Zoom then covers three things: where you want to take the business, what has stood in the way so far, and whether TEL's methodology is what you need to overcome those obstacles. You leave with a clear understanding of what needs to change, whether or not you work with TEL.",
-      },
+      { p: E.day9.last },
+      { p: E.day9.call },
       ...full,
       book,
-      { before: "If now isn't the right time, your results are still here: ", link: SEE, href: links.results },
+      { before: E.day9.notNow, link: E.see, href: links.results },
     ];
   } else {
-    // Her call request confirmation (spec: repeats when the founder will call, links back to the notes page).
+    // The call request confirmation (spec: repeats when the founder will call, links back to the notes page).
     const when = call ? callTimePhrase(call.times) : "";
-    subject = COPY.call.done.replace(/\.$/, "");
-    preview = "A TEL founder will phone you within one business day.";
+    subject = E.call.subject;
+    preview = E.call.preview;
     blocks = [
       hi,
-      {
-        p: `A TEL founder will phone you${call ? ` on ${formatPhone(call.phone)}` : ""} within one business day${when ? `, ${when},` : ""} to clarify your results and talk through whether a 60-minute results analysis on Zoom is right for you.`,
-      },
-      {
-        p: "Before your call, you're welcome to note down one real situation connected to your results. These questions are optional, and a few notes are enough to help the founder make the most of your call.",
-      },
-      { button: "Add notes for your call", href: links.call },
-      { before: "Your results are still here: ", link: SEE, href: links.results },
+      { p: E.call.phone(call ? ` on ${formatPhone(call.phone)}` : "", when) },
+      { p: E.call.notes },
+      { button: E.call.notesButton, href: links.call },
+      { before: E.call.results, link: E.see, href: links.results },
     ];
   }
 
-  return { subject, preview, html: renderHtml(blocks, preview, links), text: renderText(blocks, links) };
+  return { subject, preview, html: renderHtml(blocks, preview, links, pack), text: renderText(blocks, links, pack) };
 }
 
 /** Everything info@ needs about one prospect. Built from her stored row in server/notify.ts. */
@@ -154,19 +133,26 @@ const TYPE_LABEL: Record<Results["type"], string> = {
 };
 
 /** Internal emails to info@ (spec: "Completion notification" and the call request notification). */
-export function buildNotification(kind: NotifyKind, s: ProspectSummary): { subject: string; html: string; text: string } {
+export function buildNotification(
+  kind: NotifyKind,
+  s: ProspectSummary,
+  pack: Pack = PACK_W,
+): { subject: string; html: string; text: string } {
+  const { him, his } = pack.E;
+  const tag = pack.audience === "m" ? "[Men] " : "";
   const subject =
-    kind === "notify_new"
+    tag +
+    (kind === "notify_new"
       ? `New diagnostic: ${s.firstName} · ${TYPE_LABEL[s.resultType]}`
       : kind === "notify_call"
         ? `Call request: ${s.firstName}${s.phone ? ` · ${s.phone}` : ""}`
-        : `Call notes: ${s.firstName}`;
+        : `Call notes: ${s.firstName}`);
   const intro =
     kind === "notify_new"
       ? `${s.firstName} has just completed the Freedom By Design Diagnostic.`
       : kind === "notify_call"
-        ? `${s.firstName} has requested a results call. Phone her within one business day.`
-        : `${s.firstName} has sent notes for her results call.`;
+        ? `${s.firstName} has requested a results call. Phone ${him} within one business day.`
+        : `${s.firstName} has sent notes for ${his} results call.`;
 
   const rows: [string, string][] = [];
   if (kind === "notify_call" && s.call) {
@@ -174,6 +160,7 @@ export function buildNotification(kind: NotifyKind, s: ProspectSummary): { subje
     rows.push(["Wants to talk through", s.call.topic ?? "Not given"]);
   }
   rows.push(
+    ["Version", pack.E.audienceLabel],
     ["Name", s.firstName],
     ["Email", s.email],
     ["Mobile", s.phone ?? "Not given"],
@@ -185,7 +172,7 @@ export function buildNotification(kind: NotifyKind, s: ProspectSummary): { subje
     ["Focus areas", s.focusAreas ?? "None"],
     ["Wants to make happen (C01)", s.goal],
     ["Greatest value (C02)", s.instinct],
-    ["Still depends on her (C03)", s.dependsOn],
+    [`Still depends on ${him} (C03)`, s.dependsOn],
     ["Effort and return (C04)", s.effortReturn],
   );
   const notes = kind === "notify_notes" ? (s.notes ?? []).filter((n) => n.answer.trim()) : [];
@@ -200,31 +187,29 @@ export function buildNotification(kind: NotifyKind, s: ProspectSummary): { subje
 <p style="font-family:${SANS};font-size:15px;line-height:1.6;color:#060708;margin:0 0 18px">${esc(intro)}</p>
 ${notes.map((n) => `<p style="font-family:${SANS};font-size:14px;line-height:1.6;color:#060708;margin:0 0 14px"><b>${esc(n.label)}</b><br>${esc(n.answer).replace(/\n/g, "<br>")}</p>`).join("")}
 <table role="presentation" cellpadding="0" cellspacing="0">${rows.map(([l, v]) => cell(l, v, hrefFor(l, v))).join("")}</table>
-<p style="font-family:${SANS};font-size:14px;margin:20px 0 0"><a href="${esc(s.resultsUrl)}" style="color:#7B4444">Open her results</a></p>
+<p style="font-family:${SANS};font-size:14px;margin:20px 0 0"><a href="${esc(s.resultsUrl)}" style="color:#7B4444">Open ${his} results</a></p>
 </body></html>`;
   const text = [
     intro,
     ...notes.map((n) => `${n.label}\n${n.answer}`),
     rows.map(([l, v]) => `${l}: ${v}`).join("\n"),
-    `Her results: ${s.resultsUrl}`,
+    `Results: ${s.resultsUrl}`,
   ].join("\n\n");
   return { subject, html, text };
 }
 
-/** Day 2 paragraph for her C04 answer. A pointer that's empty drops the sentence that names it. */
-export function effortParagraph(r: Results): string {
+/** Day 2 paragraph for the C04 answer. A pointer that's empty drops the sentence that names it. */
+export function effortParagraph(r: Results, pack: Pack = PACK_W): string {
+  const { E } = pack;
   const { timePointer: time, moneyPointer: money, c4 } = r.followUp;
   const look = (parts: (string | null)[]) => {
     const named = parts.filter(Boolean) as string[];
-    return named.length ? ` Your answers pointed to where to look: ${named.join(" and ")}.` : "";
+    return named.length ? ` ${E.effort.look} ${named.join(" and ")}.` : "";
   };
-  if (c4 === 0)
-    return `The business is asking more of you than it returns, in money and in time.${look([time, money])} When both are true, the useful question isn't how to work harder. It's what the business needs you for that it shouldn't.`;
-  if (c4 === 1)
-    return `The business is paying its way, but your hours are still part of the price.${look([time])} The useful question is which of those hours the business genuinely needs from you.`;
-  if (c4 === 2)
-    return `You have the time, but the return hasn't followed yet.${look([money])} The useful question is whether your effort is going where the business earns most.`;
-  return "Your effort and return feel balanced. The useful question is what keeps it that way as the business grows, and what would put it at risk.";
+  if (c4 === 0) return E.effort.p0(look([time, money]));
+  if (c4 === 1) return E.effort.p1(look([time]));
+  if (c4 === 2) return E.effort.p2(look([money]));
+  return E.effort.p3;
 }
 
 function lowerFirst(s: string) {
@@ -238,40 +223,45 @@ function esc(s: string) {
 const SERIF = "'Playfair Display', Georgia, 'Times New Roman', serif";
 const SANS = "Montserrat, 'Helvetica Neue', Arial, sans-serif";
 
-function renderHtml(blocks: Block[], preview: string, links: EmailLinks): string {
+/** Email colours: the women's ivory and bronze; the men's near-black with a hi-vis amber button. */
+const EMAIL_THEME = {
+  w: { bg: "#F6F1E9", text: "#060708", muted: "#5b6070", rule: "#D4C7B7", link: "#7B4444", button: "#A07848", buttonText: "#F6F1E9", scheme: "light only" },
+  m: { bg: "#111316", text: "#EDEBE6", muted: "#9AA0A8", rule: "#2A2F36", link: "#F2A93B", button: "#F2A93B", buttonText: "#0B0C0E", scheme: "dark only" },
+} as const;
+
+function renderHtml(blocks: Block[], preview: string, links: EmailLinks, pack: Pack): string {
+  const t = EMAIL_THEME[pack.audience];
   const body = blocks
     .map((b) => {
       if ("button" in b)
-        return `<tr><td style="padding:12px 0 28px"><a href="${esc(b.href)}" style="display:inline-block;background:#A07848;color:#F6F1E9;font-family:${SANS};font-size:12px;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;padding:15px 30px">${esc(b.button)}</a></td></tr>`;
+        return `<tr><td style="padding:12px 0 28px"><a href="${esc(b.href)}" style="display:inline-block;background:${t.button};color:${t.buttonText};font-family:${SANS};font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;padding:15px 30px">${esc(b.button)}</a></td></tr>`;
       if ("link" in b)
-        return `<tr><td style="padding:0 0 18px;font-family:${SANS};font-size:16px;line-height:1.75;color:#060708">${esc(b.before)}<a href="${esc(b.href)}" style="color:#7B4444">${esc(b.link)}</a></td></tr>`;
-      return `<tr><td style="padding:0 0 18px;font-family:${SANS};font-size:16px;line-height:1.75;color:#060708">${esc(b.p)}</td></tr>`;
+        return `<tr><td style="padding:0 0 18px;font-family:${SANS};font-size:16px;line-height:1.75;color:${t.text}">${esc(b.before)}<a href="${esc(b.href)}" style="color:${t.link}">${esc(b.link)}</a></td></tr>`;
+      return `<tr><td style="padding:0 0 18px;font-family:${SANS};font-size:16px;line-height:1.75;color:${t.text}">${esc(b.p)}</td></tr>`;
     })
     .join("");
-  const unsub = links.unsubscribe
-    ? `<br><a href="${esc(links.unsubscribe)}" style="color:#5b6070">Unsubscribe</a>`
-    : "";
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>The Elevated Leader</title></head>
-<body style="margin:0;padding:0;background:#F6F1E9">
+  const unsub = links.unsubscribe ? `<br><a href="${esc(links.unsubscribe)}" style="color:${t.muted}">Unsubscribe</a>` : "";
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="${t.scheme}"><title>The Elevated Leader</title></head>
+<body style="margin:0;padding:0;background:${t.bg}">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preview)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F1E9"><tr><td align="center" style="padding:40px 20px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${t.bg}"><tr><td align="center" style="padding:40px 20px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
-<tr><td style="padding:0 0 28px;border-bottom:1px solid #D4C7B7;font-family:${SERIF};font-size:20px;color:#060708">The Elevated Leader</td></tr>
+<tr><td style="padding:0 0 28px;border-bottom:1px solid ${t.rule};font-family:${SERIF};font-size:20px;color:${t.text}">The Elevated Leader</td></tr>
 <tr><td style="height:32px"></td></tr>
 ${body}
-<tr><td style="padding:8px 0 0;font-family:${SERIF};font-size:18px;color:#060708">The Elevated Leader</td></tr>
-<tr><td style="padding:40px 0 0;border-top:1px solid #D4C7B7"></td></tr>
-<tr><td style="font-family:${SANS};font-size:12px;line-height:1.7;color:#5b6070">You're receiving this because you completed the Freedom By Design Diagnostic.${unsub}</td></tr>
+<tr><td style="padding:8px 0 0;font-family:${SERIF};font-size:18px;color:${t.text}">${esc(pack.E.signOff)}</td></tr>
+<tr><td style="padding:40px 0 0;border-top:1px solid ${t.rule}"></td></tr>
+<tr><td style="font-family:${SANS};font-size:12px;line-height:1.7;color:${t.muted}">${esc(pack.E.footer)}${unsub}</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
-function renderText(blocks: Block[], links: EmailLinks): string {
+function renderText(blocks: Block[], links: EmailLinks, pack: Pack): string {
   const lines = blocks.map((b) => {
     if ("button" in b) return `${b.button}: ${b.href}`;
     if ("link" in b) return `${b.before}${b.href}`;
     return b.p;
   });
-  lines.push("The Elevated Leader", "", "You're receiving this because you completed the Freedom By Design Diagnostic.");
+  lines.push(pack.E.signOff, "", pack.E.footer);
   if (links.unsubscribe) lines.push(`Unsubscribe: ${links.unsubscribe}`);
   return lines.join("\n\n");
 }

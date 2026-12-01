@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { CALL_TIMES, CALL_TOPICS, COPY, PREP_QUESTIONS, callTimePhrase } from "@/lib/fbd/content";
+import { CALL_TIMES, callTimePhrase } from "@/lib/fbd/content";
 import { formatPhone, normalisePhone } from "@/lib/fbd/phone";
 import { cn } from "@/lib/utils";
-import { btnPrimary, btnSecondary, field, label } from "./styles";
+import { usePack } from "./PackContext";
+import { btnPrimary, btnSecondary, choice, field, label } from "./styles";
 
 export interface CallState {
   phone: string;
@@ -16,10 +17,6 @@ export interface CallState {
 
 const h1 = "font-heading text-[clamp(28px,3.4vw,40px)] leading-[1.18] text-obsidian outline-none";
 const eyebrow = "mb-5 block text-xs font-semibold uppercase tracking-[0.2em] text-bronze";
-const choice =
-  "flex cursor-pointer items-start gap-3 border px-4 py-2.5 text-[15px] leading-[1.45] transition-colors duration-150 md:gap-4 md:px-5 md:py-3.5 md:text-base";
-const on = "border-rosewood bg-white shadow-[inset_0_0_0_1px_#7b4444]";
-const off = "border-[rgba(50,56,71,0.3)] hover:bg-[rgba(255,255,255,0.7)]";
 
 /**
  * The call request page (spec: "Call request page"), then her confirmation with the optional
@@ -38,6 +35,7 @@ export function CallRequest({
   onBack: () => void;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
 }) {
+  const { COPY, CALL_TOPICS, PREP_QUESTIONS } = usePack();
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -61,7 +59,7 @@ export function CallRequest({
       onChange({ requested: true });
       window.scrollTo(0, 0);
     } catch {
-      setError("Something went wrong. Please try again, or reply to your results email and we'll call you.");
+      setError(COPY.call.error);
     }
     setWorking(false);
   };
@@ -79,7 +77,7 @@ export function CallRequest({
       if (!res.ok) throw new Error();
       onChange({ notesSent: true });
     } catch {
-      setError("Something went wrong. Please try again, or bring your notes to the call instead.");
+      setError(COPY.call.notesError);
     }
     setWorking(false);
   };
@@ -87,22 +85,18 @@ export function CallRequest({
   if (call.requested) {
     const when = callTimePhrase(call.times);
     return (
-      <div className="fbd-enter mx-auto max-w-[760px] px-6 py-14 md:py-20">
+      <div data-tone="green" className="fbd-enter mx-auto max-w-[760px] px-6 py-14 md:py-20">
         <span className={eyebrow}>{COPY.call.eyebrow}</span>
         <h1 ref={headingRef} tabIndex={-1} className={h1}>
           {COPY.call.done}
         </h1>
-        <p className="mt-6 max-w-[62ch] leading-[1.8] text-slate">
-          A TEL founder will phone you on {formatPhone(call.phone)} within one business day
-          {when ? `, ${when},` : ""} to clarify your results and talk through whether a 60-minute results analysis on Zoom is
-          right for you.
-        </p>
+        <p className="mt-6 max-w-[62ch] leading-[1.8] text-slate">{COPY.call.doneBody(formatPhone(call.phone), when)}</p>
 
         <section className="mt-14 border-t border-warm-stone pt-10">
           <h2 className="font-sans text-[clamp(20px,2.2vw,24px)] font-semibold leading-[1.3] text-obsidian">{COPY.call.notesHeading}</h2>
           {call.notesSent ? (
             <p className="mt-4 max-w-[62ch] leading-[1.8] text-slate" role="status">
-              Thank you. Your notes are with the founder, ready for your call.
+              {COPY.call.notesThanks}
             </p>
           ) : (
             <>
@@ -130,7 +124,7 @@ export function CallRequest({
                   onClick={sendNotes}
                   disabled={working || !Object.values(notes).some((v) => v.trim())}
                 >
-                  {working ? "Sending…" : COPY.call.notesButton}
+                  {working ? COPY.call.sending : COPY.call.notesButton}
                 </button>
                 <span className="text-[14px] text-slate">{COPY.call.notesAlt}</span>
               </div>
@@ -156,7 +150,7 @@ export function CallRequest({
     onChange({ times: call.times.includes(t) ? call.times.filter((x) => x !== t) : [...call.times, t] });
 
   return (
-    <div className="fbd-enter mx-auto max-w-[760px] px-6 py-14 md:py-20">
+    <div data-tone="amber" className="fbd-enter mx-auto max-w-[760px] px-6 py-14 md:py-20">
       <span className={eyebrow}>{COPY.call.eyebrow}</span>
       <h1 ref={headingRef} tabIndex={-1} className={h1}>
         {COPY.call.heading}
@@ -185,7 +179,7 @@ export function CallRequest({
           aria-invalid={phoneTouched && !phoneOk}
           className={field}
         />
-        {phoneTouched && !phoneOk && <p className="mt-2 text-[13px] text-rosewood">Please check your mobile number.</p>}
+        {phoneTouched && !phoneOk && <p className="mt-2 text-[13px] text-rosewood">{COPY.email.phoneError}</p>}
 
         <fieldset className="mt-8">
           <legend className="text-[14px] font-semibold">
@@ -193,7 +187,7 @@ export function CallRequest({
           </legend>
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
             {CALL_TIMES.map((t) => (
-              <label key={t} className={cn(choice, call.times.includes(t) ? on : off)}>
+              <label key={t} className={cn(choice, call.times.includes(t) && "fbd-on")}>
                 <input
                   type="checkbox"
                   checked={call.times.includes(t)}
@@ -210,7 +204,7 @@ export function CallRequest({
           <legend className="text-[14px] font-semibold">{COPY.call.topic}</legend>
           <div className="mt-3 grid gap-2">
             {CALL_TOPICS.map((t) => (
-              <label key={t} className={cn(choice, call.topic === t ? on : off)}>
+              <label key={t} className={cn(choice, call.topic === t && "fbd-on")}>
                 <input
                   type="radio"
                   name="fbd-call-topic"
@@ -226,8 +220,7 @@ export function CallRequest({
 
         {!diagnosticId && (
           <p className="mt-6 text-[14px] text-rosewood" role="alert">
-            We couldn&apos;t save your results just now, so we can&apos;t take your request here. Please reply to your results
-            email and we&apos;ll call you.
+            {COPY.call.noSave}
           </p>
         )}
         {error && (
@@ -241,7 +234,7 @@ export function CallRequest({
             {COPY.call.back}
           </button>
           <button type="submit" className={btnPrimary} disabled={!canSend}>
-            {working ? "Sending…" : COPY.call.button}
+            {working ? COPY.call.sending : COPY.call.button}
           </button>
         </nav>
       </form>

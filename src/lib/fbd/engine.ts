@@ -1,21 +1,9 @@
 // Freedom By Design Diagnostic — scoring and results logic, Build Specification v2.5.
 // Pure functions only: the same output feeds the results page and the emails.
 
-import {
-  AREA,
-  AREA_BANDS,
-  AREA_IN,
-  C01,
-  C02,
-  C03,
-  C03_NONE,
-  C04,
-  DIMENSIONS,
-  PRACTICES,
-  REVERSED,
-  STATEMENTS,
-  SCALE,
-} from "./content.ts";
+import { AREA_BANDS, C01, C02, C03_NONE, C04, DIMENSIONS, REVERSED, STATEMENTS } from "./content.ts";
+import type { Pack } from "./pack.ts";
+import { PACK_W } from "./text-w.ts";
 
 export interface DiagnosticAnswers {
   /** 27 answers in ID order (index 0 = Q01), each 1–4 as chosen. */
@@ -232,8 +220,11 @@ export interface Results {
   };
 }
 
-export function buildResults(input: DiagnosticAnswers): Results {
+export function buildResults(input: DiagnosticAnswers, pack: Pack = PACK_W): Results {
+  const { R, AREA, AREA_IN, C01, C02, C03, C04, PRACTICES, STATEMENTS, SCALE, AREA_BANDS } = pack;
   const r = score(input.answers);
+  const bandLabel = (total: number) =>
+    total <= 17 ? AREA_BANDS.heavily : total <= 26 ? AREA_BANDS.partly : AREA_BANDS.carries;
   const instinct = C02[input.c2].instinct;
   const future = C01[input.c1];
   const none = input.c3.includes(C03_NONE);
@@ -244,63 +235,43 @@ export function buildResults(input: DiagnosticAnswers): Results {
   const focusPhrases = r.focus.map((i) => PRACTICES[i]);
 
   // Part 1: instinct and answers.
-  const said = `You told us the greatest value would come from ${instinct}.`;
+  const said = R.said(instinct);
   let part1: Results["part1"];
   if (r.type === "one") {
     part1 =
       r.primary === input.c2
-        ? {
-            heading: "Your instinct and your answers agree",
-            body: `${said} Your answers point to the same place. When instinct and evidence agree, the useful question isn't where to look. It's why this hasn't changed already.`,
-          }
-        : {
-            heading: "Your answers point somewhere different",
-            body: `${said} Your answers point to ${AREA[r.primary!]}. The area that takes most of your attention isn't always the one creating the demand, so this difference is worth a closer look.`,
-          };
+        ? { heading: R.agree.heading, body: R.agree.body(said) }
+        : { heading: R.differ.heading, body: R.differ.body(said, AREA[r.primary!]) };
   } else if (r.type === "multi") {
     part1 = {
-      heading: "Your answers point to more than one place",
-      body:
-        `${said} Your answers show the business relying on you in ${eligibleNames}, with no clear starting point between them.` +
-        (r.eligible.includes(input.c2)
-          ? ` One of these, ${AREA[input.c2]}, is also where your instinct pointed, which makes it a natural place to start.`
-          : ""),
+      heading: R.multi.heading,
+      body: R.multi.body(said, eligibleNames) + (r.eligible.includes(input.c2) ? R.multi.instinctToo(AREA[input.c2]) : ""),
     };
   } else if (r.type === "strong") {
-    part1 = {
-      heading: "Your business already carries a great deal without you",
-      body: `${said} Your answers show all three areas carrying the business without relying on you day to day. Your instinct is less about closing a gap and more about where to build next.`,
-    };
+    part1 = { heading: R.strong.heading, body: R.strong.body(said) };
   } else {
-    part1 = {
-      heading: "Your answers don't point to one place",
-      body: `${said} Your answers are uneven, but no single area shows the business consistently relying on you. The detail sits in individual answers, which the next section names.`,
-    };
+    part1 = { heading: R.uneven.heading, body: R.uneven.body(said) };
   }
 
   // Part 2: where the business relies on you.
   let main: string;
   let bullets: string[] = focusPhrases;
   if (r.type === "one") {
-    main = `Of the three areas, the business relies on you most in ${AREA_IN[r.primary!]}. Your answers show this most clearly in:`;
+    main = R.mainOne(AREA_IN[r.primary!]);
   } else if (r.type === "multi") {
-    main = `The business relies on you in ${eligibleNames}, and no single area stands clearly ahead. Across them, your answers show this most clearly in:`;
+    main = R.mainMulti(eligibleNames);
   } else if (r.type === "strong") {
-    main = "All three areas are carrying the business without relying on you day to day. None of your answers signals a heavy reliance.";
+    main = R.mainStrong;
     bullets = [];
   } else if (focusPhrases.length) {
-    main = "No area as a whole shows the business consistently relying on you. A few individual answers do, most clearly:";
+    main = R.mainUneven;
   } else {
-    main = "Across your answers, nothing stands out as the business relying on you.";
+    main = R.mainNothing;
     bullets = [];
   }
 
   const c3Line =
-    none || !choices.length
-      ? "You told us nothing in particular depends on you that someone else could handle."
-      : r.type === "strong"
-        ? `Even so, you told us that ${returns} still ${verb} on you.`
-        : `You also told us that ${returns} still ${verb} on you, even though someone else could handle them.`;
+    none || !choices.length ? R.c3None : r.type === "strong" ? R.c3Strong(returns, verb) : R.c3Other(returns, verb);
 
   const starts = r.type === "one" ? [r.primary!] : r.type === "multi" ? r.eligible : [];
   const areas: ResultsArea[] = r.areas.map((a) => {
@@ -308,95 +279,61 @@ export function buildResults(input: DiagnosticAnswers): Results {
     return {
       index: a.index,
       name: capitalise(AREA[a.index]),
-      band: a.band,
+      band: bandLabel(a.total),
       markerPct: a.markerPct,
       isStart,
-      tag: isStart ? (r.type === "multi" ? "A starting point" : "Your starting point") : null,
+      tag: isStart ? (r.type === "multi" ? R.tagMulti : R.tagOne) : null,
       dimensions: r.dimensions.slice(a.index * 3, a.index * 3 + 3).map((d) => ({
         name: d.name,
-        line: d.line,
+        line: pack.DIMENSION_LINES[d.index],
         markerPct: d.markerPct,
         lookHere: d.lookHere,
-        tag: d.lookHere && isStart ? "Look here first" : null,
+        tag: d.lookHere && isStart ? R.tagLookHere : null,
       })),
     };
   });
 
   // Part 3: effort and return.
-  const P3 = [
-    [
-      "Your effort isn't matched by what you get back",
-      "You told us you're not getting the pay or profit you want, and you have little or no time freedom. The business is asking more of you than it returns, in money and in time.",
-    ],
-    [
-      "The business rewards you, but it still needs your time",
-      "You're content with your pay and the business's profit, but you have little or no time freedom. The business is paying its way while still depending on your hours.",
-    ],
-    [
-      "You have the time, but not yet the return",
-      "You have the time freedom you want, but you're underpaying yourself or not leaving enough profit in the business. The effort you put in isn't yet coming back as pay or profit.",
-    ],
-    [
-      "Your effort and your return feel balanced",
-      "You told us you're content with your pay, profit and time freedom, and that your challenges lie elsewhere. That balance is worth protecting as the business changes.",
-    ],
-  ][input.c4];
+  const P3 = R.part3[input.c4];
   const pointers: string[] = [];
   if ((input.c4 === 0 || input.c4 === 1) && r.timePointer !== null) pointers.push(PRACTICES[r.timePointer]);
   if ((input.c4 === 0 || input.c4 === 2) && r.moneyPointer !== null) pointers.push(PRACTICES[r.moneyPointer]);
   const part3: Results["part3"] = {
     heading: P3[0],
     body: P3[1],
-    lead: input.c4 < 3 && pointers.length ? "Your answers point to where to look:" : null,
+    lead: input.c4 < 3 && pointers.length ? R.part3Lead : null,
     bullets: input.c4 < 3 ? pointers : [],
-    fallback:
-      input.c4 < 3 && !pointers.length
-        ? "Your answers don't single out where it goes, which makes it a good question for your results call."
-        : null,
+    fallback: input.c4 < 3 && !pointers.length ? R.part3Fallback : null,
   };
 
   // Part 4: the strengths your business runs on.
   const strengthPhrases = r.strengths.map((i) => PRACTICES[i]);
   const lines = choices.map(
-    (i, k) =>
-      `${C03[i].strength}. The business relies on it for ${C03[i].choice}. It would do more for you in ${C03[i].elsewhere}${k === 0 ? ", " + future.futureClause : ""}.`,
+    (i, k) => `${R.part4Line(C03[i].strength, C03[i].choice, C03[i].elsewhere)}${k === 0 ? ", " + future.futureClause : ""}.`,
   );
   let part4: Results["part4"];
   if (choices.length) {
     part4 = {
-      opening:
-        "What still depends on you is also what the business relies on you for. That makes each one a strength, and a clue to where it could do more for you.",
+      opening: R.part4Opening,
       lines,
-      lead: strengthPhrases.length ? "Your answers also show the business already running well on:" : null,
+      lead: strengthPhrases.length ? R.part4AlsoLead : null,
       bullets: strengthPhrases,
       fallback: null,
     };
   } else if (strengthPhrases.length) {
-    part4 = { opening: null, lines: [], lead: "Your answers show the business already running well on:", bullets: strengthPhrases, fallback: null };
+    part4 = { opening: null, lines: [], lead: R.part4OnlyLead, bullets: strengthPhrases, fallback: null };
   } else {
-    part4 = {
-      opening: null,
-      lines: [],
-      lead: null,
-      bullets: [],
-      fallback:
-        "Your answers don't yet single out a strength the business runs on. That's worth exploring on your call, because every business runs on something.",
-    };
+    part4 = { opening: null, lines: [], lead: null, bullets: [], fallback: R.part4Fallback };
   }
 
   // Part 5: {stood_in_way}.
   const first = {
-    one: () => `the business relying on you in ${AREA_IN[r.primary!]}`,
-    multi: () => `the business relying on you in ${eligibleNames}`,
-    strong: () => (none || !choices.length ? "keeping what works as the business grows" : `what still depends on you: ${returns}`),
-    uneven: () => `a few specific practices, most clearly ${focusPhrases[0] ?? "individual statements"}`,
+    one: () => R.stoodOne(AREA_IN[r.primary!]),
+    multi: () => R.stoodMulti(eligibleNames),
+    strong: () => (none || !choices.length ? R.stoodStrongNone : R.stoodStrongReturns(returns)),
+    uneven: () => R.stoodUneven(focusPhrases[0] ?? "individual statements"),
   }[r.type]();
-  const second = [
-    "a return that doesn't yet match your effort",
-    "the hours the business still needs from you",
-    "pay or profit that doesn't yet match your effort",
-    null,
-  ][input.c4];
+  const second = R.stoodSecond[input.c4];
 
   const evidence = [0, 1, 2].map((a) => ({
     area: capitalise(AREA[a]),
@@ -412,7 +349,7 @@ export function buildResults(input: DiagnosticAnswers): Results {
     firstName: input.firstName,
     part1,
     part2: {
-      heading: r.type === "strong" ? "How much the business relies on you" : "Where the business still relies on you most",
+      heading: r.type === "strong" ? R.part2HeadingStrong : R.part2Heading,
       main,
       bullets,
       c3Line,
@@ -423,17 +360,14 @@ export function buildResults(input: DiagnosticAnswers): Results {
     part5: {
       future: future.future,
       stoodInWay: first + (second ? ", and " + second : ""),
-      third:
-        r.type === "strong"
-          ? "Whether TEL's methodology is what you need to keep building on what works."
-          : "Whether TEL's methodology is what you need to overcome what has stood in the way.",
+      third: r.type === "strong" ? R.thirdStrong : R.third,
     },
     evidence,
     email: {
       instinct: part1.heading,
       relies: main.split(". ")[0].replace(/:$/, "").replace(/\.$/, "") + ".",
       effort: part3.heading,
-      strengths: lines[0] ?? "You told us nothing in particular depends on you that someone else could handle.",
+      strengths: lines[0] ?? R.emailStrengthsNone,
     },
     followUp: {
       c4: input.c4,

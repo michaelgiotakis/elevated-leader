@@ -2,13 +2,20 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { C01, C02, C03, C03_MAX, C03_NONE, C03_NONE_LABEL, C04, COPY, DISPLAY_ORDER, SCALE, STATEMENTS } from "@/lib/fbd/content";
+import { C03_MAX, C03_NONE, DISPLAY_ORDER, STATEMENTS } from "@/lib/fbd/content";
+import type { Audience } from "@/lib/fbd/pack";
+import { HOME } from "@/lib/fbd/packs";
 import { buildResults } from "@/lib/fbd/engine";
 import { cn } from "@/lib/utils";
 import { normalisePhone } from "@/lib/fbd/phone";
 import { Results } from "./Results";
 import { CallRequest, type CallState } from "./CallRequest";
-import { btnPrimary, btnSecondary, field, label } from "./styles";
+import { PackProvider, usePack } from "./PackContext";
+import { btnPrimary, btnSecondary, choice, field, label } from "./styles";
+
+/** Accent per section (men's version): the colour shifts as the diagnostic moves along. */
+type Tone = "amber" | "blue" | "rust" | "green";
+const AREA_TONE: Tone[] = ["green", "rust", "blue"];
 
 type View = "landing" | "c01" | "c02" | "q" | "c03" | "c04" | "email" | "results" | "call";
 
@@ -35,7 +42,8 @@ interface State {
 
 export type SavedDiagnostic = Pick<State, "answers" | "c1" | "c2" | "c3" | "c4" | "firstName" | "email" | "phone" | "consent" | "call" | "diagnosticId">;
 
-const STORAGE_KEY = "fbd-diagnostic-v1";
+/** Each version keeps its own progress, so the two never mix in one browser. */
+const STORAGE_KEY: Record<Audience, string> = { w: "fbd-diagnostic-v1", m: "fbd-diagnostic-m-v1" };
 
 const initial: State = {
   view: "landing",
@@ -64,11 +72,30 @@ const actionBar =
   "sticky bottom-0 z-10 -mx-6 mt-6 flex justify-between gap-3 border-t border-warm-stone bg-ivory px-6 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:static md:mx-0 md:mt-10 md:border-0 md:bg-transparent md:p-0";
 const barButton = " flex-1 md:flex-none";
 
-export function Diagnostic({
+type Props = {
+  placesFull: boolean;
+  /** A results link: show these saved results instead of this tab's progress. */
+  saved?: SavedDiagnostic;
+  /** Open the call request page (or the confirmation) instead of the results. */
+  openCall?: boolean;
+};
+
+/** The diagnostic, in the women's (w) or men's (m) version. */
+export function Diagnostic({ audience, ...props }: Props & { audience: Audience }) {
+  return (
+    <PackProvider audience={audience}>
+      <Flow audience={audience} {...props} />
+    </PackProvider>
+  );
+}
+
+function Flow({
+  audience,
   placesFull,
   saved,
   openCall,
 }: {
+  audience: Audience;
   placesFull: boolean;
   /** A results link: show these saved results instead of this tab's progress. */
   saved?: SavedDiagnostic;
@@ -83,13 +110,16 @@ export function Diagnostic({
   // A number she's still typing isn't wrong yet: check it once she leaves the field.
   const [phoneTouched, setPhoneTouched] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const pack = usePack();
+  const { C01, C02, C03, C03_NONE_LABEL, C04, COPY, SCALE } = pack;
+  const storageKey = STORAGE_KEY[audience];
 
   // Keep answers through a refresh. Storage can be unavailable; the flow works without it.
   useEffect(() => {
     if (saved) return;
     let restored: Partial<State> = {};
     try {
-      const stored = sessionStorage.getItem(STORAGE_KEY);
+      const stored = sessionStorage.getItem(storageKey);
       if (stored) restored = JSON.parse(stored);
     } catch {}
     // Capture the guide's UTM tags and the referring page on arrival.
@@ -100,13 +130,13 @@ export function Diagnostic({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setS({ ...initial, ...restored, ...arrival, referrer: (arrival as Partial<State>).referrer ?? restored.referrer ?? document.referrer });
     setLoaded(true);
-  }, [saved]);
+  }, [saved, storageKey]);
   useEffect(() => {
     if (!loaded || saved) return;
     try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      sessionStorage.setItem(storageKey, JSON.stringify(s));
     } catch {}
-  }, [s, loaded, saved]);
+  }, [s, loaded, saved, storageKey]);
 
   // Each screen starts at the top, with focus on its heading.
   const firstRender = useRef(true);
@@ -134,17 +164,17 @@ export function Diagnostic({
       c3: s.c3,
       c4: s.c4!,
       firstName: s.firstName.trim(),
-    });
-  }, [complete, s]);
+    }, pack);
+  }, [complete, s, pack]);
 
   // Starting again keeps where she came from. On a results link, it returns to the start page.
   const retake = () => {
     const fresh: State = { ...initial, view: "c01", utm: s.utm, referrer: s.referrer };
     if (saved) {
       try {
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+        sessionStorage.setItem(storageKey, JSON.stringify(fresh));
       } catch {}
-      window.location.assign("/");
+      window.location.assign(HOME[audience]);
       return;
     }
     setS(fresh);
@@ -169,6 +199,7 @@ export function Diagnostic({
           firstName: s.firstName,
           email: s.email,
           phone: s.phone,
+          audience,
           consent: s.consent,
           utm: s.utm,
           referrer: s.referrer,
@@ -192,7 +223,7 @@ export function Diagnostic({
 
   if (s.view === "landing") {
     return (
-      <section className="mx-auto grid max-w-[1280px] gap-12 px-6 py-16 md:px-10 lg:grid-cols-12 lg:gap-16 lg:py-24">
+      <section data-tone="amber" className="mx-auto grid max-w-[1280px] gap-12 px-6 py-16 md:px-10 lg:grid-cols-12 lg:gap-16 lg:py-24">
         <div className="fbd-enter lg:col-span-6 lg:self-center">
           <p className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-bronze">{COPY.landing.eyebrow}</p>
           <h1 ref={headingRef} tabIndex={-1} className="font-heading text-[clamp(36px,4.6vw,60px)] leading-[1.1] text-obsidian outline-none">
@@ -204,7 +235,14 @@ export function Diagnostic({
           </button>
           <p className="mt-6 text-[13px] text-slate">{COPY.landing.meta}</p>
         </div>
-        <aside className="relative min-h-[420px] overflow-hidden lg:col-span-6 lg:min-h-[560px]">
+        <aside
+          className={cn(
+            "relative min-h-[420px] overflow-hidden lg:col-span-6 lg:min-h-[560px]",
+            audience === "m" && "fbd-m-hero min-h-[320px] lg:min-h-[480px]",
+          )}
+        >
+          {audience === "w" && (
+            <>
           <Image
             src="/images/editorial-webp/diagnostic-hero-editorial.webp"
             alt=""
@@ -215,6 +253,8 @@ export function Diagnostic({
             unoptimized
           />
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(22,29,41,0.96),rgba(22,29,41,0.7)_45%,rgba(22,29,41,0.1))]" />
+            </>
+          )}
           <div className="absolute inset-x-0 bottom-0 p-8 md:p-10">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-warm-stone">{COPY.landing.panelTitle}</p>
             <p className="max-w-[46ch] text-[16px] leading-[1.75] text-ivory">{COPY.landing.panel}</p>
@@ -289,7 +329,7 @@ export function Diagnostic({
       <div>
         <div className="flex justify-between gap-4 text-[13px] text-slate">
           <span>
-            Statement {s.idx + 1} of {DISPLAY_ORDER.length}
+            {COPY.statements.counter(s.idx + 1, DISPLAY_ORDER.length)}
           </span>
           <span>{COPY.statements.period}</span>
         </div>
@@ -316,7 +356,7 @@ export function Diagnostic({
         <fieldset>
           <legend className="contents">
             <h1 ref={headingRef} tabIndex={-1} className={h1}>
-              {STATEMENTS[id]}
+              {pack.STATEMENTS[id]}
             </h1>
           </legend>
           <div className="mt-5 grid gap-2 md:mt-8 md:gap-3">
@@ -381,7 +421,7 @@ export function Diagnostic({
     );
   } else if (s.view === "email") {
     return (
-      <Column>
+      <Column tone="green">
         <h1 ref={headingRef} tabIndex={-1} className={h1}>
           {COPY.email.heading}
         </h1>
@@ -433,7 +473,7 @@ export function Diagnostic({
             className={field}
           />
           <p id="fbd-phone-hint" className={cn("mt-2 text-[13px]", phoneTouched && !phoneOk ? "text-rosewood" : "text-slate")}>
-            {phoneTouched && !phoneOk ? "Please check your mobile number." : COPY.email.phoneHint}
+            {phoneTouched && !phoneOk ? COPY.email.phoneError : COPY.email.phoneHint}
           </p>
           {/* Hidden from people; catches form-filling bots. */}
           <div aria-hidden="true" className="absolute left-[-10000px] h-px w-px overflow-hidden">
@@ -451,7 +491,7 @@ export function Diagnostic({
           </label>
           {!complete && (
             <p className="mt-6 text-[14px] text-rosewood" role="alert">
-              A few answers are missing. Go back to complete them, and your results will be ready.
+              {COPY.email.missing}
             </p>
           )}
           <nav className={actionBar}>
@@ -459,7 +499,7 @@ export function Diagnostic({
               {COPY.email.back}
             </button>
             <button type="submit" className={btnPrimary + barButton} disabled={!complete || !phoneOk || submitting}>
-              {submitting ? "Preparing your results…" : COPY.email.submit}
+              {submitting ? COPY.email.submitting : COPY.email.submit}
             </button>
           </nav>
         </form>
@@ -469,22 +509,22 @@ export function Diagnostic({
   }
 
   return (
-    <Column>
+    <Column tone={s.view === "q" ? AREA_TONE[Math.floor(DISPLAY_ORDER[s.idx] / 9)] : "amber"}>
       {body}
       <nav className={actionBar}>
         <button type="button" className={btnSecondary + barButton} onClick={onBack}>
-          Back
+          {COPY.back}
         </button>
         <button type="button" className={btnPrimary + barButton} disabled={!canContinue} onClick={onNext}>
-          Continue
+          {COPY.next}
         </button>
       </nav>
     </Column>
   );
 }
 
-function Column({ children }: { children: React.ReactNode }) {
-  return <div className="fbd-enter mx-auto max-w-[760px] px-6 pb-10 pt-6 md:py-20">{children}</div>;
+function Column({ children, tone }: { children: React.ReactNode; tone: Tone }) {
+  return <div data-tone={tone} className="fbd-enter mx-auto max-w-[760px] px-6 pb-10 pt-6 md:py-20">{children}</div>;
 }
 
 function Question({
@@ -535,11 +575,7 @@ function Choice({
 }) {
   return (
     <label
-      className={cn(
-        "flex cursor-pointer items-start gap-3 border px-4 py-2.5 text-[15px] leading-[1.45] transition-colors duration-150 md:gap-4 md:px-5 md:py-4 md:text-base md:leading-[1.55]",
-        checked ? "border-rosewood bg-white shadow-[inset_0_0_0_1px_#7b4444]" : "border-[rgba(50,56,71,0.3)] hover:bg-[rgba(255,255,255,0.7)]",
-        disabled && "cursor-not-allowed opacity-50",
-      )}
+      className={cn(choice, checked && "fbd-on", disabled && "cursor-not-allowed opacity-50")}
     >
       <input
         type={type}

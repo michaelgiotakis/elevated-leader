@@ -1,5 +1,5 @@
 import "server-only";
-import { PREP_QUESTIONS } from "../content";
+import { packFor } from "../packs";
 import { formatPhone } from "../phone";
 import type { ProspectSummary } from "../emails";
 import { links, resultsFromRow, summaryColumns, inputFromRow, type DiagnosticRow } from "./db";
@@ -12,8 +12,9 @@ const sydney = new Intl.DateTimeFormat("en-AU", {
 
 /** Turns her stored row into what the info@ notifications show. */
 export function prospectSummary(row: DiagnosticRow): ProspectSummary {
+  const pack = packFor(row.audience);
   const r = resultsFromRow(row);
-  const s = summaryColumns(inputFromRow(row));
+  const s = summaryColumns(inputFromRow(row), pack);
   const utm = [row.utm_source, row.utm_medium, row.utm_campaign].filter(Boolean).join(" / ");
   return {
     firstName: row.first_name,
@@ -33,7 +34,7 @@ export function prospectSummary(row: DiagnosticRow): ProspectSummary {
     resultsUrl: links(row).results,
     call: row.call_requested_at ? { times: row.call_best_time ?? [], topic: row.call_topic } : undefined,
     notes: row.prep_notes
-      ? PREP_QUESTIONS.map((q) => ({ label: `${q.label} ${q.question}`, answer: row.prep_notes?.[q.key] ?? "" }))
+      ? pack.PREP_QUESTIONS.map((q) => ({ label: `${q.label} ${q.question}`, answer: row.prep_notes?.[q.key] ?? "" }))
       : undefined,
   };
 }

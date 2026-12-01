@@ -1,8 +1,9 @@
 import { after, NextResponse } from "next/server";
 import { validate } from "@/lib/fbd/engine";
-import { CONSENT_TEXT, db, summaryColumns, type DiagnosticRow } from "@/lib/fbd/server/db";
+import { db, summaryColumns, type DiagnosticRow } from "@/lib/fbd/server/db";
 import { sendDiagnosticEmail, sendNotification } from "@/lib/fbd/server/mail";
 import { normalisePhone } from "@/lib/fbd/phone";
+import { packFor } from "@/lib/fbd/packs";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
@@ -48,6 +49,7 @@ export async function POST(request: Request) {
   if ((count ?? 0) >= 5) return NextResponse.json({ error: "too_many" }, { status: 429 });
 
   const consent = body.consent === true;
+  const audience = body.audience === "m" ? "m" : "w";
   const utm = (body.utm ?? {}) as Record<string, unknown>;
   const now = new Date().toISOString();
 
@@ -57,16 +59,17 @@ export async function POST(request: Request) {
       first_name: firstName,
       email,
       phone,
+      audience,
       consent,
       consent_at: consent ? now : null,
-      consent_text: consent ? CONSENT_TEXT : null,
+      consent_text: consent ? packFor(audience).COPY.email.consent : null,
       consent_page: consent ? clip(body.page, 300) : null,
       c1: input.c1,
       c2: input.c2,
       c3: input.c3,
       c4: input.c4,
       answers: input.answers,
-      ...summaryColumns(input),
+      ...summaryColumns(input, packFor(audience)),
       ...Object.fromEntries(UTM.map((k) => [k, clip(utm[k])])),
       referrer: clip(body.referrer, 500),
     })

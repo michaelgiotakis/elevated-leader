@@ -1,7 +1,10 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { AREA, C01, C02, C03, C03_NONE, C04, COPY } from "../content";
+import { C03_NONE, COPY } from "../content";
 import { buildResults, score, type DiagnosticAnswers, type Results } from "../engine";
+import type { Pack } from "../pack";
+import { packFor } from "../packs";
+import { PACK_W } from "../text-w";
 
 let client: SupabaseClient | null = null;
 
@@ -20,6 +23,7 @@ export const BASE_URL = (process.env.FBD_BASE_URL ?? "https://diagnostic.theelev
 export interface DiagnosticRow {
   id: string;
   created_at: string;
+  audience: "w" | "m";
   first_name: string;
   email: string;
   consent: boolean;
@@ -47,7 +51,7 @@ export function inputFromRow(row: DiagnosticRow): DiagnosticAnswers {
 }
 
 export function resultsFromRow(row: DiagnosticRow): Results {
-  return buildResults(inputFromRow(row));
+  return buildResults(inputFromRow(row), packFor(row.audience));
 }
 
 export function links(row: Pick<DiagnosticRow, "id" | "consent">) {
@@ -60,7 +64,8 @@ export function links(row: Pick<DiagnosticRow, "id" | "consent">) {
 }
 
 /** Flat summary columns: easy to read in Supabase and to export to a CRM later. */
-export function summaryColumns(input: DiagnosticAnswers) {
+export function summaryColumns(input: DiagnosticAnswers, pack: Pack = PACK_W) {
+  const { AREA, C01, C02, C03, C04 } = pack;
   const s = score(input.answers);
   const choices = input.c3.filter((i) => i !== C03_NONE);
   return {

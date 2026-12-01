@@ -1,5 +1,6 @@
 import { after, NextResponse } from "next/server";
-import { CALL_TIMES, CALL_TOPICS } from "@/lib/fbd/content";
+import { CALL_TIMES } from "@/lib/fbd/content";
+import { packFor } from "@/lib/fbd/packs";
 import { normalisePhone } from "@/lib/fbd/phone";
 import { db, type DiagnosticRow } from "@/lib/fbd/server/db";
 import { sendDiagnosticEmail, sendNotification } from "@/lib/fbd/server/mail";
@@ -23,12 +24,12 @@ export async function POST(request: Request) {
   const id = String(body.id ?? "");
   const phone = normalisePhone(String(body.phone ?? ""));
   const times = Array.isArray(body.times) ? CALL_TIMES.filter((t) => (body.times as unknown[]).includes(t)) : [];
-  const topic = CALL_TOPICS.find((t) => t === body.topic) ?? null;
   if (!UUID.test(id) || !phone || !times.length) return NextResponse.json({ error: "invalid" }, { status: 400 });
 
-  const { data: existing } = await supabase.from("fbd_diagnostics").select("call_requested_at").eq("id", id).maybeSingle();
+  const { data: existing } = await supabase.from("fbd_diagnostics").select("call_requested_at, audience").eq("id", id).maybeSingle();
   if (!existing) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
+  const topic = packFor(existing.audience).CALL_TOPICS.find((t) => t === body.topic) ?? null;
   const now = new Date().toISOString();
   const { data: row, error } = await supabase
     .from("fbd_diagnostics")

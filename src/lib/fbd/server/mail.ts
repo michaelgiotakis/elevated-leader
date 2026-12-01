@@ -1,6 +1,7 @@
 import "server-only";
 import { Resend } from "resend";
 import { buildEmail, buildNotification, type EmailKind, type NotifyKind } from "../emails";
+import { packFor } from "../packs";
 import { db, links, resultsFromRow, type DiagnosticRow } from "./db";
 import { prospectSummary } from "./notify";
 
@@ -64,7 +65,7 @@ export function sendDiagnosticEmail(row: DiagnosticRow, kind: EmailKind) {
     const transactional = kind === "day0" || kind === "call";
     const l = transactional ? { ...links(row), unsubscribe: null } : links(row);
     const call = kind === "call" && row.phone ? { phone: row.phone, times: row.call_best_time ?? [] } : undefined;
-    const email = buildEmail(kind, resultsFromRow(row), l, placesFull(), call);
+    const email = buildEmail(kind, resultsFromRow(row), l, placesFull(), call, packFor(row.audience));
     const headers: Record<string, string> = {};
     if (l.unsubscribe) {
       headers["List-Unsubscribe"] = `<${l.unsubscribe.replace("/unsubscribe?", "/api/fbd/unsubscribe?")}>`;
@@ -76,5 +77,5 @@ export function sendDiagnosticEmail(row: DiagnosticRow, kind: EmailKind) {
 
 /** An internal email to info@ about this prospect. Never sent to her. */
 export function sendNotification(row: DiagnosticRow, kind: NotifyKind) {
-  return sendOnce(row, kind, () => ({ to: NOTIFY_TO, ...buildNotification(kind, prospectSummary(row)) }));
+  return sendOnce(row, kind, () => ({ to: NOTIFY_TO, ...buildNotification(kind, prospectSummary(row), packFor(row.audience)) }));
 }
