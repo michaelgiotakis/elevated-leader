@@ -3,6 +3,10 @@
 export const CHANGES: [string, string][] = [
   [
     "1 Dec 2026",
+    "Landing intro: \"Find out where you're the bottleneck\" is now \"Find out whether you're the bottleneck\".",
+  ],
+  [
+    "1 Dec 2026",
     "Landing effects added: Start buttons pulse with a soft glow every few seconds and lift on hover; sections fade and rise in as you scroll; the four \"What you'll find out\" points pop in one after another and lift with a colour glow on hover; the photo slowly pushes in; the example result's markers slide out to their place. All effects are switched off for anyone whose device is set to reduce motion.",
   ],
   [
