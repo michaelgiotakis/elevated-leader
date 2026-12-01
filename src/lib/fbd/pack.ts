@@ -164,4 +164,30 @@ export interface Pack {
   R: ResultsText;
   PAGE: ResultsPageText;
   E: EmailText;
+  /** The longer, one-page sales landing (men's version only). Without it, the landing is the short original. */
+  LANDING?: LandingPage;
+}
+
+/** Copy for the longer landing page: built for people who arrive cold from a text or an email. */
+export interface LandingPage {
+  /** "Built by..." line under the button. Hidden while null (founder details to come). */
+  from: string | null;
+  findTitle: string;
+  bullets: readonly string[];
+  exampleHeading: string;
+  example: {
+    label: string;
+    title: string;
+    subtitle: string;
+    rows: readonly { area: string; line: string; level: string }[];
+    /** Shown blurred: real enough to be specific, unreadable enough that he needs his own. */
+    insight: string;
+    caption: string;
+  };
+  howHeading: string;
+  steps: readonly { title: string; body: string }[];
+  /** A real owner's words. Hidden while null; never a made-up one. */
+  quote: { text: string; who: string } | null;
+  closeHeading: string;
+  closeMeta: string;
 }

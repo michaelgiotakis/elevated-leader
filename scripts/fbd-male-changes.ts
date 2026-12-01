@@ -3,6 +3,10 @@
 export const CHANGES: [string, string][] = [
   [
     "1 Dec 2026",
+    "Landing reworked into a one-page sales page for people arriving cold from a text or email (restore point: git tag m-landing-before-rework). New eyebrow, intro and meta; photo beside the text on desktop, below it on phones; four colour-coded \"What you'll find out\" points replace the photo panel; an example Reliance Profile (Leadership, Structure, Operations) with a blurred insight; three-step \"How it works\" that mentions the optional call; closing band with a second button. Founder line and owner quote are built but hidden until real details are supplied. Link preview added for texts and social shares: \"Is your business still running through you?\" with the driveway photo.",
+  ],
+  [
+    "1 Dec 2026",
     "Landing panel (under the photo): last two sentences joined, \"...don't match. And what the business already does well.\" is now \"...don't match and what the business already does well.\"",
   ],
   [

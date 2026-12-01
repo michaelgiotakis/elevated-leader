@@ -220,11 +220,12 @@ export const PACK_M: Pack = {
 
   COPY: {
     landing: {
-      eyebrow: "Freedom By Design Diagnostic",
+      eyebrow: "Free · 10-minute check",
       headline: "See where your business still runs through you, and where it shouldn't.",
-      intro: "Two quick questions, 27 statements about the last 90 days, and two to finish. Your results show up on screen straight away.",
+      intro: "For owners who are flat out. Find out where you're the bottleneck, where you're working hard for too little back, and what to fix first.",
       button: "Start the diagnostic",
-      meta: "Under 10 minutes · Free · No prep needed",
+      meta: "10 minutes · Free · Results on screen",
+      // No longer shown on /m: the four bullets in LANDING replace this panel. Kept for the record.
       panelTitle: "What you'll find out",
       panel:
         "Where the business still leans on you. Where you're working hard for too little back. Where your gut and your answers don't match and what the business already does well.",
@@ -470,5 +471,41 @@ export const PACK_M: Pack = {
     him: "him",
     his: "his",
     audienceLabel: "Men",
+  },
+
+  LANDING: {
+    // Founder details to come: "Built by [name], who's helped [X] owners get off the tools and run the business properly."
+    from: null,
+    findTitle: "What you'll find out",
+    bullets: [
+      "Where the business still leans on you, and how hard.",
+      "Where you're working hard for too little back.",
+      "Where your gut and your answers don't match.",
+      "What's already working, and what to fix first.",
+    ],
+    exampleHeading: "Here's what you get back",
+    example: {
+      label: "Example result",
+      title: "Your Reliance Profile",
+      subtitle: "How much of the business still runs through you, across the three areas that decide whether it can run without you.",
+      rows: [
+        { area: "Leadership", line: "How decisions, standards and direction are carried", level: "Owner-dependent" },
+        { area: "Structure", line: "Roles, authority and how the business is set up", level: "Partly self-sufficient" },
+        { area: "Operations", line: "Systems, delivery and day-to-day reliability", level: "Self-sustaining" },
+      ],
+      insight:
+        "Your instinct says the bottleneck is delivery. Your answers point somewhere else: decision rights. Work stalls because authority hasn't been handed over, not because the team can't do it. Until that shifts, every new hire adds to your load instead of taking from it.",
+      caption: "An example of how your results are laid out. Yours is built from your own answers.",
+    },
+    howHeading: "How it works",
+    steps: [
+      { title: "Answer 31 quick questions", body: "About the last 90 days. No prep, no numbers to dig up." },
+      { title: "See your results straight away", body: "On screen, and a copy to your inbox." },
+      { title: "Want it talked through? We'll call.", body: "One of us rings you to go over what it means. No obligation." },
+    ],
+    // Only a real owner's words, once we have them.
+    quote: null,
+    closeHeading: "Ten minutes. Then you'll know where you stand.",
+    closeMeta: "Free · No prep · Results on screen",
   },
 };

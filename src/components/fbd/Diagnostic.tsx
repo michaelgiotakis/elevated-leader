@@ -8,6 +8,7 @@ import { HOME } from "@/lib/fbd/packs";
 import { buildResults } from "@/lib/fbd/engine";
 import { cn } from "@/lib/utils";
 import { normalisePhone } from "@/lib/fbd/phone";
+import { LandingM } from "./LandingM";
 import { Results } from "./Results";
 import { CallRequest, type CallState } from "./CallRequest";
 import { PackProvider, usePack } from "./PackContext";
@@ -237,6 +238,9 @@ function Flow({
   // Phones: a smaller statement so it, all four answers and the action bar fit on one screen.
   const h1 =
     "font-heading text-[22px] leading-[1.3] text-obsidian outline-none md:text-[clamp(28px,3.4vw,40px)] md:leading-[1.18]";
+
+  // Men's version: the longer one-page landing, for people who arrive cold from a text or an email.
+  if (s.view === "landing" && pack.LANDING) return <LandingM onStart={() => go("c01")} headingRef={headingRef} />;
 
   if (s.view === "landing") {
     return (

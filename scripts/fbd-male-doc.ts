@@ -73,6 +73,32 @@ add(
 
 add("Landing page and page frame", table([...rowsOf(W.COPY.landing, M.COPY.landing, "Landing"), ["Header label", W.COPY.header, M.COPY.header], ["Footer", W.COPY.footer, M.COPY.footer]]));
 
+if (M.LANDING) {
+  const L = M.LANDING;
+  const only = (rows: [string, unknown][]) => table(rows.map(([w, m]) => [w, "(not on the original)", m] as Row));
+  add(
+    "Landing page: one-page sales layout (men only)",
+    `<p>The men's landing is a one-page pitch for people who arrive cold from a text or email. The photo panel text above is no longer shown on /m. Hidden until supplied: the founder line and an owner quote. Link preview: "Is your business still running through you?" / "Free 10-minute check for business owners. Results straight away." with the driveway photo.</p>` +
+      only([
+        ["Founder line", L.from ?? "(hidden until founder name, photo and numbers are supplied)"],
+        ["Find out: title", L.findTitle],
+        ...L.bullets.map((b, i) => [`Find out ${i + 1}`, b] as [string, unknown]),
+        ["Example: heading", L.exampleHeading],
+        ["Example: label", L.example.label],
+        ["Example: title", L.example.title],
+        ["Example: subtitle", L.example.subtitle],
+        ...L.example.rows.map((r, i) => [`Example row ${i + 1}`, `${r.area} — ${r.line} — ${r.level}`] as [string, unknown]),
+        ["Example: insight (blurred)", L.example.insight],
+        ["Example: caption", L.example.caption],
+        ["How it works: heading", L.howHeading],
+        ...L.steps.map((s, i) => [`Step ${i + 1}`, `${s.title} — ${s.body}`] as [string, unknown]),
+        ["Owner quote", L.quote ? `"${L.quote.text}" — ${L.quote.who}` : "(hidden until we have a real one)"],
+        ["Closing heading", L.closeHeading],
+        ["Closing line", L.closeMeta],
+      ]),
+  );
+}
+
 add(
   "Your priorities (C01 and C02)",
   table([
