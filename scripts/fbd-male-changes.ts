@@ -3,6 +3,10 @@
 export const CHANGES: [string, string][] = [
   [
     "1 Dec 2026",
+    "Landing headline changed from \"See where your business still runs on you, and where it shouldn't.\" to \"See where your business still runs through you, and where it shouldn't.\"",
+  ],
+  [
+    "1 Dec 2026",
     "Hero photo added to /m: an AI-generated shot (OpenRouter, Gemini 3 Pro Image) of an exhausted tradie in his ute in the driveway at dusk, phone in hand, hi-vis on the seat, house lights behind him. The four section colours run along the top. Taller on phones so the text sits below him. To be refined later.",
   ],
   [

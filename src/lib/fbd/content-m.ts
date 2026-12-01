@@ -221,7 +221,7 @@ export const PACK_M: Pack = {
   COPY: {
     landing: {
       eyebrow: "Freedom By Design Diagnostic",
-      headline: "See where your business still runs on you, and where it shouldn't.",
+      headline: "See where your business still runs through you, and where it shouldn't.",
       intro: "Two quick questions, 27 statements about the last 90 days, and two to finish. Your results show up on screen straight away.",
       button: "Start the diagnostic",
       meta: "Under 10 minutes · Free · No prep needed",
