@@ -222,7 +222,7 @@ export const PACK_M: Pack = {
     landing: {
       eyebrow: "Free · 10-minute check",
       headline: "See where your business still runs through you, and where it shouldn't.",
-      intro: "For owners who are flat out. Find out whether you're the bottleneck, where you're working hard for too little back, and what to fix first.",
+      intro: "For owners who are flat out. Find out whether you're the bottleneck, where you're working hard for too little back, and clarity on what to fix first.",
       button: "Start the diagnostic",
       meta: "10 minutes · Free · Results on screen",
       // No longer shown on /m: the four bullets in LANDING replace this panel. Kept for the record.

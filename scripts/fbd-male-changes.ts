@@ -3,6 +3,10 @@
 export const CHANGES: [string, string][] = [
   [
     "1 Dec 2026",
+    "Landing intro: \"and what to fix first\" is now \"and clarity on what to fix first\".",
+  ],
+  [
+    "1 Dec 2026",
     "Landing intro: \"Find out where you're the bottleneck\" is now \"Find out whether you're the bottleneck\".",
   ],
   [
