@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { C03_MAX, C03_NONE, DISPLAY_ORDER, STATEMENTS } from "@/lib/fbd/content";
 import type { Audience } from "@/lib/fbd/pack";
@@ -9,6 +8,7 @@ import { buildResults } from "@/lib/fbd/engine";
 import { cn } from "@/lib/utils";
 import { normalisePhone } from "@/lib/fbd/phone";
 import { LandingM } from "./LandingM";
+import { LandingW } from "./LandingW";
 import { Results } from "./Results";
 import { CallRequest, type CallState } from "./CallRequest";
 import { PackProvider, usePack } from "./PackContext";
@@ -17,23 +17,6 @@ import { btnPrimary, btnSecondary, choice, field, label } from "./styles";
 /** Accent per section (men's version): the colour shifts as the diagnostic moves along. */
 type Tone = "amber" | "blue" | "rust" | "green";
 const AREA_TONE: Tone[] = ["green", "rust", "blue"];
-
-/** Landing hero per version: local WebP, cropped to keep the subject, shaded so the panel text reads. */
-const HERO: Record<Audience, { src: string; position: string; shade: string; box?: string }> = {
-  w: {
-    src: "/images/editorial-webp/diagnostic-hero-editorial.webp",
-    position: "object-[55%_15%]",
-    shade: "bg-[linear-gradient(to_top,rgba(22,29,41,0.96),rgba(22,29,41,0.7)_45%,rgba(22,29,41,0.1))]",
-  },
-  m: {
-    // AI-generated (OpenRouter, Gemini 3 Pro Image), 1 Dec 2026: a tradie in his ute in the driveway at dusk.
-    src: "/images/editorial-webp/diagnostic-hero-men.webp",
-    position: "object-[45%_30%] lg:object-[45%_35%]",
-    // Taller on phones so the panel text sits below him, not across his face.
-    box: "min-h-[600px] sm:min-h-[520px]",
-    shade: "bg-[linear-gradient(to_top,rgba(14,16,19,0.97),rgba(14,16,19,0.72)_38%,rgba(14,16,19,0.05)_70%)]",
-  },
-};
 
 type View = "landing" | "c01" | "c02" | "q" | "c03" | "c04" | "email" | "results" | "call";
 
@@ -239,43 +222,10 @@ function Flow({
   const h1 =
     "font-heading text-[22px] leading-[1.3] text-obsidian outline-none md:text-[clamp(28px,3.4vw,40px)] md:leading-[1.18]";
 
-  // Men's version: the longer one-page landing, for people who arrive cold from a text or an email.
-  if (s.view === "landing" && pack.LANDING) return <LandingM onStart={() => go("c01")} headingRef={headingRef} />;
-
-  if (s.view === "landing") {
-    return (
-      <section data-tone="amber" className="mx-auto grid max-w-[1280px] gap-12 px-6 py-16 md:px-10 lg:grid-cols-12 lg:gap-16 lg:py-24">
-        <div className="fbd-enter lg:col-span-6 lg:self-center">
-          <p className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-bronze">{COPY.landing.eyebrow}</p>
-          <h1 ref={headingRef} tabIndex={-1} className="font-heading text-[clamp(36px,4.6vw,60px)] leading-[1.1] text-obsidian outline-none">
-            {COPY.landing.headline}
-          </h1>
-          <p className="mt-8 max-w-[52ch] text-[17px] leading-[1.75] text-slate">{COPY.landing.intro}</p>
-          <button type="button" className={cn(btnPrimary, "mt-10")} onClick={() => go("c01")}>
-            {COPY.landing.button}
-          </button>
-          <p className="mt-6 text-[13px] text-slate">{COPY.landing.meta}</p>
-        </div>
-        <aside className={cn("relative min-h-[420px] overflow-hidden lg:col-span-6 lg:min-h-[560px]", HERO[audience].box)}>
-          <Image
-            src={HERO[audience].src}
-            alt=""
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className={cn("object-cover", HERO[audience].position)}
-            priority
-            unoptimized
-          />
-          <div className={cn("absolute inset-0", HERO[audience].shade)} />
-          {/* Men's version: the four section colours run along the top of the photo. */}
-          {audience === "m" && <div className="fbd-m-stripe absolute inset-x-0 top-0 h-[6px]" />}
-          <div className="absolute inset-x-0 bottom-0 p-8 md:p-10">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-warm-stone">{COPY.landing.panelTitle}</p>
-            <p className="max-w-[46ch] text-[16px] leading-[1.75] text-ivory">{COPY.landing.panel}</p>
-          </div>
-        </aside>
-      </section>
-    );
+  // The longer one-page landing, for people who arrive cold from a text or an email. Each version has its own look.
+  if (s.view === "landing" && pack.LANDING) {
+    const Landing = audience === "m" ? LandingM : LandingW;
+    return <Landing onStart={() => go("c01")} headingRef={headingRef} />;
   }
 
   if (s.view === "results" && results) {

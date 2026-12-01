@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
+import { useRef, type CSSProperties, type RefObject } from "react";
 import { cn } from "@/lib/utils";
 import type { LandingPage } from "@/lib/fbd/pack";
 import { usePack } from "./PackContext";
 import { btnPrimary } from "./styles";
+import { delay, useReveal } from "./useReveal";
 
 /**
  * The men's landing page: a one-page pitch for people who arrive cold from a text or an
@@ -30,23 +31,7 @@ export function LandingM({ onStart, headingRef }: { onStart: () => void; heading
   const L = LANDING as LandingPage;
   const root = useRef<HTMLDivElement>(null);
 
-  // Scroll reveal: mark each [data-reveal] block once it comes on screen; CSS does the motion.
-  useEffect(() => {
-    const els = Array.from(root.current?.querySelectorAll<HTMLElement>("[data-reveal]") ?? []);
-    if (!("IntersectionObserver" in window)) return els.forEach((el) => el.classList.add("fbd-in"));
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          e.target.classList.add("fbd-in");
-          io.unobserve(e.target);
-        }),
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-  const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+  useReveal(root);
   const start = (
     <button type="button" className={cn(btnPrimary, "fbd-cta w-full sm:w-auto")} onClick={onStart}>
       {COPY.landing.button}

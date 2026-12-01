@@ -226,4 +226,39 @@ export const PACK_W: Pack = {
     his: "her",
     audienceLabel: "Women",
   },
+  // The one-page landing, for founders who arrive cold from a text or an email as well as from the guide.
+  // The four points are the spec panel text, split into lines. Everything else is new and not yet in the spec.
+  LANDING: {
+    from: null,
+    findTitle: COPY.landing.panelTitle,
+    bullets: [
+      "Where the business still relies on you most.",
+      "Where your effort isn't matched by what you get back.",
+      "Where your instinct differs from your answers.",
+      "The strengths your business already runs on.",
+    ],
+    exampleHeading: "What you'll receive",
+    example: {
+      label: "Example result",
+      title: "Where your business depends on you",
+      subtitle: "How much of the business still rests on you, across the three areas that decide whether it can carry more without you.",
+      rows: [
+        { area: "How you lead", line: "Perception · Presence · Intelligence", level: "Relies heavily on you" },
+        { area: "How the business is designed", line: "Alignment · Precision · Clarity", level: "Partly relies on you" },
+        { area: "How the business operates", line: "Flow · Empower · Harmonise", level: "Carries this without you" },
+      ],
+      insight:
+        "Your instinct places the pressure in operations. Your answers place it in how you lead: decisions still return to you because the authority to make them was never fully handed over. Until that shifts, each new hire adds to what you carry rather than relieving it.",
+      caption: "An illustration of how your results are presented. Yours are drawn entirely from your own answers.",
+    },
+    howHeading: "How it works",
+    steps: [
+      { title: "Answer 31 considered questions", body: "Two on your priorities, 27 on the last 90 days, and two to close. No preparation required." },
+      { title: "See your results immediately", body: "On screen, with a copy sent to your inbox." },
+      { title: "A results call, if you'd like one", body: "A TEL founder phones to clarify what your results mean for you. No obligation." },
+    ],
+    quote: null,
+    closeHeading: "Ten minutes, and a clearer view of what you've been carrying.",
+    closeMeta: COPY.landing.meta,
+  },
 };

@@ -149,6 +149,27 @@ body:has(.fbd-m) { background: #0e1013; }
   .fbd-m .fbd-zoom.fbd-in img { transform: scale(1); }
 }
 
+/* Women's landing effects: slower and quieter than the men's. No pulsing, no pop, no glow.
+   Everything here is off for anyone whose device asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveal: a soft fade and a short rise. */
+  .fbd-wl [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 1.1s ease, transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1); transition-delay: var(--d, 0ms); }
+  .fbd-wl [data-reveal].fbd-in { opacity: 1; transform: none; }
+
+  /* Hero photo: shows at once (no fade), then settles from a slight push-in. */
+  .fbd-wl [data-reveal="zoom"] { opacity: 1; transform: none; }
+  .fbd-wl .fbd-zoom img { transform: scale(1.05); transition: transform 3.2s cubic-bezier(0.22, 0.61, 0.36, 1); }
+  .fbd-wl .fbd-zoom.fbd-in img { transform: scale(1); }
+
+  /* "What you'll see": the bronze rule above each line draws in from the left. */
+  .fbd-wl .fbd-rule { transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1); transition-delay: var(--d, 0ms); }
+  .fbd-wl .fbd-in .fbd-rule { transform: scaleX(1); }
+
+  /* Example result: the markers ease along the scale to where they rest. */
+  .fbd-wl .fbd-glide { left: 0 !important; transition: left 1.6s cubic-bezier(0.22, 0.61, 0.36, 1); transition-delay: var(--d, 0ms); }
+  .fbd-wl .fbd-in .fbd-glide { left: var(--pos) !important; }
+}
+
 /* The four section colours, as a strip along the top of the men's hero photo. */
 .fbd-m-stripe { background: linear-gradient(90deg, #f2a93b 0 25%, #4a9bd9 25% 50%, #e2683c 50% 75%, #4caf7d 75% 100%); }
 
