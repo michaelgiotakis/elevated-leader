@@ -227,7 +227,7 @@ export const PACK_M: Pack = {
       meta: "Under 10 minutes · Free · No prep needed",
       panelTitle: "What you'll find out",
       panel:
-        "Where the business still leans on you. Where you're working hard for too little back. Where your gut and your answers don't match. And what the business already does well.",
+        "Where the business still leans on you. Where you're working hard for too little back. Where your gut and your answers don't match and what the business already does well.",
     },
     footer: "Build a business that runs without you.",
     header: "Freedom By Design Diagnostic",

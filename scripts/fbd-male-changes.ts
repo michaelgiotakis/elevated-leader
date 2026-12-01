@@ -3,6 +3,10 @@
 export const CHANGES: [string, string][] = [
   [
     "1 Dec 2026",
+    "Landing panel (under the photo): last two sentences joined, \"...don't match. And what the business already does well.\" is now \"...don't match and what the business already does well.\"",
+  ],
+  [
+    "1 Dec 2026",
     "Landing headline changed from \"See where your business still runs on you, and where it shouldn't.\" to \"See where your business still runs through you, and where it shouldn't.\"",
   ],
   [
