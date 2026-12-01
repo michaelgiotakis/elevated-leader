@@ -66,7 +66,7 @@ add(
 <li><b>Same systems:</b> answers save to the same Supabase table, tagged audience = m. Results links, the call request, notes and the Day 0, 2, 5 and 9 emails all run in the men's wording and look.</li>
 <li><b>info@ notifications:</b> subjects start with [Men], include "Version: Men", and say him/his.</li>
 <li><b>Look:</b> near-black and charcoal, bold sans-serif headings, and an accent that changes by section so it never feels flat: amber (opening and priorities), blue (how the business runs), rust (how it's set up), green (how you lead, email screen), with results parts in amber, blue, rust and green. Emails are dark with an amber button.</li>
-<li><b>Imagery:</b> a dark colour-bar panel stands in for the hero photo until the men's photography is supplied.</li>
+<li><b>Imagery:</b> the landing hero is an AI-generated photo (OpenRouter, Gemini 3 Pro Image) of an exhausted tradie in his ute in the driveway at dusk, still on the phone, house lights behind him: home, but the day hasn't let go. The four section colours run along the top of it.</li>
 <li><b>Sender and sign-off:</b> The Elevated Leader &lt;info@theelevatedleader.com.au&gt;, as for the original.</li>
 </ul>`,
 );

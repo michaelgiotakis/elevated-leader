@@ -17,6 +17,23 @@ import { btnPrimary, btnSecondary, choice, field, label } from "./styles";
 type Tone = "amber" | "blue" | "rust" | "green";
 const AREA_TONE: Tone[] = ["green", "rust", "blue"];
 
+/** Landing hero per version: local WebP, cropped to keep the subject, shaded so the panel text reads. */
+const HERO: Record<Audience, { src: string; position: string; shade: string; box?: string }> = {
+  w: {
+    src: "/images/editorial-webp/diagnostic-hero-editorial.webp",
+    position: "object-[55%_15%]",
+    shade: "bg-[linear-gradient(to_top,rgba(22,29,41,0.96),rgba(22,29,41,0.7)_45%,rgba(22,29,41,0.1))]",
+  },
+  m: {
+    // AI-generated (OpenRouter, Gemini 3 Pro Image), 1 Dec 2026: a tradie in his ute in the driveway at dusk.
+    src: "/images/editorial-webp/diagnostic-hero-men.webp",
+    position: "object-[45%_30%] lg:object-[45%_35%]",
+    // Taller on phones so the panel text sits below him, not across his face.
+    box: "min-h-[600px] sm:min-h-[520px]",
+    shade: "bg-[linear-gradient(to_top,rgba(14,16,19,0.97),rgba(14,16,19,0.72)_38%,rgba(14,16,19,0.05)_70%)]",
+  },
+};
+
 type View = "landing" | "c01" | "c02" | "q" | "c03" | "c04" | "email" | "results" | "call";
 
 interface State {
@@ -235,26 +252,19 @@ function Flow({
           </button>
           <p className="mt-6 text-[13px] text-slate">{COPY.landing.meta}</p>
         </div>
-        <aside
-          className={cn(
-            "relative min-h-[420px] overflow-hidden lg:col-span-6 lg:min-h-[560px]",
-            audience === "m" && "fbd-m-hero min-h-[320px] lg:min-h-[480px]",
-          )}
-        >
-          {audience === "w" && (
-            <>
+        <aside className={cn("relative min-h-[420px] overflow-hidden lg:col-span-6 lg:min-h-[560px]", HERO[audience].box)}>
           <Image
-            src="/images/editorial-webp/diagnostic-hero-editorial.webp"
+            src={HERO[audience].src}
             alt=""
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover object-[55%_15%]"
+            className={cn("object-cover", HERO[audience].position)}
             priority
             unoptimized
           />
-          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(22,29,41,0.96),rgba(22,29,41,0.7)_45%,rgba(22,29,41,0.1))]" />
-            </>
-          )}
+          <div className={cn("absolute inset-0", HERO[audience].shade)} />
+          {/* Men's version: the four section colours run along the top of the photo. */}
+          {audience === "m" && <div className="fbd-m-stripe absolute inset-x-0 top-0 h-[6px]" />}
           <div className="absolute inset-x-0 bottom-0 p-8 md:p-10">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-warm-stone">{COPY.landing.panelTitle}</p>
             <p className="max-w-[46ch] text-[16px] leading-[1.75] text-ivory">{COPY.landing.panel}</p>

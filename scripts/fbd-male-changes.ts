@@ -3,6 +3,10 @@
 export const CHANGES: [string, string][] = [
   [
     "1 Dec 2026",
+    "Hero photo added to /m: an AI-generated shot (OpenRouter, Gemini 3 Pro Image) of an exhausted tradie in his ute in the driveway at dusk, phone in hand, hi-vis on the seat, house lights behind him. The four section colours run along the top. Taller on phones so the text sits below him. To be refined later.",
+  ],
+  [
+    "1 Dec 2026",
     "Men's version launched at /m: all copy rewritten for male founders and tradies (plain, direct, no female or soft wording); statements keep what they measure so scoring is unchanged; dark theme with section accent colours; dark emails with an amber button; info@ notifications tagged [Men]; photo-free hero panel until men's imagery is supplied.",
   ],
 ];

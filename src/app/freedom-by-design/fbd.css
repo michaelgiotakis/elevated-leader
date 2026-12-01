@@ -120,12 +120,8 @@ body:has(.fbd-m) { background: #0e1013; }
 .fbd-m .fbd-marker { background: var(--m-muted); border-color: var(--m-bg); box-shadow: 0 0 0 1px var(--m-muted); }
 .fbd-m .fbd-marker.fbd-on { background: var(--fbd-hi); box-shadow: 0 0 0 1px var(--fbd-hi); }
 
-/* Landing panel in place of a photo until the men's imagery arrives. */
-.fbd-m-hero {
-  background:
-    linear-gradient(90deg, #f2a93b 0 25%, #4a9bd9 25% 50%, #e2683c 50% 75%, #4caf7d 75% 100%) top / 100% 6px no-repeat,
-    radial-gradient(120% 90% at 85% 0%, #232a33 0%, #15181d 55%, #0e1013 100%);
-}
+/* The four section colours, as a strip along the top of the men's hero photo. */
+.fbd-m-stripe { background: linear-gradient(90deg, #f2a93b 0 25%, #4a9bd9 25% 50%, #e2683c 50% 75%, #4caf7d 75% 100%); }
 
 @media print {
   .fbd-m, .fbd-m * { background: #fff !important; color: #060708 !important; }
