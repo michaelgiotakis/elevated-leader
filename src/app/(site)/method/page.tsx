@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { HERO_BLUR } from "@/lib/images";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow, Kicker } from "@/components/ui/Eyebrow";
@@ -70,6 +71,9 @@ export default function MethodPage() {
           alt=""
           fill
           preload
+          fetchPriority="high"
+          placeholder="blur"
+          blurDataURL={HERO_BLUR}
           unoptimized
           sizes="100vw"
           className="object-cover object-[center_40%]"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { HERO_BLUR } from "@/lib/images";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow, Kicker } from "@/components/ui/Eyebrow";
@@ -77,6 +78,9 @@ export default function HomePage() {
             alt=""
             fill
             preload
+            fetchPriority="high"
+            placeholder="blur"
+            blurDataURL={HERO_BLUR}
             unoptimized
             sizes="(min-width: 1024px) 68vw, 100vw"
             className="object-cover object-[70%_center] opacity-90 motion-safe:animate-[clarityDrift_28s_ease-in-out_infinite_alternate] lg:object-[60%_center]"

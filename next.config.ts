@@ -19,6 +19,16 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 604800,
   },
+  // Let browsers and Vercel's CDN keep images for 30 days (they default to revalidating
+  // on every visit). If an image is replaced under the same name, rename the file.
+  async headers() {
+    return [
+      {
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+      },
+    ];
+  },
   async redirects() {
     return legacyRedirects.map((r) => ({ ...r, has: mainSiteOnly, permanent: true }));
   },
