@@ -1,26 +1,31 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FOOTER_LINKS, SITE_NAME } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 
 export function Footer() {
   return (
-    <footer className="bg-obsidian text-ivory pt-16 pb-10">
+    <footer className="border-t border-warm-stone/10 bg-obsidian pb-12 pt-16 text-warm-stone lg:pt-[72px]">
       <Container>
-        <div className="flex flex-col md:flex-row justify-between gap-10 mb-12">
-          <div className="max-w-xs">
-            <p className="font-heading text-xl mb-3">{SITE_NAME}</p>
-            <p className="font-sans text-warm-stone text-sm leading-relaxed">
-              Build a business that runs itself. Lead with clarity, leverage,
-              and lasting impact.
-            </p>
+        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
+          <div>
+            <Image
+              src="/images/brand/logo-stone.webp"
+              alt={SITE_NAME}
+              width={600}
+              height={201}
+              unoptimized
+              className="mb-[18px] h-[52px] w-auto"
+            />
+            <p className="font-heading italic text-bronze">Freedom by Design.</p>
           </div>
 
-          <nav className="flex flex-wrap gap-x-10 gap-y-3">
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3 text-[14px]">
             {FOOTER_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="font-sans text-sm text-warm-stone hover:text-ivory transition-colors duration-150"
+                className="text-warm-stone transition-colors duration-150 hover:text-ivory"
               >
                 {link.label}
               </Link>
@@ -28,11 +33,9 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="border-t border-white/10 pt-8">
-          <p className="font-sans text-xs text-warm-stone/50">
-            &copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
-          </p>
-        </div>
+        <p className="mt-14 text-[12px] text-warm-stone/55">
+          &copy; {new Date().getFullYear()} {SITE_NAME} · Preparing to launch in late 2027
+        </p>
       </Container>
     </footer>
   );

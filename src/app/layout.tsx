@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Montserrat } from "next/font/google";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -16,11 +17,10 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   title: {
-    default: "The Elevated Leader",
-    template: "%s | The Elevated Leader",
+    default: `${SITE_NAME} · ${SITE_TAGLINE.replace(/\.$/, "")}`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Lead a business that runs itself. A premium 9-course system for ambitious leaders who want clarity, leverage, and lasting impact.",
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({

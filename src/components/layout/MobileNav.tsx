@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { NAV_LINKS, CTA_LINKS } from "@/lib/site";
+import { tw as cn } from "@/lib/utils";
 
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
-  const [coursesOpen, setCoursesOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -23,151 +25,85 @@ export function MobileNav() {
     return () => document.removeEventListener("keydown", handleKey);
   }, []);
 
-  function closeAll() {
-    setIsOpen(false);
-    setCoursesOpen(false);
-  }
-
   return (
-    <div className="md:hidden flex items-center gap-2.5">
-      {/* Compact utility CTA */}
-      <a
-        href={CTA_LINKS.diagnostic}
-        className="font-sans text-[10px] font-semibold tracking-widest uppercase bg-bronze text-ivory rounded px-3 py-1.5 hover:bg-rosewood transition-colors duration-200"
-      >
-        Diagnostic
-      </a>
-
-      {/* Hamburger / X toggle */}
+    <div className="flex items-center lg:hidden">
       <button
+        type="button"
         aria-label={isOpen ? "Close menu" : "Open menu"}
         aria-expanded={isOpen}
+        aria-controls="mobile-menu"
         onClick={() => setIsOpen((v) => !v)}
-        className="relative w-8 h-8 shrink-0"
+        className="relative z-[60] flex h-10 w-10 items-center justify-center"
       >
-        <span
-          aria-hidden="true"
-          className={`absolute inset-0 flex flex-col justify-center items-center gap-[6px] transition-opacity duration-200 ${
-            isOpen ? "opacity-0" : "opacity-100"
-          }`}
-        >
-          <span className="block w-5 h-px bg-obsidian" />
-          <span className="block w-5 h-px bg-obsidian" />
-          <span className="block w-5 h-px bg-obsidian" />
-        </span>
-        <span
-          aria-hidden="true"
-          className={`absolute inset-0 flex items-center justify-center transition-opacity duration-200 ${
-            isOpen ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path
-              d="M1 1L13 13M13 1L1 13"
-              stroke="#060708"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
+        <span aria-hidden="true" className="relative block h-3.5 w-6">
+          <span
+            className={cn(
+              "absolute left-0 h-px w-6 bg-ivory transition-transform duration-300",
+              isOpen ? "top-1.5 rotate-45" : "top-0"
+            )}
+          />
+          <span
+            className={cn(
+              "absolute left-0 top-1.5 h-px w-6 bg-ivory transition-opacity duration-200",
+              isOpen ? "opacity-0" : "opacity-100"
+            )}
+          />
+          <span
+            className={cn(
+              "absolute left-0 h-px w-6 bg-ivory transition-transform duration-300",
+              isOpen ? "top-1.5 -rotate-45" : "top-3"
+            )}
+          />
         </span>
       </button>
 
-      {/*
-       * Full-viewport overlay.
-       * z-[45] keeps it behind the sticky header (z-50) so the X remains
-       * clickable. Tapping the ivory backdrop closes the menu.
-       */}
+      {/* Full-screen panel below the sticky header. */}
       <div
+        id="mobile-menu"
         aria-hidden={!isOpen}
-        onClick={closeAll}
-        className={`fixed inset-0 z-[45] bg-ivory flex flex-col transition-opacity duration-300 ease-out ${
-          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
+        className={cn(
+          "fixed inset-x-0 bottom-0 top-[76px] z-[45] flex flex-col bg-obsidian transition-opacity duration-300 ease-out",
+          isOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        )}
       >
-        {/* Clears the sticky header */}
-        <div className="h-20 shrink-0" />
+        <nav aria-label="Mobile" className="flex-1 overflow-y-auto border-t border-warm-stone/20 px-6 pt-6">
+          {NAV_LINKS.map((link) => {
+            const active = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                tabIndex={isOpen ? 0 : -1}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setIsOpen(false)}
+                className={cn(
+                  "flex items-center justify-between border-b border-warm-stone/15 py-5 font-heading text-[28px] transition-colors duration-150",
+                  active ? "text-ivory" : "text-warm-stone hover:text-ivory"
+                )}
+              >
+                {link.label}
+                <span aria-hidden="true" className="font-sans text-lg text-bronze">
+                  →
+                </span>
+              </Link>
+            );
+          })}
+        </nav>
 
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className="border-t border-warm-stone flex flex-col flex-1 overflow-hidden"
-        >
-          <nav className="flex-1 overflow-y-auto px-6 pt-8 pb-6">
-            {NAV_LINKS.map((link) =>
-              link.dropdown ? (
-                /* ── Courses accordion ── */
-                <div key={link.href} className="border-b border-warm-stone/40">
-                  <button
-                    onClick={() => setCoursesOpen((v) => !v)}
-                    className="w-full flex items-center justify-between font-sans text-[26px] font-semibold text-obsidian/75 hover:text-obsidian py-5 transition-colors duration-150"
-                  >
-                    {link.label}
-                    <span
-                      className={`font-sans text-lg font-normal text-warm-stone transition-transform duration-200 ${
-                        coursesOpen ? "rotate-90" : ""
-                      }`}
-                    >
-                      →
-                    </span>
-                  </button>
-
-                  {/* Sub-items slide in when open */}
-                  <div
-                    className={`overflow-hidden transition-all duration-200 ${
-                      coursesOpen ? "max-h-[420px] pb-4" : "max-h-0"
-                    }`}
-                  >
-                    {link.dropdown.map((item, i) => (
-                      <React.Fragment key={item.href}>
-                        <Link
-                          href={item.href}
-                          onClick={closeAll}
-                          className={[
-                            "flex items-center font-sans font-medium text-obsidian/55 hover:text-obsidian py-2.5 pl-4 transition-colors duration-150",
-                            i === 0 ? "text-[16px]" : "text-[18px]",
-                          ].join(" ")}
-                        >
-                          {item.label}
-                        </Link>
-                        {item.modules?.map((mod) => (
-                          <Link
-                            key={mod.href}
-                            href={mod.href}
-                            onClick={closeAll}
-                            className="block font-sans text-[13px] font-medium text-obsidian/40 hover:text-obsidian/70 py-1.5 pl-8 transition-colors duration-150"
-                          >
-                            {mod.label}
-                          </Link>
-                        ))}
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                /* ── Regular nav item ── */
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={closeAll}
-                  className="flex items-center justify-between font-sans text-[26px] font-semibold text-obsidian/75 hover:text-obsidian py-5 border-b border-warm-stone/40 last:border-0 transition-colors duration-150"
-                >
-                  {link.label}
-                  <span className="font-sans text-lg font-normal text-warm-stone">
-                    →
-                  </span>
-                </Link>
-              )
-            )}
-          </nav>
-
-          <div className="px-6 py-8 border-t border-warm-stone shrink-0">
-            <a
-              href={CTA_LINKS.diagnostic}
-              onClick={closeAll}
-              className="block w-full font-sans text-sm font-semibold tracking-widest uppercase bg-bronze text-ivory hover:bg-rosewood transition-colors duration-200 text-center py-5"
-            >
-              Take the Diagnostic
-            </a>
-          </div>
+        <div className="shrink-0 px-6 py-8">
+          <a
+            href={CTA_LINKS.diagnostic}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={isOpen ? 0 : -1}
+            onClick={() => setIsOpen(false)}
+            className="block w-full rounded bg-bronze py-5 text-center text-[15px] font-semibold text-obsidian"
+          >
+            Take the 10-minute Diagnostic →
+          </a>
+          <p className="mt-4 text-center text-[13px] text-warm-stone/70">
+            Complimentary · No preparation required
+          </p>
         </div>
       </div>
     </div>

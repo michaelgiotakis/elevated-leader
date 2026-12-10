@@ -1,57 +1,41 @@
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { tw as cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "ghost";
+type ButtonVariant = "primary" | "ghost" | "rose";
 
 interface ButtonProps {
-  href?: string;
-  onClick?: () => void;
+  href: string;
   variant?: ButtonVariant;
   children: React.ReactNode;
   className?: string;
-  external?: boolean;
 }
 
 const variants: Record<ButtonVariant, string> = {
-  primary:
-    "bg-[#A07848] text-ivory hover:bg-[#8B6035]",
-  secondary:
-    "border border-[rgba(6,7,8,0.60)] text-obsidian hover:bg-obsidian hover:text-ivory",
+  // Bronze is reserved for the Diagnostic and other priority actions.
+  primary: "bg-bronze text-obsidian font-semibold hover:bg-[#A07848]",
+  // Refined outline for secondary actions on dark grounds.
   ghost:
-    "border border-[rgba(246,241,233,0.45)] text-ivory hover:border-[rgba(246,241,233,0.70)] hover:bg-[rgba(246,241,233,0.06)]",
+    "border border-warm-stone/50 text-ivory hover:border-ivory/70 hover:bg-ivory/[0.06]",
+  rose: "border border-muted-rose text-ivory hover:bg-muted-rose/10",
 };
 
 const base =
-  "inline-block font-sans font-medium text-[11px] tracking-[0.14em] uppercase px-7 py-3 transition-colors duration-200 cursor-pointer";
+  "inline-flex items-center justify-center text-center rounded px-7 py-4 md:px-[30px] md:py-[18px] font-sans text-[15px] leading-snug transition-colors duration-200";
 
-export function Button({
-  href,
-  onClick,
-  variant = "primary",
-  children,
-  className,
-  external = false,
-}: ButtonProps) {
+/** Links starting with http open in a new tab; internal links use next/link. */
+export function Button({ href, variant = "primary", children, className }: ButtonProps) {
   const classes = cn(base, variants[variant], className);
 
-  if (href) {
-    if (external) {
-      return (
-        <a href={href} className={classes} target="_blank" rel="noopener noreferrer">
-          {children}
-        </a>
-      );
-    }
+  if (href.startsWith("http")) {
     return (
-      <Link href={href} className={classes}>
+      <a href={href} className={classes} target="_blank" rel="noopener noreferrer">
         {children}
-      </Link>
+      </a>
     );
   }
-
   return (
-    <button onClick={onClick} className={classes}>
+    <Link href={href} className={classes}>
       {children}
-    </button>
+    </Link>
   );
 }

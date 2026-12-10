@@ -1,673 +1,388 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { CTASection } from "@/components/ui/CTASection";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Eyebrow, Kicker } from "@/components/ui/Eyebrow";
+import { Heading, PageTitle } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import { CTA_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "The Method",
   description:
-    "The Elevated Leader Method. Three levers — Identity, Structure, Leverage — that remove you as the bottleneck and build a business that runs on clarity, not heroics.",
+    "Improving the parts doesn't change who's at the centre. TEL works on how you lead, how the business is designed and how it runs, together.",
+  alternates: { canonical: "/method" },
 };
 
-const LEVERS = [
+const body = "text-[16px] leading-[1.8] md:text-[17px]";
+
+const scenarios = [
   {
-    id: "identity",
-    accentBar: "bg-muted-rose",
-    labelColor: "text-muted-rose",
-    label: "Identity",
-    heading: "Elevate Your Self",
-    href: "/courses/elevate-your-self",
-    description:
-      "Your business can only operate as clearly as you lead. This lever rebuilds how you think, decide, and show up — so the decisions, standards, and direction downstream become cleaner.",
-    tagline: "Lead from clarity instead of pressure.",
+    title: "Consider a founder who wants her team to own more of the outcomes.",
+    text: "She decides to delegate more responsibility. But roles are unclear, standards are inconsistent and decision rights haven't been defined. Her team is expected to own outcomes without the clarity, capability or authority to deliver them. Uncertainty grows, and decisions continue returning to the founder.",
+    close: "The problem isn't a lack of willingness to delegate. The business isn't yet set up for her team to take ownership.",
   },
   {
-    id: "structure",
-    accentBar: "bg-slate",
-    labelColor: "text-slate",
-    label: "Structure",
-    heading: "Streamline Your Structure",
-    href: "/courses/streamline-your-structure",
-    description:
-      "Roles, workflows, and operational clarity define whether the business runs on its own or runs through you. This lever builds the operational spine that holds without your constant presence.",
-    tagline: "Build the structure your business can finally run on.",
-  },
-  {
-    id: "leverage",
-    accentBar: "bg-eucalyptus",
-    labelColor: "text-eucalyptus",
-    label: "Leverage",
-    heading: "Unlock Your Leverage",
-    href: "/courses/unlock-your-leverage",
-    description:
-      "Delegation, ownership, and scale architecture determine whether growth creates freedom or dependency. This lever shifts you from involved operator to leveraged leader.",
-    tagline: "Scale without becoming the bottleneck again.",
+    title: "Now consider the opposite situation.",
+    text: "Responsibilities have been defined. Processes have improved. Decision boundaries are clearer, and team members have developed the necessary capabilities. But when an unfamiliar challenge emerges, the founder immediately takes control. She resolves it herself, and the team never gets to use the judgement it has built.",
+    close: "The structure has improved, but old habits keep pulling the work back to her.",
   },
 ];
 
-const MODULES_GRID = [
-  {
-    lever: "Identity",
-    labelColor: "text-muted-rose",
-    accentBar: "bg-muted-rose",
-    href: "/courses/elevate-your-self",
-    modules: [
-      { num: "01", codename: "PERCEPTION", framework: "The Evolution Model" },
-      { num: "02", codename: "PRESENCE", framework: "The Optimisation Cycle" },
-      { num: "03", codename: "INTELLIGENCE", framework: "The Leadership Codes" },
-    ],
-  },
-  {
-    lever: "Structure",
-    labelColor: "text-slate",
-    accentBar: "bg-slate",
-    href: "/courses/streamline-your-structure",
-    modules: [
-      { num: "04", codename: "ALIGNMENT", framework: "The Vision Vehicle" },
-      { num: "05", codename: "PRECISION", framework: "The One Focus" },
-      { num: "06", codename: "AWARENESS", framework: "The Altitude System" },
-    ],
-  },
-  {
-    lever: "Leverage",
-    labelColor: "text-eucalyptus",
-    accentBar: "bg-eucalyptus",
-    href: "/courses/unlock-your-leverage",
-    modules: [
-      { num: "07", codename: "FLOW", framework: "The Cruise Control" },
-      { num: "08", codename: "EMPOWER", framework: "The Autonomy Blueprint" },
-      { num: "09", codename: "HARMONISE", framework: "The Progressive Edge" },
-    ],
-  },
+const dimensionLinks = [
+  { href: "#self", label: "01 · How you lead", title: "Elevate Your Self", text: "Become the leader who builds a business that carries more." },
+  { href: "#structure", label: "02 · How the business is designed", title: "Streamline Your Structure", text: "Design a business that supports the future you want." },
+  { href: "#leverage", label: "03 · How the business runs", title: "Unlock Your Leverage", text: "Build a business that can operate, own and improve without you." },
 ];
 
-const STAGES = [
-  {
-    label: "Stage One",
-    heading: "Reactive Founder",
-    accent: "bg-warm-stone",
-    items: [
-      "Decisions made from urgency, not standards.",
-      "The business organises around your pressure.",
-      "Every system depends on your interpretation.",
-      "Growth increases complexity faster than clarity.",
-    ],
-  },
-  {
-    label: "Stage Two",
-    heading: "Grounded Leader",
-    accent: "bg-bronze",
-    items: [
-      "Identity clear. Standards held consistently.",
-      "Structure beginning to carry operational load.",
-      "Focus protected, not donated to every urgency.",
-      "Decisions faster, cleaner, less emotionally driven.",
-    ],
-  },
-  {
-    label: "Stage Three",
-    heading: "Leveraged CEO",
-    accent: "bg-eucalyptus",
-    items: [
-      "Business running on systems, not heroics.",
-      "Team owning outcomes, not just tasks.",
-      "Growth creates freedom rather than more dependency.",
-      "You operate from leverage, not constant presence.",
-    ],
-  },
+const selfElements = [
+  ["Identity", "Perception", "Recognise and change the subconscious beliefs, interpretations and habits that shape how you lead."],
+  ["Capacity", "Presence", "Build the energy and steadiness to think clearly, decide well and recover when the pressure rises."],
+  ["Judgement", "Intelligence", "Establish clear principles that guide leadership decisions. Instead of wrestling with every decision from scratch, you have principles to lean on."],
+];
+
+const structureElements = [
+  ["Direction", "Alignment", "Decide the future you want, and shape the business so it can carry you there.", "This means choosing a destination, choosing the business model that suits it and setting principles for what you will and won't do."],
+  ["Concentration", "Precision", "Work out which offers and activities truly deserve your business's time and money.", "An offer generating greater revenue or gross profit isn't necessarily the stronger commercial choice."],
+  ["Visibility", "Clarity", "Develop a clearer understanding of what's happening across the business.", "See how the business is really doing, spot what's holding it back, and act on what you know instead of chasing every detail yourself."],
+];
+
+const leverageElements = [
+  ["Reliable execution", "Flow", "Make regular work easy to see, easy to repeat, clearly owned and easy to put right when it goes wrong.", "Clarify how important work moves through the business, who owns it, what good looks like and what happens when something goes wrong.", "The business operates reliably."],
+  ["Shared ownership", "Empower", "Build a team that can take responsibility and act on it without you.", "Give people clear roles, help them grow, and trust them with decisions that match their responsibility and judgement.", "The business owns its outcomes."],
+  ["Continuous learning", "Harmonise", "Create a way for what people notice on the ground to shape how the business works, without every improvement passing through you.", "The aim isn't constant change. It's noticing what matters, weighing up ideas and making agreed changes, without you being the only one who makes sense of what the business learns.", "The business keeps improving."],
+];
+
+const offerRows: [string, string, string, boolean][] = [
+  ["Gross profit", "$4,000", "$3,000", false],
+  ["Delivery hours", "40", "15", false],
+  ["Gross profit per delivery hour", "$100", "$200", true],
+  ["Founder delivery hours", "2", "8", true],
 ];
 
 export default function MethodPage() {
   return (
     <>
-      {/* ── 1. CINEMATIC EDITORIAL HERO ──────────────────────────────────── */}
-      <section className="relative overflow-hidden" style={{ backgroundColor: "#1C2230" }}>
-        <div className="flex flex-col lg:flex-row lg:min-h-[820px] xl:min-h-[860px]">
+      {/* HERO */}
+      <section className="relative flex min-h-[560px] items-end overflow-hidden text-ivory lg:min-h-[640px]">
+        <Image
+          src="/images/editorial-webp/method-hero-editorial.webp"
+          alt=""
+          fill
+          preload
+          unoptimized
+          sizes="100vw"
+          className="object-cover object-[center_40%]"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,7,8,0.25)_0%,rgba(6,7,8,0.6)_50%,#060708_100%)]" />
+        <Container className="relative pb-16 pt-32 lg:pb-24">
+          <Eyebrow tone="bronze" className="md:mb-6">Why the three work together</Eyebrow>
+          <PageTitle className="mb-6 max-w-[860px]">Improving the parts doesn&apos;t change who&apos;s at the centre.</PageTitle>
+          <p className="max-w-[680px] text-[17px] leading-[1.8] text-warm-stone md:text-[19px]">
+            Delegate more without clear roles and decision rights, and decisions keep returning to you. Define the roles but
+            step in whenever your team hits uncertainty, and the dependency stays.
+          </p>
+        </Container>
+      </section>
 
-          {/* Left — typography */}
-          <div className="relative z-10 flex items-center lg:w-[46%] px-6 md:px-10 lg:px-16 pt-16 pb-12 lg:py-20">
-            <div className="w-full max-w-[520px]">
-
-              {/* Eyebrow */}
-              <div className="mb-10">
-                <div className="w-10 h-px bg-warm-stone/40 mb-5" />
-                <p className="font-sans text-[10px] font-semibold tracking-[0.45em] uppercase text-warm-stone">
-                  The Elevated Leader Method
-                </p>
-              </div>
-
-              <h1 className="font-heading text-[48px] md:text-[60px] leading-[1.06] text-ivory mb-8 tracking-tight">
-                Build a Business That Runs With Clarity, Structure, and Leverage
-              </h1>
-
-              <p className="font-sans text-lg md:text-xl text-warm-stone font-medium leading-snug mb-6">
-                Most businesses do not fail because of lack of ambition.
-                <br className="hidden sm:block" />
-                They fail because the founder becomes the operating system.
-              </p>
-
-              <p className="font-sans text-base md:text-lg text-ivory/60 leading-relaxed mb-12">
-                High-performing founders hit a threshold where intelligence and
-                effort are no longer the constraint. The real constraint is an
-                operating model that was never designed to run without them.
-                This method changes that.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-5">
-                <Button href={CTA_LINKS.diagnostic} variant="primary">
-                  Take the Diagnostic
-                </Button>
-                <Button href="/courses" variant="ghost">
-                  Explore the System
-                </Button>
-              </div>
-
+      {/* SCENARIOS */}
+      <Section className="bg-obsidian pt-6 text-ivory md:pt-8 lg:pb-[130px] lg:pt-10">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {scenarios.map((s) => (
+            <div key={s.title} className="rounded-md border border-warm-stone/20 p-7 md:p-11">
+              <p className="mb-5 font-heading text-[22px] leading-[1.3] md:text-[26px]">{s.title}</p>
+              <p className="mb-3.5 text-[15px] leading-[1.8] text-warm-stone">{s.text}</p>
+              <p className="text-[15px] leading-[1.8]">{s.close}</p>
             </div>
-          </div>
+          ))}
+        </div>
+        <p className="mx-auto mt-16 max-w-[900px] text-center font-heading text-[24px] leading-[1.4] md:mt-[72px] md:text-[32px]">
+          Without leadership development, structure gets undermined.{" "}
+          <span className="text-bronze">Without structure, leadership development leaves the dependency intact.</span>
+        </p>
+        <p className="mx-auto mt-7 max-w-[760px] text-center text-[16px] leading-[1.8] text-warm-stone md:text-[17px]">
+          And even when both improve, the business still needs to execute reliably, share ownership and learn from
+          experience. That&apos;s why TEL works on all three together.
+        </p>
+      </Section>
 
-          {/* Right — editorial atmosphere */}
-          <div
-            className="relative h-[64vw] md:h-[52vw] overflow-hidden lg:absolute lg:right-0 lg:inset-y-0 lg:h-auto lg:w-[60%]"
-            style={{ backgroundColor: "#1C2230" }}
-          >
+      {/* THE THREE DIMENSIONS */}
+      <Section className="lg:py-[130px]">
+        <div className="mb-12 max-w-[860px] lg:mb-16">
+          <Eyebrow>The three dimensions</Eyebrow>
+          <Heading size="md" className="mb-6 lg:leading-[1.25]">The next stage needs something different.</Heading>
+          <p className="font-heading text-[20px] italic leading-[1.5] text-rosewood md:text-[24px]">
+            Not simply more people. Not simply better processes. And not simply becoming a more capable founder. TEL works
+            on three dimensions together.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-px border border-warm-stone bg-warm-stone md:grid-cols-3">
+          {dimensionLinks.map((d) => (
+            <a key={d.href} href={d.href} className="group bg-ivory px-7 py-8 transition-colors duration-200 hover:bg-sand md:px-8 md:py-9">
+              <Kicker>{d.label}</Kicker>
+              <p className="mb-2 font-heading text-[24px] md:text-[26px]">
+                {d.title} <span aria-hidden="true" className="text-rosewood opacity-0 transition-opacity group-hover:opacity-100">↓</span>
+              </p>
+              <p className="text-[15px] text-obsidian/65">{d.text}</p>
+            </a>
+          ))}
+        </div>
+      </Section>
+
+      {/* 01 SELF */}
+      <Section id="self" className="scroll-mt-20 bg-[linear-gradient(180deg,#161D29_0%,#323847_100%)] text-ivory">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+          <div className="relative aspect-[4/5] max-h-[620px] overflow-hidden rounded">
             <Image
-              src="/images/editorial-webp/method-hero-editorial.webp"
+              src="/images/editorial-webp/diagnostic-hero-editorial.webp"
               alt=""
               fill
-              sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-cover object-center lg:object-top"
-              priority
               unoptimized
-              placeholder="blur"
-              blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc4JyBoZWlnaHQ9JzgnPjxyZWN0IHdpZHRoPSc4JyBoZWlnaHQ9JzgnIGZpbGw9JyMxQzIyMzAnLz48L3N2Zz4="
-            />
-
-            {/* Left atmospheric blend — midnight into text column */}
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{ background: "linear-gradient(to right, #1C2230 0%, transparent 24%)" }}
-              aria-hidden="true"
-            />
-
-            {/* Mobile top dissolve — image emerges from atmosphere */}
-            <div
-              className="absolute top-0 left-0 right-0 h-20 pointer-events-none lg:hidden"
-              style={{ background: "linear-gradient(to bottom, #1C2230 0%, transparent 100%)" }}
-              aria-hidden="true"
-            />
-
-            {/* Bottom dissolve — mobile only: image fades back into atmosphere */}
-            <div
-              className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none lg:hidden"
-              style={{ background: "linear-gradient(to top, #1C2230 0%, transparent 100%)" }}
-              aria-hidden="true"
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
             />
           </div>
-
-        </div>
-
-        {/* Section-level atmospheric bridge — editorial hero-to-section continuity */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-16 pointer-events-none"
-          style={{ background: "linear-gradient(to top, rgba(212,199,183,0.12) 0%, transparent 100%)", zIndex: 5 }}
-          aria-hidden="true"
-        />
-      </section>
-
-      {/* ── 2. THE REAL PROBLEM ──────────────────────────────────────────── */}
-      <Section className="border-t border-warm-stone">
-        <Container>
-          <div className="max-w-2xl">
-            <Eyebrow>The Real Problem</Eyebrow>
-            <h2 className="font-sans font-semibold text-[32px] md:text-[40px] leading-tight text-obsidian mb-10">
-              Why Smart Founders Still Become the Bottleneck
-            </h2>
-            <div className="space-y-6">
-              <p className="font-sans text-base md:text-lg text-obsidian/70 leading-relaxed">
-                The founders who come to this work are not lacking ambition,
-                intelligence, or drive. They have already built something real.
-                Most are past seven figures. Many are respected leaders in their
-                industries.
-              </p>
-              <p className="font-sans text-base md:text-lg text-obsidian/70 leading-relaxed">
-                And yet — urgency has replaced importance. Decisions are made
-                reactively rather than from a clear internal standard. The team
-                executes, but still routes everything back to the founder for
-                interpretation, validation, or rescue.
-              </p>
-              <p className="font-sans text-base md:text-lg text-obsidian/70 leading-relaxed">
-                This is not a team problem. It is not a strategy problem. It is
-                a leadership architecture problem. The business has been scaling
-                complexity faster than it has been building clarity — and at the
-                centre of that complexity is a founder who never built a system
-                that could run without them.
-              </p>
-              <p className="font-sans text-base md:text-lg font-semibold text-obsidian leading-snug border-l-2 border-bronze pl-5">
-                The bottleneck is rarely the business. It is the operating model
-                the founder is sitting inside without realising it.
-              </p>
-              <p className="font-sans text-base md:text-lg text-obsidian/70 leading-relaxed">
-                Invisible operational dependency compounds over time. The higher
-                the revenue, the more the business needs the founder to hold it
-                together — until something breaks, or they do. The work of The
-                Elevated Leader is to dismantle that dependency deliberately and
-                replace it with a self-running architecture.
-              </p>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* ── CINEMATIC INTERRUPTION — Architectural Atmosphere ────────────── */}
-      <section
-        className="relative overflow-hidden h-[62vh] md:h-[75vh]"
-        style={{ backgroundColor: "#181917" }}
-      >
-        {/* Full-bleed editorial image with ambient drift */}
-        <div
-          className="absolute inset-0"
-          style={{ animation: "clarityDrift 38s ease-in-out infinite alternate" }}
-        >
-          <Image
-            src="/images/editorial/method-editorial-architecture.png"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </div>
-
-        {/* Restrained editorial overlay — readability without burial */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: "rgba(10, 8, 7, 0.18)" }}
-          aria-hidden="true"
-        />
-
-        {/* Soft architectural edge vignette */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 88% 68% at 50% 50%, transparent 42%, rgba(10, 8, 7, 0.12) 100%)" }}
-          aria-hidden="true"
-        />
-
-        {/* Top blend — emerges softly from The Real Problem section */}
-        <div
-          className="absolute top-0 left-0 right-0 h-12 md:h-16 pointer-events-none"
-          style={{ background: "linear-gradient(to bottom, rgba(246,241,233,0.65) 0%, transparent 100%)" }}
-          aria-hidden="true"
-        />
-
-        {/* Bottom blend — dissolves softly into Three Lever section */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-12 md:h-16 pointer-events-none"
-          style={{ background: "linear-gradient(to top, rgba(212,199,183,0.20) 0%, transparent 100%)" }}
-          aria-hidden="true"
-        />
-
-        {/* Editorial statement — lower-left anchor, environmental silence above and right */}
-        <div className="relative z-10 h-full flex items-center pl-8 md:pl-12 lg:pl-16">
           <div>
-            <div className="w-6 h-px mb-4 md:mb-5" style={{ backgroundColor: "rgba(184,134,76,0.50)" }} aria-hidden="true" />
-            <p className="font-heading text-[19px] md:text-[24px] lg:text-[28px] leading-[1.3] text-ivory text-left max-w-[240px] md:max-w-[300px] lg:max-w-[350px] tracking-tight">
-              Structure creates the space clarity can finally operate inside.
+            <Eyebrow tone="rose">The first dimension · How you lead</Eyebrow>
+            <Heading size="xl" className="mb-4">Elevate Your Self</Heading>
+            <p className="mb-7 font-heading text-[20px] italic text-blush md:text-[24px]">
+              Become the leader who builds a business that carries more.
             </p>
-            <div className="w-6 h-px mt-4 md:mt-5" style={{ backgroundColor: "rgba(184,134,76,0.50)" }} aria-hidden="true" />
+            <p className={`${body} mb-5 text-sand`}>
+              A business takes its cue from the person leading it. Not only from what you know, but from how you read
+              situations, handle pressure and use judgement. Under pressure, most of us fall back on what&apos;s familiar:
+            </p>
+            <ul className="mb-6 flex flex-col gap-2.5 text-[15px] leading-[1.6] text-warm-stone">
+              <li>— Taking control when others could take ownership.</li>
+              <li>— Overcommitting to meet everyone&apos;s expectations.</li>
+              <li>— Letting urgent demands crowd out important priorities.</li>
+              <li>— Or hesitating on decisions because the stakes feel personal.</li>
+            </ul>
+            <p className="font-heading text-[19px] italic text-muted-rose md:text-[20px]">
+              Over time, these patterns shape what the business learns to expect.
+            </p>
           </div>
         </div>
-      </section>
 
-      {/* ── 3. THE THREE LEVER SYSTEM ────────────────────────────────────── */}
-      <section className="pt-24 pb-28 md:pt-32 md:pb-36 bg-warm-stone/20 border-t border-warm-stone">
-        <Container>
+        <div className="mt-16 grid grid-cols-1 gap-8 border-y border-warm-stone/25 py-10 lg:mt-[88px] lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:py-12">
+          <p className="font-heading text-[24px] leading-[1.35] md:text-[28px]">
+            Knowing what to do isn&apos;t the same as being able to do it consistently.
+          </p>
+          <p className="text-[16px] leading-[1.8] text-sand">
+            When something feels uncomfortable, such as delegating, letting go of a decision or holding a boundary, people
+            tend to move away from it, however clearly they know what to do. Lasting change comes from working with the
+            subconscious beliefs and feelings behind that response.
+          </p>
+        </div>
 
-          {/* Editorial split — narrative left, monolith right */}
-          <div className="flex flex-col lg:flex-row lg:items-center lg:gap-16 xl:gap-24 mb-20 md:mb-28">
-
-            {/* Left — section intro + strategic insights */}
-            <div className="lg:w-[44%] shrink-0">
-              <Eyebrow>The System</Eyebrow>
-              <h2 className="font-sans font-semibold text-[32px] md:text-[40px] leading-tight text-obsidian mb-6">
-                The Three Levers Behind a Self-Running Business
-              </h2>
-              <p className="font-sans text-base md:text-lg text-obsidian/65 leading-relaxed mb-10">
-                Every founder bottleneck traces back to one of three root causes.
-                Identity, Structure, or Leverage — and most businesses are missing
-                all three working in concert.
-              </p>
-              <div className="space-y-5">
-                {[
-                  "Identity shapes the decisions, standards, and culture the business operates from.",
-                  "Structure defines whether operations run through the founder or independent of them.",
-                  "Leverage determines whether growth creates freedom or compounds dependency.",
-                ].map((line, i) => (
-                  <div key={i} className="flex items-start gap-4">
-                    <span className="font-sans text-bronze shrink-0 mt-1 select-none">—</span>
-                    <p className="font-sans text-sm md:text-base text-obsidian/65 leading-relaxed">
-                      {line}
-                    </p>
-                  </div>
-                ))}
-              </div>
+        <Eyebrow tone="rose" className="mb-6 mt-16 tracking-[0.14em]">
+          Elevate Your Self develops three connected elements of leadership
+        </Eyebrow>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {selfElements.map(([label, title, text]) => (
+            <div key={title} className="rounded-md bg-ivory/[0.06] p-8 md:p-9">
+              <Kicker tone="rose">{label}</Kicker>
+              <h3 className="mb-3.5 font-heading text-[28px] font-normal md:text-[30px]">{title}</h3>
+              <p className="text-[15px] leading-[1.75] text-warm-stone">{text}</p>
             </div>
-
-            {/* Right — Operating System Monolith */}
-            <div className="mt-16 lg:mt-0 flex-1 flex items-center justify-center lg:justify-end">
-              <div className="relative w-full max-w-[520px] lg:max-w-none lg:scale-[1.17] lg:origin-right">
-                {/* Soft radial warmth — binds the sculpture into the section atmosphere */}
-                <div
-                  className="absolute -inset-10 pointer-events-none"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 80% 70% at 50% 54%, rgba(212,199,183,0.38) 0%, transparent 70%)",
-                  }}
-                  aria-hidden="true"
-                />
-                <Image
-                  src="/images/frameworks/operating-system-monolith.png"
-                  alt="The Operating System — Identity, Structure, Leverage, Freedom"
-                  width={900}
-                  height={720}
-                  className="relative w-full h-auto"
-                />
-              </div>
-            </div>
-
-          </div>
-
-          {/* Lever columns — borderless editorial rhythm */}
-          <div className="pt-16 md:pt-20 grid grid-cols-1 gap-14 md:grid-cols-3 md:gap-16">
-            {LEVERS.map((lever) => (
-              <div key={lever.id} className="flex flex-col">
-                <div className={`w-10 h-0.5 ${lever.accentBar} mb-6`} />
-                <p
-                  className={`font-sans text-[10px] font-semibold tracking-[0.35em] uppercase ${lever.labelColor} mb-3`}
-                >
-                  {lever.label}
-                </p>
-                <h3 className="font-sans font-bold text-[22px] md:text-[24px] text-obsidian leading-snug tracking-tight mb-5">
-                  {lever.heading}
-                </h3>
-                <p className="font-sans text-sm md:text-base text-obsidian/65 leading-relaxed mb-6 flex-1">
-                  {lever.description}
-                </p>
-                <p className={`font-sans text-sm font-semibold ${lever.labelColor} leading-snug mb-6`}>
-                  {lever.tagline}
-                </p>
-                <div>
-                  <Link
-                    href={lever.href}
-                    className={`font-sans text-sm font-semibold ${lever.labelColor} opacity-75 hover:opacity-100 hover:underline underline-offset-4 decoration-1 transition-opacity duration-150`}
-                  >
-                    Explore {lever.label} →
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </Container>
-      </section>
-
-      {/* ── EDITORIAL SILENCE ────────────────────────────────────────────── */}
-      <section className="py-28 md:py-40">
-        <Container>
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="w-10 h-px bg-warm-stone/35 mx-auto mb-10 md:mb-12" aria-hidden="true" />
-            <p className="font-heading text-[22px] md:text-[28px] lg:text-[34px] leading-[1.5] text-obsidian/75 tracking-tight">
-              The business eventually mirrors the nervous system leading it.
-            </p>
-            <div className="w-10 h-px bg-warm-stone/35 mx-auto mt-10 md:mt-12" aria-hidden="true" />
-          </div>
-        </Container>
-      </section>
-
-      {/* ── 4. WHY MOST PROGRAMS FAIL ────────────────────────────────────── */}
-      <section className="py-20 md:py-28" style={{ backgroundColor: "#161D29" }}>
-        <Container>
-          <div className="max-w-xl mb-14">
-            <p className="font-sans text-[10px] font-semibold tracking-[0.45em] uppercase text-bronze mb-4">
-              Why Most Programs Fail
-            </p>
-            <h2 className="font-sans font-semibold text-[32px] md:text-[40px] leading-tight text-ivory mb-5">
-              Most Founders Do Not Need More Information
-            </h2>
-            <p className="font-sans text-base md:text-lg text-ivory/60 leading-relaxed">
-              They need integration. Strategy without identity reverts under
-              pressure. Tactics without structure collapse when the founder steps
-              back. Growth without leverage creates chaos at scale.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            {/* Left — without */}
-            <div className="p-10 md:p-14 border border-warm-stone/20">
-              <p className="font-sans text-[10px] font-semibold tracking-[0.35em] uppercase text-warm-stone/40 mb-8">
-                Typical Business Advice
-              </p>
-              <ul className="space-y-5">
-                {[
-                  "Strategy built on urgency, not standards.",
-                  "Tactics that work until the founder steps back.",
-                  "Growth layered on top of unresolved operational debt.",
-                  "Teams that execute but do not own outcomes.",
-                  "More information consumed. Nothing fundamentally changed.",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-4">
-                    <span className="font-sans text-warm-stone/30 shrink-0 mt-0.5 select-none">
-                      —
-                    </span>
-                    <span className="font-sans text-sm md:text-base text-ivory/45 leading-relaxed">
-                      {item}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Right — with */}
-            <div className="p-10 md:p-14 border border-warm-stone/20 border-t-0 md:border-t md:border-l-0">
-              <p className="font-sans text-[10px] font-semibold tracking-[0.35em] uppercase text-bronze mb-8">
-                The Elevated Leader Method
-              </p>
-              <ul className="space-y-5">
-                {[
-                  "Identity that holds under pressure and scaling complexity.",
-                  "Structure that carries the business without constant interpretation.",
-                  "Leverage that allows revenue to grow without growing dependency.",
-                  "Teams with real ownership and clear accountability.",
-                  "Integration that changes how you lead — not just what you know.",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-4">
-                    <span className="font-sans text-bronze shrink-0 mt-0.5 select-none">
-                      —
-                    </span>
-                    <span className="font-sans text-sm md:text-base text-ivory/80 leading-relaxed">
-                      {item}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ── 5. TRANSFORMATION ARC ────────────────────────────────────────── */}
-      <Section className="border-t border-warm-stone">
-        <Container>
-          <div className="max-w-xl mb-14">
-            <Eyebrow>The Arc</Eyebrow>
-            <h2 className="font-sans font-semibold text-[32px] md:text-[40px] leading-tight text-obsidian">
-              From Reactive Founder to Leveraged CEO
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3">
-            {STAGES.map((stage, i) => (
-              <div
-                key={stage.heading}
-                className={[
-                  "p-10 md:p-12",
-                  i < STAGES.length - 1
-                    ? "border-b border-warm-stone md:border-b-0 md:border-r md:border-warm-stone"
-                    : "",
-                ].join(" ")}
-              >
-                <div className={`w-8 h-0.5 ${stage.accent} mb-5`} />
-                <p className="font-sans text-[9px] font-semibold tracking-[0.35em] uppercase text-obsidian/35 mb-3">
-                  {stage.label}
-                </p>
-                <h3 className="font-sans font-bold text-[22px] md:text-[24px] text-obsidian leading-snug tracking-tight mb-7">
-                  {stage.heading}
-                </h3>
-                <ul className="space-y-3">
-                  {stage.items.map((item, j) => (
-                    <li key={j} className="flex items-start gap-3">
-                      <span className="font-sans text-warm-stone shrink-0 mt-0.5 select-none text-sm">
-                        —
-                      </span>
-                      <span className="font-sans text-sm text-obsidian/65 leading-relaxed">
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </Container>
+          ))}
+        </div>
+        <p className="mx-auto mt-16 max-w-[860px] text-center font-heading text-[22px] italic leading-[1.45] md:mt-[72px] md:text-[26px]">
+          Elevate Your Self develops the leader, not so she can carry everything more effectively, but so she can lead a
+          business that carries more on its own.
+        </p>
       </Section>
 
-      {/* ── EDITORIAL PAUSE ──────────────────────────────────────────────── */}
-      <section className="py-28 md:py-40" style={{ backgroundColor: "#EDE2D8" }}>
-        <Container>
-          <div className="max-w-md lg:max-w-lg">
-            <div className="w-8 h-px mb-8 md:mb-10" style={{ backgroundColor: "rgba(184,134,76,0.50)" }} aria-hidden="true" />
-            <p className="font-heading text-[19px] md:text-[24px] lg:text-[29px] leading-[1.55] text-obsidian/70 tracking-tight">
-              The business cannot become regulated if the founder remains in survival mode.
+      {/* 02 STRUCTURE */}
+      <Section id="structure" className="scroll-mt-20 bg-sand">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+          <div className="order-2 lg:order-1">
+            <Eyebrow>The second dimension · How the business is designed</Eyebrow>
+            <Heading size="xl" className="mb-4">Streamline Your Structure</Heading>
+            <p className="mb-7 font-heading text-[20px] italic text-rosewood md:text-[24px]">
+              Design a business that supports the future you want.
+            </p>
+            <p className={`${body} text-obsidian/70`}>
+              Without deliberate design, a business can grow and still become harder to lead, and harder to live with.
+              Streamline Your Structure works on three connected elements.
             </p>
           </div>
-        </Container>
-      </section>
-
-      {/* ── 6. DIAGNOSTIC ────────────────────────────────────────────────── */}
-      <Section className="bg-warm-stone/20 border-t border-warm-stone">
-        <Container>
-          <div className="max-w-2xl">
-            <Eyebrow>Where to Start</Eyebrow>
-            <h2 className="font-sans font-semibold text-[32px] md:text-[40px] leading-tight text-obsidian mb-8">
-              You Cannot Fix What You Cannot See
-            </h2>
-            <div className="space-y-5 mb-12">
-              <p className="font-sans text-base md:text-lg text-obsidian/70 leading-relaxed">
-                Most founders know something is wrong. They can feel the drag,
-                the reactivity, the weight of holding everything together. What
-                they cannot always see is exactly where the bottleneck lives.
-              </p>
-              <p className="font-sans text-base md:text-lg text-obsidian/70 leading-relaxed">
-                The diagnostic identifies where your real constraint is sitting —
-                across Identity, Structure, and Leverage — so you know exactly
-                which lever to pull first rather than guessing.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-              <Button href={CTA_LINKS.diagnostic} variant="primary">
-                Take the Diagnostic
-              </Button>
-              <Link
-                href="/courses"
-                className="font-sans text-sm font-semibold text-obsidian/55 hover:text-obsidian underline underline-offset-4 decoration-1 transition-colors duration-150"
-              >
-                Explore the courses instead →
-              </Link>
-            </div>
+          <div className="relative order-1 aspect-[3/2] overflow-hidden rounded lg:order-2">
+            <Image
+              src="/images/editorial-webp/streamline-hero-editorial.webp"
+              alt=""
+              fill
+              unoptimized
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
-        </Container>
+        </div>
+
+        <div className="mt-16 grid grid-cols-1 gap-5 md:grid-cols-3 lg:mt-24">
+          {structureElements.map(([label, title, lead, text]) => (
+            <div key={title} className="rounded-md bg-ivory p-8 md:p-10">
+              <Kicker>{label}</Kicker>
+              <h3 className="mb-3.5 font-heading text-[28px] font-normal md:text-[30px]">{title}</h3>
+              <p className="mb-3.5 text-[15px] leading-[1.75] text-obsidian/70">{lead}</p>
+              <p className="text-[15px] leading-[1.75] text-obsidian/60">{text}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr]">
+          <div className="rounded-md bg-ivory p-7 md:p-10">
+            <Kicker className="mb-4">Precision · A basic example, comparing two offers</Kicker>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[440px] border-collapse text-left text-[15px]">
+                <thead>
+                  <tr className="border-b border-obsidian text-[12px] tracking-[0.12em] text-obsidian/60">
+                    <th scope="col" className="py-3 pr-4 font-semibold">MEASURE</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">OFFER A</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">OFFER B</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {offerRows.map(([measure, a, b, highlight], i) => (
+                    <tr key={measure} className={i < offerRows.length - 1 ? "border-b border-warm-stone" : ""}>
+                      <th scope="row" className={`py-3 pr-4 text-left ${i === offerRows.length - 1 ? "font-semibold" : "font-normal"}`}>
+                        {measure}
+                      </th>
+                      <td className="px-4 py-3">{a}</td>
+                      <td className={`px-4 py-3 ${highlight ? "font-heading text-[20px] text-rosewood" : ""}`}>{b}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mb-2.5 mt-5 text-[14px] leading-[1.75] text-obsidian/70">
+              Offer B earns twice as much gross profit per delivery hour. If the same team spent the same hours on Offer B
+              instead of Offer A, gross profit would double, provided there is demand to fill them.
+            </p>
+            <p className="mb-2.5 text-[14px] leading-[1.75] text-obsidian/70">
+              Now look at the last row, the one comparisons often leave out: how many of those hours are yours. Offer B
+              earns twice as much per hour but needs four times as much of your time, so it deepens the dependency.
+            </p>
+            <p className="text-[12px] leading-[1.7] text-obsidian/55">
+              These are illustrative figures only. Neither offer is automatically better: demand, delivery complexity,
+              strategic fit, sustainability and your own time all matter.
+            </p>
+          </div>
+          <div className="rounded-md bg-ivory p-7 md:p-10">
+            <Kicker className="mb-4">Redesigning how the business generates revenue</Kicker>
+            <p className="mb-3.5 font-heading text-[38px] text-rosewood md:text-[44px]">95% → 50%</p>
+            <p className="mb-3.5 text-[15px] leading-[1.75] text-obsidian/70">
+              In one established business we helped lead, the founder generated 95% of sales for a core offering, primarily
+              through live events. The team contributed just 5%.
+            </p>
+            <p className="mb-6 text-[15px] leading-[1.75] text-obsidian/70">
+              We set clear commercial targets, built a repeatable sales process and worked with the marketing team to create
+              a second sales channel beyond the founder&apos;s events. Within 12 months, sales were split evenly. That freed
+              him to focus on higher-value company priorities.
+            </p>
+            <div className="mb-2 flex h-3 overflow-hidden rounded-full" role="img" aria-label="Sales split: founder 50%, team 50%">
+              <div className="w-1/2 bg-rosewood" />
+              <div className="w-1/2 bg-rule" />
+            </div>
+            <p className="mb-5 text-[12px] text-obsidian/60">Founder 50% · Team 50%</p>
+            <p className="font-heading text-[17px] italic leading-[1.5] text-rosewood">
+              The business had changed not only how much revenue it generated, but how that revenue was generated.
+            </p>
+          </div>
+        </div>
+        <p className="mx-auto mt-16 max-w-[860px] text-center font-heading text-[22px] italic leading-[1.45] text-rosewood md:mt-[72px] md:text-[26px]">
+          Streamline Your Structure turns your intent into a business that is deliberately designed, commercially focused
+          and easier to understand and lead.
+        </p>
       </Section>
 
-      {/* ── 7. THE 9-MODULE SYSTEM ───────────────────────────────────────── */}
-      <section className="pt-24 pb-28 md:pt-32 md:pb-36 border-t border-warm-stone">
-        <Container>
-          <div className="max-w-xl mb-16 md:mb-20">
-            <Eyebrow>The Full System</Eyebrow>
-            <h2 className="font-sans font-semibold text-[32px] md:text-[40px] leading-tight text-obsidian mb-5">
-              The 9-Module Operating System
-            </h2>
-            <p className="font-sans text-base md:text-lg text-obsidian/65 leading-relaxed">
-              Three levers. Three modules inside each. One integrated operating
-              system designed to remove you as the bottleneck.
+      {/* 03 LEVERAGE */}
+      <Section id="leverage" className="scroll-mt-20 bg-[linear-gradient(180deg,#3E5F52_0%,#2C4339_100%)] text-ivory">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+          <div className="relative aspect-[3/2] overflow-hidden rounded">
+            <Image
+              src="/images/editorial-webp/leverage-hero-editorial.webp"
+              alt=""
+              fill
+              unoptimized
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div>
+            <Eyebrow tone="gold">The third dimension · How the business runs</Eyebrow>
+            <Heading size="xl" className="mb-4">Unlock Your Leverage</Heading>
+            <p className="mb-7 font-heading text-[20px] italic text-gold md:text-[24px]">
+              Build a business that can operate, own and improve without you.
+            </p>
+            <p className={`${body} mb-4 text-sand`}>
+              A business doesn&apos;t become less founder-dependent simply because it employs more people. More people can
+              get more done, but they don&apos;t automatically make the business less reliant on you.
+            </p>
+            <p className={`${body} text-sand`}>
+              People need reliable ways of working. They need clear responsibilities, proper training and agreed standards.
+              They need the skill to make sound decisions, and the authority to act within defined boundaries. And the
+              business needs a way to learn from experience without sending every issue and improvement back to the
+              founder.
             </p>
           </div>
+        </div>
+        <Eyebrow tone="gold" className="mb-6 mt-16 tracking-[0.14em] lg:mt-[88px]">
+          Unlock Your Leverage works on three connected elements
+        </Eyebrow>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {leverageElements.map(([label, title, lead, text, outcome]) => (
+            <div key={title} className="flex flex-col rounded-md border border-sand/30 p-8 md:p-9">
+              <Kicker tone="gold">{label}</Kicker>
+              <h3 className="mb-3.5 font-heading text-[28px] font-normal md:text-[30px]">{title}</h3>
+              <p className="mb-3 text-[15px] leading-[1.75] text-sand">{lead}</p>
+              <p className="mb-5 text-[14px] leading-[1.75] text-sand/80">{text}</p>
+              <p className="mt-auto font-heading italic text-gold">{outcome}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
 
-          <div className="grid grid-cols-1 gap-16 md:grid-cols-3 md:gap-20">
-            {MODULES_GRID.map((lever) => (
-              <div key={lever.lever}>
-                <div className={`w-10 h-0.5 ${lever.accentBar} mb-4`} />
-                <p
-                  className={`font-sans text-[10px] font-semibold tracking-[0.35em] uppercase ${lever.labelColor} mb-6`}
-                >
-                  {lever.lever}
-                </p>
-                <ul className="mb-8">
-                  {lever.modules.map((mod, i) => (
-                    <li
-                      key={mod.num}
-                      className={`flex items-baseline gap-4 py-5 ${
-                        i < lever.modules.length - 1
-                          ? "border-b border-warm-stone/30"
-                          : ""
-                      }`}
-                    >
-                      <span className="font-sans text-[9px] font-semibold tabular-nums text-warm-stone/60 shrink-0 w-4">
-                        {mod.num}
-                      </span>
-                      <div>
-                        <p className="font-sans text-[10px] font-semibold tracking-[0.18em] uppercase text-obsidian leading-tight">
-                          {mod.codename}
-                        </p>
-                        <p className="font-sans text-xs text-obsidian/55 leading-snug">
-                          {mod.framework}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={lever.href}
-                  className={`font-sans text-sm font-semibold ${lever.labelColor} opacity-75 hover:opacity-100 hover:underline underline-offset-4 decoration-1 transition-opacity duration-150`}
-                >
-                  Explore {lever.lever} →
-                </Link>
-              </div>
-            ))}
-          </div>
+      {/* HOW THEY BUILD */}
+      <Section className="bg-obsidian text-ivory" containerClassName="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <Eyebrow tone="bronze">How they build on each other</Eyebrow>
+          <Heading className="mb-7">The aim isn&apos;t to make the founder better at carrying everything.</Heading>
+          <p className={`${body} mb-[18px] text-warm-stone`}>
+            How you lead shapes how the business is designed. That design builds capability into your team, and each keeps
+            growing with the others. The changes that suit a business depend on its starting point, people, operating model
+            and objectives.
+          </p>
+          <p className="font-heading text-[20px] italic leading-[1.45] md:text-[22px]">
+            It&apos;s to help create a business that no longer requires her to.
+          </p>
+        </div>
+        <ol className="flex flex-col items-stretch gap-2.5 text-center" aria-label="How the three dimensions build on each other">
+          {["How you lead", "How the business is designed", "How the business runs"].map((step) => (
+            <li key={step} className="flex flex-col gap-2.5">
+              <span className="rounded border border-warm-stone/30 p-5 font-heading text-[20px] md:p-[22px] md:text-[22px]">{step}</span>
+              <span aria-hidden="true" className="text-[20px] text-bronze">↓</span>
+            </li>
+          ))}
+          <li className="rounded bg-ivory p-6 font-heading text-[21px] italic text-obsidian md:text-[24px]">
+            A business that carries more without you
+          </li>
+        </ol>
+      </Section>
 
-          <div className="mt-16 md:mt-24 pt-8 border-t border-warm-stone/40">
-            <Link
-              href="/courses"
-              className="inline-block font-sans font-medium text-[11px] tracking-[0.14em] uppercase bg-[#A07848] text-ivory hover:bg-[#8B6035] px-5 py-2.5 transition-colors duration-200"
-            >
-              View All Courses
-            </Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* ── 8. FINAL CTA ─────────────────────────────────────────────────── */}
-      <CTASection
-        heading="Build a Business That No Longer Depends on You"
-        subheading="Lead with clarity. Scale with structure. Operate with leverage."
-        primaryLabel="Take the Diagnostic"
-        primaryHref={CTA_LINKS.diagnostic}
-        secondaryLabel="Explore Courses"
-        secondaryHref="/courses"
-      />
+      {/* CTA */}
+      <Section className="text-center" containerClassName="max-w-[820px]">
+        <Eyebrow className="md:mb-6">One question worth asking</Eyebrow>
+        <p className="mb-8 font-heading text-[28px] italic leading-[1.3] text-rosewood md:text-[40px]">
+          Which responsibilities, decisions or standards still heavily depend on me, and which genuinely need to?
+        </p>
+        <p className="mb-10 text-[17px] leading-[1.8] text-obsidian/70">
+          The Diagnostic helps you answer it in no more than 10 minutes.
+        </p>
+        <Button href={CTA_LINKS.diagnostic} className="md:px-[34px] md:py-[19px]">
+          Take the 10-minute Diagnostic →
+        </Button>
+      </Section>
     </>
   );
 }

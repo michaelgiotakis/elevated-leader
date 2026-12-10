@@ -12,6 +12,17 @@
   --color-eucalyptus: #3e5f52;
   --color-slate: #323847;
 
+  /* Approved implementation surfaces (Current Branding V2, digital extensions) */
+  --color-sand: #e9e0d3;          /* warm stone section surface */
+  --color-rule: #c9bba8;          /* hairline on sand */
+  --color-deep-slate: #232937;
+  --color-navy: #161d29;
+  --color-ink: #11161f;
+  --color-eucalyptus-deep: #2c4339;
+  --color-gold: #e3c08f;          /* bronze tint for text on dark/green grounds */
+  --color-blush: #e9c9c4;         /* muted rose tint for text on slate */
+  --color-bronze-deep: #9a6c36;
+
   /* Typography */
   --font-sans: var(--font-montserrat);
   --font-heading: var(--font-playfair);

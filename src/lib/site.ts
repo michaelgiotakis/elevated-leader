@@ -1,74 +1,28 @@
 export const SITE_NAME = "The Elevated Leader";
-export const SITE_TAGLINE = "Lead a business that runs itself.";
-export const SITE_URL = "https://theelevatedleader.com.au";
-
-export interface NavDropdownModule {
-  label: string;
-  href: string;
-}
-
-export interface NavDropdownItem {
-  label: string;
-  href: string;
-  modules?: NavDropdownModule[];
-}
+export const SITE_TAGLINE = "Lead a business that carries more without you.";
+export const SITE_DESCRIPTION =
+  "For female founders of established businesses. Build a business that can carry more, so you have greater choice over what you carry.";
+export const SITE_URL = "https://www.theelevatedleader.com.au";
 
 export interface NavItem {
   label: string;
   href: string;
-  dropdown?: NavDropdownItem[];
 }
 
 export const NAV_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Method", href: "/method" },
-  { label: "Diagnostic", href: "/diagnostic" },
-  {
-    label: "Courses",
-    href: "/courses",
-    dropdown: [
-      { label: "Overview", href: "/courses" },
-      {
-        label: "Elevate Your Self",
-        href: "/courses/elevate-your-self",
-        modules: [
-          { label: "Perception", href: "/courses/perception" },
-          { label: "Presence", href: "/courses/presence" },
-          { label: "Intelligence", href: "/courses/intelligence" },
-        ],
-      },
-      {
-        label: "Streamline Your Structure",
-        href: "/courses/streamline-your-structure",
-        modules: [
-          { label: "Alignment", href: "/courses/alignment" },
-          { label: "Precision", href: "/courses/precision" },
-          { label: "Awareness", href: "/courses/awareness" },
-        ],
-      },
-      {
-        label: "Unlock Your Leverage",
-        href: "/courses/unlock-your-leverage",
-        modules: [
-          { label: "Flow", href: "/courses/flow" },
-          { label: "Empower", href: "/courses/empower" },
-          { label: "Harmonise", href: "/courses/harmonise" },
-        ],
-      },
-    ],
-  },
+  { label: "The Method", href: "/method" },
+  { label: "Our Experience", href: "/our-experience" },
+  { label: "Working With TEL", href: "/working-with-tel" },
 ];
 
-export const FOOTER_LINKS = [
-  { label: "Method", href: "/method" },
-  { label: "Courses", href: "/courses" },
-  { label: "Diagnostic", href: "/diagnostic" },
-  { label: "Flagship", href: "/flagship" },
-  { label: "FAQ", href: "/faq" },
-] as const;
+export const FOOTER_LINKS: NavItem[] = [
+  ...NAV_LINKS.slice(1),
+  { label: "Privacy Policy", href: "/privacy" },
+];
 
 export const CTA_LINKS = {
   diagnostic: "https://diagnostic.theelevatedleader.com.au",
-  flagship: "/flagship",
-  checkout: "https://buy.stripe.com/placeholder", // TODO: replace with live Stripe payment URL
 } as const;
+
+export const DIAGNOSTIC_HOST = "diagnostic.theelevatedleader.com.au";
