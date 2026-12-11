@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { EditorialImage } from "@/components/ui/EditorialImage";
 import { Eyebrow, Kicker } from "@/components/ui/Eyebrow";
 import { Heading, PageTitle } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
@@ -63,7 +65,7 @@ export default function ExperiencePage() {
   return (
     <>
       {/* HERO */}
-      <Section className="pb-14 pt-20 md:pt-28 lg:pb-[100px] lg:pt-[150px]" containerClassName="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+      <Section className="pb-10 pt-20 md:pb-12 md:pt-28 lg:pb-16 lg:pt-[150px]" containerClassName="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <div>
           <Eyebrow className="md:mb-[26px]">The experience behind the methodology</Eyebrow>
           <PageTitle>Forged from experience. Delivered with conviction.</PageTitle>
@@ -73,6 +75,21 @@ export default function ExperiencePage() {
           one on how women lead, and one on how businesses are built to run.
         </p>
       </Section>
+
+      {/* THE JOURNEY: the road travelled, leading into the two bodies of work. Phones crop some plain stone from the sides so the map shows larger. */}
+      <Container className="pb-14 lg:pb-[100px]">
+        <div className="relative aspect-[16/9] overflow-hidden rounded bg-warm-stone/40 md:aspect-[21/9]">
+          <EditorialImage
+            src="/images/editorial-webp/experience-journey-map.webp"
+            alt=""
+            fill
+            preload
+            fetchPriority="high"
+            sizes="(min-width: 1280px) 1152px, 100vw"
+            className="object-cover"
+          />
+        </div>
+      </Container>
 
       {/* TWO BODIES OF WORK */}
       <Section className="pt-0 md:pt-0 lg:pb-[120px] lg:pt-0">
