@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { HERO_PLACEHOLDER, heroLoader } from "./heroLoader";
 import { useRef, type CSSProperties, type RefObject } from "react";
 import { cn } from "@/lib/utils";
 import type { LandingPage } from "@/lib/fbd/pack";
@@ -58,15 +59,18 @@ export function LandingM({ onStart, headingRef }: { onStart: () => void; heading
             </div>
           )}
         </div>
-        <div data-reveal className="fbd-zoom relative h-[240px] overflow-hidden rounded-[4px] sm:h-[340px] lg:col-span-5 lg:h-[560px]">
+        <div data-reveal="zoom" className="fbd-zoom relative h-[240px] overflow-hidden rounded-[4px] sm:h-[340px] lg:col-span-5 lg:h-[560px]">
           <Image
             src="/images/editorial-webp/diagnostic-hero-men.webp"
             alt=""
             fill
             sizes="(max-width: 1024px) 100vw, 40vw"
             className="object-cover object-[45%_40%] lg:object-[45%_35%]"
-            priority
-            unoptimized
+            preload
+            fetchPriority="high"
+            loader={heroLoader}
+            placeholder="blur"
+            blurDataURL={HERO_PLACEHOLDER}
           />
           <div className="fbd-m-stripe absolute inset-x-0 top-0 h-[6px]" />
         </div>

@@ -216,7 +216,10 @@ function Flow({
 
   const phoneOk = normalisePhone(s.phone) !== null;
 
-  if (!loaded) return <div className="min-h-[60vh]" />;
+  // Before browser storage is read, show the landing (the usual first screen) so it arrives
+  // in the server HTML: the hero photo starts loading at once and nothing shifts on hydration.
+  // Someone refreshing mid-diagnostic sees it for a moment before their place is restored.
+  if (!loaded && !(s.view === "landing" && pack.LANDING)) return <div className="min-h-[60vh]" />;
 
   // Phones: a smaller statement so it, all four answers and the action bar fit on one screen.
   const h1 =
@@ -509,7 +512,7 @@ function Question({
   return (
     <fieldset>
       <legend className="contents">
-        <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.2em] text-bronze md:mb-5">{eyebrow}</span>
+        <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.2em] fbd-label md:mb-5">{eyebrow}</span>
         <h1 ref={headingRef} tabIndex={-1} className={h1}>
           {question}
         </h1>

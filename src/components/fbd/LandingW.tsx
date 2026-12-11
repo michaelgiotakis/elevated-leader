@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { HERO_PLACEHOLDER, heroLoader } from "./heroLoader";
 import { useRef, type CSSProperties, type RefObject } from "react";
 import { cn } from "@/lib/utils";
 import type { LandingPage } from "@/lib/fbd/pack";
@@ -37,7 +38,7 @@ export function LandingW({ onStart, headingRef }: { onStart: () => void; heading
       {/* Hero: the headline and invitation, with the photo beside it on desktop and below it on phones. */}
       <section className={cn(wrap, "grid gap-10 py-12 md:py-16 lg:grid-cols-12 lg:items-center lg:gap-16 lg:py-24")}>
         <div className="fbd-enter lg:col-span-6">
-          <p className={cn(eyebrow, "mb-6 text-bronze")}>{COPY.landing.eyebrow}</p>
+          <p className={cn(eyebrow, "mb-6 fbd-label")}>{COPY.landing.eyebrow}</p>
           <h1 ref={headingRef} tabIndex={-1} className="font-heading text-[clamp(34px,4.6vw,60px)] leading-[1.1] text-obsidian outline-none">
             {COPY.landing.headline}
           </h1>
@@ -55,8 +56,11 @@ export function LandingW({ onStart, headingRef }: { onStart: () => void; heading
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-[55%_15%]"
-            priority
-            unoptimized
+            preload
+            fetchPriority="high"
+            loader={heroLoader}
+            placeholder="blur"
+            blurDataURL={HERO_PLACEHOLDER}
           />
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(22,29,41,0.35),rgba(22,29,41,0)_45%)]" />
         </div>

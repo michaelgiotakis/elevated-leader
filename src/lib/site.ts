@@ -21,8 +21,9 @@ export const FOOTER_LINKS: NavItem[] = [
   { label: "Privacy Policy", href: "/privacy" },
 ];
 
-export const CTA_LINKS = {
-  diagnostic: "https://diagnostic.theelevatedleader.com.au",
-} as const;
-
 export const DIAGNOSTIC_HOST = "diagnostic.theelevatedleader.com.au";
+export const DIAGNOSTIC_URL = `https://${DIAGNOSTIC_HOST}`;
+
+export const CTA_LINKS = {
+  diagnostic: DIAGNOSTIC_URL,
+} as const;

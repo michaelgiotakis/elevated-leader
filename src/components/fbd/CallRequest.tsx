@@ -16,7 +16,7 @@ export interface CallState {
 }
 
 const h1 = "font-heading text-[clamp(28px,3.4vw,40px)] leading-[1.18] text-obsidian outline-none";
-const eyebrow = "mb-5 block text-xs font-semibold uppercase tracking-[0.2em] text-bronze";
+const eyebrow = "mb-5 block text-xs font-semibold uppercase tracking-[0.2em] fbd-label";
 
 /**
  * The call request page (spec: "Call request page"), then her confirmation with the optional

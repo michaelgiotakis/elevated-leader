@@ -1,10 +1,14 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { headers } from "next/headers";
+import { DIAGNOSTIC_URL, SITE_URL } from "@/lib/site";
 
-export default function robots(): MetadataRoute.Robots {
+// One project serves both hosts, so each gets its own robots.txt and sitemap.
+// Pages that must stay out of search (/m, results links, unsubscribe) carry noindex.
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const host = (await headers()).get("host") ?? "";
+  const base = host.startsWith("diagnostic.") ? DIAGNOSTIC_URL : SITE_URL;
   return {
-    // The Diagnostic pages set their own noindex while founders test.
     rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: `${base}/sitemap.xml`,
   };
 }
