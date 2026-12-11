@@ -21,6 +21,7 @@ interface EyebrowProps {
 export function Eyebrow({ children, tone = "rosewood", className }: EyebrowProps) {
   return (
     <p
+      data-m="rise"
       className={cn(
         "mb-5 font-sans text-[12px] font-semibold uppercase tracking-[0.18em] md:mb-[22px] md:text-[13px]",
         toneText[tone],

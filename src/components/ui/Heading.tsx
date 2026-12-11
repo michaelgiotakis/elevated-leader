@@ -18,7 +18,7 @@ interface HeadingProps {
 /** Section heading in Playfair Display, regular weight. */
 export function Heading({ children, size = "lg", as: Tag = "h2", className }: HeadingProps) {
   return (
-    <Tag className={cn("font-heading font-normal text-balance", sizes[size], className)}>
+    <Tag data-m="rise" className={cn("font-heading font-normal text-balance", sizes[size], className)}>
       {children}
     </Tag>
   );

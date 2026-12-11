@@ -1,4 +1,5 @@
 import { tw as cn } from "@/lib/utils";
+import { CountUp } from "@/components/motion/CountUp";
 
 export interface CaseStat {
   label: string;
@@ -51,7 +52,7 @@ export function CaseStats({ stats, theme = "dark", className }: CaseStatsProps) 
                 dark ? "text-bronze" : "text-rosewood"
               )}
             >
-              {s.after}
+              <CountUp value={s.after} from={s.before} />
             </span>
           </dd>
         </div>

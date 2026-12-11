@@ -80,7 +80,7 @@ export default function MethodPage() {
           className="object-cover object-[center_40%]"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,7,8,0.25)_0%,rgba(6,7,8,0.6)_50%,#060708_100%)]" />
-        <Container className="relative pb-16 pt-32 lg:pb-24">
+        <Container className="m-hero relative pb-16 pt-32 lg:pb-24">
           <Eyebrow tone="bronze" className="md:mb-6">Why the three work together</Eyebrow>
           <PageTitle className="mb-6 max-w-[860px]">Improving the parts doesn&apos;t change who&apos;s at the centre.</PageTitle>
           <p className="max-w-[680px] text-[17px] leading-[1.8] text-warm-stone md:text-[19px]">
@@ -137,7 +137,7 @@ export default function MethodPage() {
       {/* 01 SELF */}
       <Section id="self" className="scroll-mt-20 bg-[linear-gradient(180deg,#161D29_0%,#323847_100%)] text-ivory">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-          <div className="relative aspect-[4/5] max-h-[620px] overflow-hidden rounded">
+          <div data-m="focus" className="relative aspect-[4/5] max-h-[620px] overflow-hidden rounded">
             <EditorialImage
               src="/images/editorial-webp/diagnostic-hero-editorial.webp"
               alt=""
@@ -211,7 +211,7 @@ export default function MethodPage() {
               Streamline Your Structure works on three connected elements.
             </p>
           </div>
-          <div className="relative order-1 aspect-[3/2] overflow-hidden rounded lg:order-2">
+          <div data-m="build" className="relative order-1 aspect-[3/2] overflow-hidden rounded lg:order-2">
             <EditorialImage
               src="/images/editorial-webp/structure-lever-editorial.webp"
               alt=""
@@ -302,7 +302,7 @@ export default function MethodPage() {
       {/* 03 LEVERAGE */}
       <Section id="leverage" className="scroll-mt-20 bg-[linear-gradient(180deg,#3E5F52_0%,#2C4339_100%)] text-ivory">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-          <div className="relative aspect-[3/2] overflow-hidden rounded">
+          <div data-m="sweep" className="relative aspect-[3/2] overflow-hidden rounded">
             <EditorialImage
               src="/images/editorial-webp/leverage-lever-editorial.webp"
               alt=""

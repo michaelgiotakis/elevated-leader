@@ -111,7 +111,7 @@ export default function WorkingPage() {
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,7,8,0.35)_0%,rgba(6,7,8,0.85)_70%)] md:bg-[linear-gradient(90deg,rgba(6,7,8,0.85)_0%,rgba(6,7,8,0.55)_45%,rgba(6,7,8,0.1)_80%)]" />
         <Container className="relative py-16 lg:py-[110px]">
-          <div className="max-w-[680px]">
+          <div className="m-hero max-w-[680px]">
             <Eyebrow tone="gold" className="md:mb-6">Working with TEL</Eyebrow>
             <PageTitle className="mb-6 md:mb-[26px]">
               The objective is a business that increasingly supports the future you want to create.

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollMotion } from "@/components/motion/ScrollMotion";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 // Share settings for the main site only; the Diagnostic sets its own.
@@ -37,6 +38,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         {children}
       </main>
       <Footer />
+      <ScrollMotion />
     </>
   );
 }

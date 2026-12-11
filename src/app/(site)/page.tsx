@@ -10,6 +10,9 @@ import { Section } from "@/components/ui/Section";
 import { TextLink } from "@/components/ui/TextLink";
 import { CaseStats } from "@/components/sections/CaseStats";
 import { DiagnosticPanel } from "@/components/sections/DiagnosticPanel";
+import { CountUp } from "@/components/motion/CountUp";
+import { LitText } from "@/components/motion/LitText";
+import { Dusk } from "@/components/motion/ScrollMotion";
 import { CTA_LINKS, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -43,18 +46,21 @@ const shares = [
 
 const dimensions = [
   {
+    reveal: "focus",
     image: "/images/editorial-webp/diagnostic-hero-editorial.webp",
     label: "01 · How you lead",
     title: "Elevate Your Self",
     text: "The subconscious beliefs and patterns behind how you read situations, make decisions and lead under pressure, plus your capacity to think, perform and recover from daily demands. This part is designed solely for women.",
   },
   {
+    reveal: "build",
     image: "/images/editorial-webp/structure-lever-editorial.webp",
     label: "02 · How the business is designed",
     title: "Streamline Your Structure",
     text: "Clear vision and direction, a sharper focus on the work that best fits that direction, and the foresight to know where effort will count most.",
   },
   {
+    reveal: "sweep",
     image: "/images/editorial-webp/leverage-lever-editorial.webp",
     label: "03 · How the business runs",
     title: "Unlock Your Leverage",
@@ -73,7 +79,7 @@ export default function HomePage() {
     <>
       {/* HERO */}
       <section className="relative flex min-h-[640px] items-end overflow-hidden bg-obsidian text-ivory lg:min-h-[760px] lg:items-center">
-        <div className="absolute inset-0 lg:left-auto lg:w-[68%]">
+        <div data-m-parallax="0.2" className="absolute inset-0 lg:left-auto lg:w-[68%]">
           <Image
             src="/images/editorial-webp/homepage-editorial-hero.webp"
             alt=""
@@ -89,7 +95,7 @@ export default function HomePage() {
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,7,8,0.25)_0%,rgba(6,7,8,0.7)_45%,#060708_85%)] lg:bg-[linear-gradient(90deg,#060708_34%,rgba(6,7,8,0.75)_52%,rgba(6,7,8,0)_80%)]" />
         <Container className="relative py-16 lg:py-[120px]">
-          <div className="max-w-[600px]">
+          <div className="m-hero max-w-[600px]">
             <Eyebrow tone="bronze" className="md:mb-7">
               For female founders of established businesses
             </Eyebrow>
@@ -125,7 +131,7 @@ export default function HomePage() {
           <Eyebrow tone="muted" className="tracking-[0.14em]">
             The business on the other side of that
           </Eyebrow>
-          <div className="mb-8 space-y-[18px] font-heading text-[22px] leading-[1.4] md:text-[26px]">
+          <div data-m="stagger" className="mb-8 space-y-[18px] font-heading text-[22px] leading-[1.4] md:text-[26px]">
             <p>A business where your team owns more of the outcomes.</p>
             <p>Where important work doesn&apos;t wait for you.</p>
             <p>Where a week away doesn&apos;t end in a backlog.</p>
@@ -142,7 +148,7 @@ export default function HomePage() {
         <div>
           <Eyebrow>Does this sound familiar?</Eyebrow>
           <Heading size="md" className="mb-8">You may recognise these patterns.</Heading>
-          <ol className="border-t border-rule">
+          <ol data-m="stagger" className="border-t border-rule">
             {patterns.map(([title, text], i) => (
               <li key={title} className="flex gap-6 border-b border-rule py-[22px]">
                 <span className="w-6 flex-none font-heading text-[22px] text-rosewood">{i + 1}</span>
@@ -161,9 +167,10 @@ export default function HomePage() {
             it. When standards mattered, you held the line.
           </p>
           <p className={`${body} mb-7`}>That&apos;s how the business got here.</p>
-          <p className="mb-8 font-heading text-[22px] leading-[1.4] md:text-[26px]">
-            But the strengths that built your business can become the ones it can&apos;t run without.
-          </p>
+          <LitText
+            className="mb-8 font-heading text-[22px] leading-[1.4] md:text-[26px]"
+            parts={[{ text: "But the strengths that built your business can become the ones it can’t run without." }]}
+          />
           <p className="font-heading text-[20px] italic leading-[1.45] text-rosewood md:text-[22px]">
             Some of what comes back to you should. But how much of it needs to?
           </p>
@@ -188,7 +195,7 @@ export default function HomePage() {
               the business depend on you more effectively.
             </p>
           </div>
-          <div className="rounded-md bg-sand p-8 md:p-[52px]">
+          <div data-m="rise" className="rounded-md bg-sand p-8 md:p-[52px]">
             <p className="mb-6 text-[15px] leading-[1.7] text-obsidian/70">
               Most owners we&apos;ve coached start with the same question. The one that changes things is a different one.
             </p>
@@ -209,7 +216,7 @@ export default function HomePage() {
           The cost spreads throughout the business. As the team grows, the work of coordinating it grows faster than its
           ability to run without you.
         </p>
-        <div className="grid grid-cols-1 gap-10 border-t border-warm-stone pt-9 md:grid-cols-3">
+        <div data-m="stagger" className="grid grid-cols-1 gap-10 border-t border-warm-stone pt-9 md:grid-cols-3">
           {costs.map(([title, text]) => (
             <div key={title}>
               <h3 className="mb-3 font-heading text-[22px] font-normal md:text-[24px]">{title}</h3>
@@ -225,21 +232,23 @@ export default function HomePage() {
       </Section>
 
       {/* WHY WOMEN */}
-      <Section className="bg-[linear-gradient(180deg,#161D29_0%,#060708_100%)] text-ivory">
+      <Section backdrop={<Dusk />} className="bg-[linear-gradient(180deg,#161D29_0%,#060708_100%)] text-ivory">
         <Eyebrow tone="bronze">Why women, and why now</Eyebrow>
         <Heading className="mb-7 max-w-[780px]">As businesses get bigger, fewer are led by women.</Heading>
         <p className="mb-12 max-w-[780px] text-[17px] leading-[1.8] text-warm-stone lg:mb-16">
           Share led by women, by business size.
         </p>
-        <dl className="grid grid-cols-2 gap-px border border-warm-stone/20 bg-warm-stone/20 lg:grid-cols-4">
+        <dl data-m="rise" className="grid grid-cols-2 gap-px border border-warm-stone/20 bg-warm-stone/20 lg:grid-cols-4">
           {shares.map(([figure, label]) => (
             <div key={figure} className="flex flex-col-reverse bg-ink px-5 py-7 md:px-8 md:py-9">
               <dt className="text-[13px] leading-[1.6] text-warm-stone md:text-[14px]">{label}</dt>
-              <dd className="mb-2.5 font-heading text-[38px] leading-none text-bronze md:text-[52px]">{figure}</dd>
+              <dd className="mb-2.5 font-heading text-[38px] leading-none text-bronze md:text-[52px]">
+                <CountUp value={figure} />
+              </dd>
             </div>
           ))}
         </dl>
-        <div className="mt-10 flex flex-col gap-4 border border-warm-stone/20 px-7 py-7 sm:flex-row sm:items-center sm:gap-10 md:px-9 md:py-8">
+        <div data-m="rise" className="mt-10 flex flex-col gap-4 border border-warm-stone/20 px-7 py-7 sm:flex-row sm:items-center sm:gap-10 md:px-9 md:py-8">
           <p className="flex-none font-heading text-[44px] leading-none text-bronze md:text-[52px]">2×</p>
           <p className="text-[15px] leading-[1.75] text-warm-stone md:text-[16px]">
             Each year, about 13.7% of male-led small businesses grow into medium-sized ones. For female-led small
@@ -259,13 +268,16 @@ export default function HomePage() {
             </p>
             <p className="text-[12px] text-warm-stone/60">Source: The Gender Index Australia, 2026 (sponsored by Westpac).</p>
           </div>
-          <p className="font-heading text-[24px] leading-[1.4] md:text-[30px]">
-            TEL has been built to fill both gaps: experienced support suited to the stage your business is at,{" "}
-            <span className="text-bronze">
-              with inner work crafted solely for women to dismantle beliefs, patterns and expectations that can come from
-              leading in today&apos;s world.
-            </span>
-          </p>
+          <LitText
+            className="font-heading text-[24px] leading-[1.4] md:text-[30px]"
+            parts={[
+              { text: "TEL has been built to fill both gaps: experienced support suited to the stage your business is at, " },
+              {
+                text: "with inner work crafted solely for women to dismantle beliefs, patterns and expectations that can come from leading in today’s world.",
+                className: "text-bronze",
+              },
+            ]}
+          />
         </div>
       </Section>
 
@@ -285,9 +297,13 @@ export default function HomePage() {
           </TextLink>
         </div>
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">
-          {dimensions.map((d) => (
+          {dimensions.map((d, i) => (
             <article key={d.title}>
-              <div className="relative mb-7 aspect-[4/5] overflow-hidden rounded">
+              <div
+                data-m={d.reveal}
+                style={{ "--m-i": i * 2 } as React.CSSProperties}
+                className="relative mb-7 aspect-[4/5] overflow-hidden rounded"
+              >
                 <EditorialImage
                   src={d.image}
                   alt=""
@@ -302,14 +318,14 @@ export default function HomePage() {
             </article>
           ))}
         </div>
-        <p className="mx-auto mt-16 max-w-[860px] text-center font-heading text-[22px] italic leading-[1.45] text-rosewood md:mt-20 md:text-[26px]">
+        <p data-m="rise" className="mx-auto mt-16 max-w-[860px] text-center font-heading text-[22px] italic leading-[1.45] text-rosewood md:mt-20 md:text-[26px]">
           You&apos;ve already proven you can build a business. The next challenge is building one that can carry more of
           the load without needing you at the centre.
         </p>
       </Section>
 
       {/* PROOF */}
-      <Section className="bg-deep-slate text-ivory lg:py-[130px]" containerClassName="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+      <Section backdrop={<Dusk />} className="bg-deep-slate text-ivory lg:py-[130px]" containerClassName="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
         <div>
           <Eyebrow tone="bronze">How businesses run</Eyebrow>
           <p className="mb-7 font-heading text-[30px] italic leading-[1.25] md:text-[38px]">
@@ -346,7 +362,7 @@ export default function HomePage() {
       {/* VOICE */}
       <Section className="bg-sand text-center lg:py-[120px]" containerClassName="max-w-[860px]">
         <Eyebrow className="md:mb-7">How women lead · The fruits of elevating your self</Eyebrow>
-        <figure>
+        <figure data-m="rise">
           <blockquote className="mb-5 font-heading text-[24px] italic leading-[1.45] text-rosewood md:text-[32px]">
             &ldquo;The process helped surface limiting beliefs I didn&apos;t even know I had. I&apos;ve let go of
             perfectionism and multi-tasking, which were holding me back.&rdquo;
@@ -365,14 +381,14 @@ export default function HomePage() {
             A business where capable people make more of the decisions, guided by clear direction and agreed principles,
             and where it can learn and improve without you interpreting and coordinating every change.
           </p>
-          <div className="mb-7 space-y-1.5 font-heading text-[22px] md:text-[24px]">
+          <div data-m="stagger" className="mb-7 space-y-1.5 font-heading text-[22px] md:text-[24px]">
             <p>You remain the leader.</p>
             <p>Your ambition remains.</p>
             <p>Your standards remain.</p>
           </div>
           <p className={body}>But the business increasingly carries responsibilities that don&apos;t need to remain yours.</p>
         </div>
-        <div className="flex flex-col gap-6">
+        <div data-m="stagger" className="flex flex-col gap-6">
           {possibilities.map((p) => (
             <p key={p} className="border-b border-warm-stone pb-6 text-[16px] leading-[1.75] text-obsidian/75 md:text-[17px]">
               {p}
@@ -390,14 +406,16 @@ export default function HomePage() {
 
       {/* FINAL CTA */}
       <section className="relative overflow-hidden py-28 text-center text-ivory lg:py-[180px]">
-        <Image
-          src="/images/editorial-webp/editorial-relief-atmosphere.webp"
-          alt=""
-          fill
-          unoptimized
-          sizes="100vw"
-          className="object-cover"
-        />
+        <div data-m-parallax="0.15" className="absolute inset-x-0 -inset-y-[20%]">
+          <Image
+            src="/images/editorial-webp/editorial-relief-atmosphere.webp"
+            alt=""
+            fill
+            unoptimized
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
         <div className="absolute inset-0 bg-obsidian/65" />
         <Container className="relative max-w-[780px]">
           <Eyebrow tone="gold" className="tracking-[0.18em]">
