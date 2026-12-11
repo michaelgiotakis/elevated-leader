@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { HERO_BLUR } from "@/lib/images";
+import { EditorialImage } from "@/components/ui/EditorialImage";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow, Kicker } from "@/components/ui/Eyebrow";
@@ -48,13 +49,13 @@ const dimensions = [
     text: "The subconscious beliefs and patterns behind how you read situations, make decisions and lead under pressure, plus your capacity to think, perform and recover from daily demands. This part is designed solely for women.",
   },
   {
-    image: "/images/editorial-webp/streamline-hero-editorial.webp",
+    image: "/images/editorial-webp/structure-lever-editorial.webp",
     label: "02 · How the business is designed",
     title: "Streamline Your Structure",
     text: "Clear vision and direction, a sharper focus on the work that best fits that direction, and the foresight to know where effort will count most.",
   },
   {
-    image: "/images/editorial-webp/leverage-hero-editorial.webp",
+    image: "/images/editorial-webp/leverage-lever-editorial.webp",
     label: "03 · How the business runs",
     title: "Unlock Your Leverage",
     text: "Capability built into the business, so it can increasingly operate, own its results and evolve without unnecessary founder involvement.",
@@ -287,11 +288,10 @@ export default function HomePage() {
           {dimensions.map((d) => (
             <article key={d.title}>
               <div className="relative mb-7 aspect-[4/5] overflow-hidden rounded">
-                <Image
+                <EditorialImage
                   src={d.image}
                   alt=""
                   fill
-                  unoptimized
                   sizes="(min-width: 768px) 33vw, 100vw"
                   className="object-cover"
                 />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { HERO_BLUR } from "@/lib/images";
+import { EditorialImage } from "@/components/ui/EditorialImage";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow, Kicker } from "@/components/ui/Eyebrow";
@@ -137,11 +138,10 @@ export default function MethodPage() {
       <Section id="self" className="scroll-mt-20 bg-[linear-gradient(180deg,#161D29_0%,#323847_100%)] text-ivory">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
           <div className="relative aspect-[4/5] max-h-[620px] overflow-hidden rounded">
-            <Image
+            <EditorialImage
               src="/images/editorial-webp/diagnostic-hero-editorial.webp"
               alt=""
               fill
-              unoptimized
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="object-cover"
             />
@@ -212,11 +212,10 @@ export default function MethodPage() {
             </p>
           </div>
           <div className="relative order-1 aspect-[3/2] overflow-hidden rounded lg:order-2">
-            <Image
-              src="/images/editorial-webp/streamline-hero-editorial.webp"
+            <EditorialImage
+              src="/images/editorial-webp/structure-lever-editorial.webp"
               alt=""
               fill
-              unoptimized
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
@@ -304,11 +303,10 @@ export default function MethodPage() {
       <Section id="leverage" className="scroll-mt-20 bg-[linear-gradient(180deg,#3E5F52_0%,#2C4339_100%)] text-ivory">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <div className="relative aspect-[3/2] overflow-hidden rounded">
-            <Image
-              src="/images/editorial-webp/leverage-hero-editorial.webp"
+            <EditorialImage
+              src="/images/editorial-webp/leverage-lever-editorial.webp"
               alt=""
               fill
-              unoptimized
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
