@@ -24,11 +24,11 @@ export const metadata: Metadata = {
 const body = "text-[16px] leading-[1.8] text-obsidian/70 md:text-[17px]";
 
 const patterns = [
-  ["Decisions keep returning to you.", "Your team handles routine matters. Unfamiliar situations and significant decisions still need your approval."],
-  ["Progress depends on your attention.", "Important work stalls until you step in to chase progress, remove obstacles or connect the right people."],
-  ["The answers live in your head.", "Your team brings you questions because nobody else has the answer yet."],
-  ["Delegation creates more management.", "You hand work over, then explain, check, correct or rescue it."],
-  ["Working on the business keeps losing to working in it.", "Strategy and improvement get squeezed out by day-to-day demands."],
+  ["Decisions keep returning to you.", "Your team handles routine matters. Unfamiliar situations and significant decisions still need your approval.", "It's quicker if I just make the call."],
+  ["Progress depends on your attention.", "Important work stalls until you step in to chase progress, remove obstacles or connect the right people.", "If I slow down, everything will fall apart."],
+  ["The answers live in your head.", "Your team brings you questions because nobody else has the answer yet.", "Nobody else knows how it really works."],
+  ["Delegation creates more management.", "You hand work over, then explain, check, correct or rescue it.", "By the time I explain it, I could have done it myself."],
+  ["Working on the business keeps losing to working in it.", "Strategy and improvement get squeezed out by day-to-day demands.", "I'll get to the bigger picture once things calm down."],
 ];
 
 const costs = [
@@ -101,7 +101,7 @@ export default function HomePage() {
             </Eyebrow>
             <PageTitle className="mb-7">Lead a business that carries more without you</PageTitle>
             <p className="mb-10 font-heading text-[19px] italic leading-[1.5] text-muted-rose md:mb-12 md:text-[22px]">
-              Build a business that can carry more, so you have greater choice over what you carry.
+              You&apos;ve held it all together this far. Now build a business that can hold more of it, so you get to choose what stays yours.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-[18px]">
               <Button href={CTA_LINKS.diagnostic}>Take the 10-minute Diagnostic →</Button>
@@ -125,9 +125,15 @@ export default function HomePage() {
             You&apos;ve built something most people never do, often while carrying more than anyone sees. You built the
             team. You invested in better ways of working. And still, the decisions that matter, the problems nobody else
             quite solves and the final say on quality still find their way back to you. And with them comes the
-            pressure, the sleepless nights and a weight you rarely put down, because it all still falls on you. None
-            of that is a flaw in you.
+            pressure, the sleepless nights and a weight you rarely put down, because it all still falls on you.
           </p>
+          <div data-m="stagger" className="my-8 space-y-3 border-l-2 border-muted-rose/60 pl-6 font-heading text-[19px] italic leading-[1.45] text-rosewood md:text-[21px]">
+            <p>Answering your team from the edge of the pool at swimming lessons.</p>
+            <p>Lying awake rehearsing tomorrow&apos;s hard conversation.</p>
+            <p>Being the one everyone leans on, at work and at home, with no one to lean on yourself.</p>
+            <p>Saying you&apos;re fine, because from the outside it all looks fine.</p>
+          </div>
+          <p className={body}>None of that is a flaw in you.</p>
         </div>
         <div className="border-t border-warm-stone pt-10 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
           <Eyebrow tone="muted" className="tracking-[0.14em]">
@@ -149,14 +155,15 @@ export default function HomePage() {
       <Section className="bg-sand lg:py-[130px]" containerClassName="grid grid-cols-1 gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
         <div>
           <Eyebrow>Does this sound familiar?</Eyebrow>
-          <Heading size="md" className="mb-8">You may recognise these patterns.</Heading>
+          <Heading size="md" className="mb-8">You may recognise these patterns, and the voice that comes with them.</Heading>
           <ol data-m="stagger" className="border-t border-rule">
-            {patterns.map(([title, text], i) => (
+            {patterns.map(([title, text, voice], i) => (
               <li key={title} className="flex gap-6 border-b border-rule py-[22px]">
                 <span className="w-6 flex-none font-heading text-[22px] text-rosewood">{i + 1}</span>
                 <div>
                   <p className="mb-1.5 font-heading text-[20px] leading-snug md:text-[22px]">{title}</p>
                   <p className="text-[15px] leading-[1.7] text-obsidian/70">{text}</p>
+                  <p className="mt-2.5 font-heading text-[17px] italic leading-snug text-rosewood">“{voice}”</p>
                 </div>
               </li>
             ))}
@@ -228,7 +235,7 @@ export default function HomePage() {
         </div>
         <DiagnosticPanel
           className="mt-16 lg:mt-[72px]"
-          title="See where your business still depends on you most."
+          title="See where your business still leans on you most, and what it would take to put some of it down."
           note="Complimentary. No preparation required."
         />
       </Section>
@@ -429,7 +436,7 @@ export default function HomePage() {
           <p className="mb-11 text-[17px] leading-[1.8] text-sand">
             The Diagnostic helps you answer it in no more than 10 minutes.
             <br />
-            See where your business still depends on you most.
+            See where your business still leans on you most, and what it would take to put some of it down.
           </p>
           <Button href={CTA_LINKS.diagnostic} className="md:px-[34px] md:py-[19px]">
             Begin your Diagnostic →
