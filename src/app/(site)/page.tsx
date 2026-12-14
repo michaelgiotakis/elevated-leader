@@ -124,7 +124,9 @@ export default function HomePage() {
           <p className={body}>
             You&apos;ve built something most people never do, often while carrying more than anyone sees. You built the
             team. You invested in better ways of working. And still, the decisions that matter, the problems nobody else
-            quite solves and the final say on quality still find their way back to you. None of that is a flaw in you.
+            quite solves and the final say on quality still find their way back to you. And with them comes the
+            pressure, the sleepless nights and a weight you rarely put down, because it all still falls on you. None
+            of that is a flaw in you.
           </p>
         </div>
         <div className="border-t border-warm-stone pt-10 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
