@@ -32,9 +32,9 @@ const patterns = [
 ];
 
 const costs = [
-  ["High-leverage work", "Every hour spent resolving what others could reliably handle is an hour not spent on strategy, commercial opportunities or developing leaders. Add up those hours across a week. What would you do with them?"],
-  ["Peace of mind", "Switching off is challenging when matters stay unresolved without you. A week off can generate a backlog instead of rest. A business can generate substantial revenue and profit without being designed to support the life you want to lead."],
-  ["Business value", "Capability that never develops stays with you. If you ever want to sell or hand the business over, that dependency can make it harder."],
+  ["Your best hours", "Every hour spent resolving what others could reliably handle is an hour not spent on strategy, commercial opportunities or developing leaders. Add up those hours across a week. What would you do with them?"],
+  ["Peace of mind", "It's hard to switch off when things stay unresolved until you get to them. A week off can generate a backlog instead of rest. A business can generate substantial revenue and profit without being designed to support the life you want to lead."],
+  ["Business value", "What only you know stays with you. If you ever want to sell or hand the business over, that can make it harder."],
 ];
 
 const shares = [
@@ -64,7 +64,7 @@ const dimensions = [
     image: "/images/editorial-webp/leverage-lever-editorial.webp",
     label: "03 · How the business runs",
     title: "Unlock Your Leverage",
-    text: "Capability built into the business, so it can increasingly operate, own its results and evolve without unnecessary founder involvement.",
+    text: "A team and ways of working that let the business run, own its results and improve, without everything coming back to you.",
   },
 ];
 
@@ -146,7 +146,7 @@ export default function HomePage() {
           </div>
           <p className="text-[16px] leading-[1.8] text-obsidian/70">
             Getting there isn&apos;t about stepping away from leadership. It&apos;s about changing how you lead and
-            building capability into the business around you.
+            building a team around you that can hold more of it.
           </p>
         </div>
       </Section>
@@ -192,7 +192,7 @@ export default function HomePage() {
           <div>
             <Eyebrow>When the business relies on you</Eyebrow>
             <Heading size="md" className="mb-7">
-              This isn&apos;t necessarily a leadership failure. It&apos;s how the business learned to work.
+              This isn&apos;t a leadership failure. It&apos;s how the business learned to work.
             </Heading>
             <p className={`${body} mb-5`}>
               These patterns don&apos;t point to poor leadership or an incapable team. Often they emerge because you became
@@ -200,8 +200,8 @@ export default function HomePage() {
               learned to return important matters to the person most likely to resolve them.
             </p>
             <p className={body}>
-              That&apos;s why getting better at carrying everything can backfire. Becoming more personally capable can let
-              the business depend on you more effectively.
+              That&apos;s why getting better at handling everything can backfire. The more capable you become, the more the
+              business learns to lean on you.
             </p>
           </div>
           <div data-m="rise" className="rounded-md bg-sand p-8 md:p-[52px]">
@@ -221,8 +221,8 @@ export default function HomePage() {
           What it costs, beyond your time
         </Eyebrow>
         <p className={`${body} mb-10 max-w-[860px]`}>
-          Founder dependency is what happens when important decisions, responsibilities and knowledge sit with one person.
-          The cost spreads throughout the business. As the team grows, the work of coordinating it grows faster than its
+          When the important decisions, responsibilities and knowledge all sit with you, the cost doesn&apos;t stay with
+          you. It spreads through the business. As the team grows, the work of coordinating it grows faster than its
           ability to run without you.
         </p>
         <div data-m="stagger" className="grid grid-cols-1 gap-10 border-t border-warm-stone pt-9 md:grid-cols-3">
@@ -295,7 +295,7 @@ export default function HomePage() {
         <div className="mb-12 flex flex-col gap-8 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[760px]">
             <Eyebrow>The three dimensions</Eyebrow>
-            <Heading className="mb-5">An integrated approach to leading a business that carries more.</Heading>
+            <Heading className="mb-5">One approach, working on three things at once.</Heading>
             <p className={body}>
               The Elevated Leader (TEL) is for female founders of established businesses who want greater choice over
               their involvement in the businesses they&apos;ve built. It works on three dimensions together.
@@ -328,8 +328,8 @@ export default function HomePage() {
           ))}
         </div>
         <p data-m="rise" className="mx-auto mt-16 max-w-[860px] text-center font-heading text-[22px] italic leading-[1.45] text-rosewood md:mt-20 md:text-[26px]">
-          You&apos;ve already proven you can build a business. The next challenge is building one that can carry more of
-          the load without needing you at the centre.
+          You&apos;ve already proven you can build a business. The next challenge is building one that doesn&apos;t need
+          you at the centre of everything.
         </p>
       </Section>
 
@@ -385,7 +385,7 @@ export default function HomePage() {
       <Section containerClassName="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
           <Eyebrow>What becomes possible</Eyebrow>
-          <Heading className="mb-7">What becomes possible when the business can carry more?</Heading>
+          <Heading className="mb-7">What becomes possible when it no longer all rests on you?</Heading>
           <p className={`${body} mb-7`}>
             A business where capable people make more of the decisions, guided by clear direction and agreed principles,
             and where it can learn and improve without you interpreting and coordinating every change.
@@ -395,7 +395,7 @@ export default function HomePage() {
             <p>Your ambition remains.</p>
             <p>Your standards remain.</p>
           </div>
-          <p className={body}>But the business increasingly carries responsibilities that don&apos;t need to remain yours.</p>
+          <p className={body}>But the responsibilities that never needed to be yours finally have somewhere else to go.</p>
         </div>
         <div data-m="stagger" className="flex flex-col gap-6">
           {possibilities.map((p) => (
