@@ -21,12 +21,12 @@ const body = "text-[16px] leading-[1.8] md:text-[17px]";
 const scenarios = [
   {
     title: "Consider a founder who wants her team to own more of the outcomes.",
-    text: "She decides to delegate more responsibility. But roles are unclear, standards are inconsistent and decision rights haven't been defined. Her team is expected to own outcomes without the clarity, capability or authority to deliver them. Uncertainty grows, and decisions continue returning to the founder.",
+    text: "She decides to delegate more responsibility. But roles are unclear, standards are inconsistent and nobody's sure who can decide what. Her team is expected to own outcomes without the clarity, capability or authority to deliver them. Uncertainty grows, and decisions continue returning to the founder.",
     close: "The problem isn't a lack of willingness to delegate. The business isn't yet set up for her team to take ownership.",
   },
   {
     title: "Now consider the opposite situation.",
-    text: "Responsibilities have been defined. Processes have improved. Decision boundaries are clearer, and team members have developed the necessary capabilities. But when an unfamiliar challenge emerges, the founder immediately takes control. She resolves it herself, and the team never gets to use the judgement it has built.",
+    text: "Responsibilities have been defined. Processes have improved. Everyone knows what they can decide on their own, and team members have developed the necessary capabilities. But when an unfamiliar challenge emerges, the founder immediately takes control. She resolves it herself, and the team never gets to use the judgement it has built.",
     close: "The structure has improved, but old habits keep pulling the work back to her.",
   },
 ];
@@ -83,9 +83,13 @@ export default function MethodPage() {
         <Container className="m-hero relative pb-16 pt-32 lg:pb-24">
           <Eyebrow tone="bronze" className="md:mb-6">Why the three work together</Eyebrow>
           <PageTitle className="mb-6 max-w-[860px]">Improving the parts doesn&apos;t change who&apos;s at the centre.</PageTitle>
+          <p className="mb-5 max-w-[680px] font-heading text-[19px] italic leading-[1.5] text-muted-rose md:text-[22px]">
+            You&apos;ve probably tried fixing parts of this already: a new hire, a new system, a course on delegation. It
+            helped, for a while. Here&apos;s why it rarely lasts.
+          </p>
           <p className="max-w-[680px] text-[17px] leading-[1.8] text-warm-stone md:text-[19px]">
-            Delegate more without clear roles and decision rights, and decisions keep returning to you. Define the roles but
-            step in whenever your team hits uncertainty, and the dependency stays.
+            Delegate more without clear roles and agreement on who decides what, and decisions keep returning to you.
+            Define the roles but step in whenever your team hits uncertainty, and the dependency stays.
           </p>
         </Container>
       </section>
@@ -165,6 +169,12 @@ export default function MethodPage() {
             <p className="font-heading text-[19px] italic text-muted-rose md:text-[20px]">
               Over time, these patterns shape what the business learns to expect.
             </p>
+            <p className="mt-6 text-[15px] leading-[1.75] text-sand">
+              The patterns are human. The pressures behind them often aren&apos;t the same. Many women in business have
+              learned to over-prepare to be taken seriously, to keep everyone comfortable, to carry the business and the
+              home at once, and to treat rest as something to be earned. Elevate Your Self is built around those
+              pressures, not adapted from programs designed for men.
+            </p>
           </div>
         </div>
 
@@ -175,7 +185,8 @@ export default function MethodPage() {
           <p className="text-[16px] leading-[1.8] text-sand">
             When something feels uncomfortable, such as delegating, letting go of a decision or holding a boundary, people
             tend to move away from it, however clearly they know what to do. Lasting change comes from working with the
-            subconscious beliefs and feelings behind that response.
+            subconscious beliefs and feelings behind that response. We use memory reconsolidation, a process that helps the
+            brain update old beliefs, so change doesn&apos;t rely on willpower.
           </p>
         </div>
 
@@ -194,6 +205,9 @@ export default function MethodPage() {
         <p className="mx-auto mt-16 max-w-[860px] text-center font-heading text-[22px] italic leading-[1.45] md:mt-[72px] md:text-[26px]">
           Elevate Your Self develops the leader, not so she can carry everything more effectively, but so she can lead a
           business that carries more on its own.
+        </p>
+        <p className="mx-auto mt-6 max-w-[760px] text-center font-heading text-[19px] italic leading-[1.45] text-muted-rose md:text-[21px]">
+          You stop bracing for every decision, and lead from steadiness instead of pressure.
         </p>
       </Section>
 
@@ -297,6 +311,9 @@ export default function MethodPage() {
           Streamline Your Structure turns your intent into a business that is deliberately designed, commercially focused
           and easier to understand and lead.
         </p>
+        <p className="mx-auto mt-6 max-w-[760px] text-center font-heading text-[19px] italic leading-[1.45] text-obsidian/70 md:text-[21px]">
+          You know what to say yes to, what to say no to, and why.
+        </p>
       </Section>
 
       {/* 03 LEVERAGE */}
@@ -318,12 +335,12 @@ export default function MethodPage() {
               Build a business that can operate, own and improve without you.
             </p>
             <p className={`${body} mb-4 text-sand`}>
-              A business doesn&apos;t become less founder-dependent simply because it employs more people. More people can
+              Hiring more people doesn&apos;t, on its own, mean less lands on you. Sometimes it means more. More people can
               get more done, but they don&apos;t automatically make the business less reliant on you.
             </p>
             <p className={`${body} text-sand`}>
               People need reliable ways of working. They need clear responsibilities, proper training and agreed standards.
-              They need the skill to make sound decisions, and the authority to act within defined boundaries. And the
+              They need the skill to make sound decisions, and the authority to act without checking with you first. And the
               business needs a way to learn from experience without sending every issue and improvement back to the
               founder.
             </p>
@@ -343,6 +360,9 @@ export default function MethodPage() {
             </div>
           ))}
         </div>
+        <p className="mx-auto mt-16 max-w-[760px] text-center font-heading text-[19px] italic leading-[1.45] text-gold md:mt-[72px] md:text-[21px]">
+          You take the week away and come back to a business that kept moving.
+        </p>
       </Section>
 
       {/* HOW THEY BUILD */}
@@ -352,8 +372,8 @@ export default function MethodPage() {
           <Heading className="mb-7">The aim isn&apos;t to make the founder better at carrying everything.</Heading>
           <p className={`${body} mb-[18px] text-warm-stone`}>
             How you lead shapes how the business is designed. That design builds capability into your team, and each keeps
-            growing with the others. The changes that suit a business depend on its starting point, people, operating model
-            and objectives.
+            growing with the others. The changes that suit a business depend on its starting point, its people, how it
+            operates and what you want from it.
           </p>
           <p className="font-heading text-[20px] italic leading-[1.45] md:text-[22px]">
             It&apos;s to help create a business that no longer requires her to.
