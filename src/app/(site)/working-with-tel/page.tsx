@@ -21,6 +21,7 @@ export const metadata: Metadata = {
 const body = "text-[16px] leading-[1.8] text-obsidian/70 md:text-[17px]";
 
 const forYou = [
+  ["You're proud of what you've built, and quietly worn down by what it takes to keep it running.", "Everyone sees how well it's going. Fewer see what it takes from you."],
   ["Your business is established, but still heavily depends on your involvement.", "You've built a business and a team around it, yet important decisions, responsibilities or standards still wait for you."],
   ["You're working hard, but the profit doesn't reflect it.", "The business brings in revenue, but the personal pay-off doesn't match the effort it takes."],
   ["The business has outgrown your life.", "It's doing well, but it takes more of your time, energy and presence than you want to give, and the future you want keeps waiting."],
@@ -114,7 +115,7 @@ export default function WorkingPage() {
           <div className="m-hero max-w-[680px]">
             <Eyebrow tone="gold" className="md:mb-6">Working with TEL</Eyebrow>
             <PageTitle className="mb-6 md:mb-[26px]">
-              The objective is a business that increasingly supports the future you want to create.
+              A business that supports the life you want, not the other way round.
             </PageTitle>
             <p className="text-[17px] leading-[1.8] text-sand md:text-[18px]">
               Working 1:1 with one of TEL&apos;s founders, beginning with your Diagnostic results.
@@ -130,7 +131,7 @@ export default function WorkingPage() {
           <Heading className="mb-7">Changing one part without the others is how dependency returns.</Heading>
           <p className={`${body} mb-5`}>
             You may already have worked with a coach, a consultant or someone brought in to set up your systems. Each tends
-            to work on one part.
+            to work on one part. If it helped for a while and then slipped back, this is usually why.
           </p>
           <p className="font-heading text-[20px] italic leading-[1.45] text-rosewood md:text-[22px]">
             TEL works on all three dimensions together: how you lead, how the business is designed and how it runs.
@@ -195,8 +196,8 @@ export default function WorkingPage() {
               <Kicker className="mb-2 tracking-[0.14em]">About the Diagnostic</Kicker>
               <p className="text-[13px] leading-[1.7] text-obsidian/65">
                 A new, structured self-assessment built on our integrated methodology, designed to prompt reflection and show
-                where to look first. It isn&apos;t a benchmark against other founders or a scientifically validated
-                psychometric test.
+                where to look first. It&apos;s a starting point for reflection, not a benchmark against other founders or a
+                scientifically validated psychometric test.
               </p>
             </div>
             <div>
@@ -223,8 +224,9 @@ export default function WorkingPage() {
           </ul>
           <p className="mt-8 border-t border-rule pt-6 text-[14px] leading-[1.7] text-obsidian/70">
             The Diagnostic is complimentary. No preparation required. Your results appear on screen immediately and are
-            emailed to you, so you&apos;ll be asked for your email address. Whether you take it further with TEL is entirely
-            your choice.
+            emailed to you, so you&apos;ll be asked for your email address.{" "}
+            <strong className="font-semibold text-obsidian">No one will call you unless you ask to talk.</strong> Whether you
+            take it further with TEL is entirely your choice.
           </p>
         </div>
       </Section>
@@ -262,7 +264,7 @@ export default function WorkingPage() {
           <Heading size="md" className="mb-7">Up until launch, we&apos;re working with a small founding group.</Heading>
           <p className="text-[16px] leading-[1.8] text-sand md:text-[17px]">
             Each founder works 1:1 with up to three owners at a time, so everyone receives a tailored, hands-on experience.
-            Both have existing commitments until launch, which is why they&apos;re limited to three. If all places are
+            Keeping it to three means every owner in the founding group gets our full, hands-on attention. If all places are
             taken, you can still have your results call and join the waiting list.
           </p>
         </div>
