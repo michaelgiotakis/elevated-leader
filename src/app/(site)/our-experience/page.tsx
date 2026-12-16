@@ -12,7 +12,7 @@ import { CTA_LINKS } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Our Experience",
   description:
-    "Forged from experience. Delivered with conviction. The two bodies of work behind TEL, and the results we've seen first-hand.",
+    "We know this weight from the inside. The two bodies of work behind TEL, and the results we've seen first-hand.",
   alternates: { canonical: "/our-experience" },
 };
 
@@ -39,8 +39,7 @@ const beliefs = [
 
 const whyMenCards = [
   ["What the case studies show", "They're here to show the depth of our experience and the results our methodology is capable of. The principles that changed these businesses don't change with gender. How we apply those principles does."],
-  ["What we've done to prepare", "We've invested deeply in study and accreditation in female psychology, building on our first business, where we worked with women on self-worth, purpose and confidence."],
-  ["Why we're here now", "Female founders are building some of the most remarkable businesses in Australia, with less support and more pressure than the men we coached. That gap is real, and we can't unsee it."],
+  ["How we've prepared, and why now", "We've invested deeply in study and accreditation in female psychology, building on our first business's work with women on self-worth, purpose and confidence. Female founders are building some of Australia's most remarkable businesses with less support and more pressure than the men we coached. TEL is our answer to that gap."],
 ];
 
 const case1Changes = [
@@ -68,7 +67,7 @@ export default function ExperiencePage() {
       <Section className="pb-10 pt-20 md:pb-12 md:pt-28 lg:pb-16 lg:pt-[150px]" containerClassName="m-hero grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <div>
           <Eyebrow className="md:mb-[26px]">The experience behind the methodology</Eyebrow>
-          <PageTitle>Forged from experience. Delivered with conviction.</PageTitle>
+          <PageTitle>We know this weight from the inside.</PageTitle>
         </div>
         <p className="text-[17px] leading-[1.8] text-obsidian/70 md:text-[18px]">
           TEL&apos;s two founders have worked side by side for close to a decade. Together they bring two bodies of work:
@@ -92,8 +91,8 @@ export default function ExperiencePage() {
               subconscious patterns they couldn&apos;t see. We supported them to elevate their self-worth, sense of purpose and
               confidence, using tools and techniques from an array of approaches, with a strong focus on memory
               reconsolidation, a process that helps the brain update old beliefs. In the words of many women, the results
-              were life-changing. But the business wasn&apos;t structured around our lives and we carried too much of it.
-              That&apos;s when we turned to how businesses should be run.
+              were life-changing. But we built that business the way so many founders do: around ourselves. We carried
+              too much of it, and we felt what that costs. That&apos;s when we turned to how businesses should be run.
             </p>
           </div>
           <div className="border-t border-warm-stone py-10 lg:border-l lg:border-t-0 lg:py-12 lg:pl-12">
@@ -103,8 +102,8 @@ export default function ExperiencePage() {
               We&apos;ve led commercial and organisational development across three established businesses, two of which
               provided business coaching services. Through these experiences we&apos;ve had the privilege of directly
               coaching business owners 1:1 across a multitude of different industries, with turnover ranging from $500,000
-              a year to over $50 million. The vast majority of businesses were male-led, which is once again why we feel so
-              passionately about evening the odds.
+              a year to over $50 million. The vast majority were led by men. That imbalance is part of why we feel so
+              strongly about evening the odds.
             </p>
             <dl className="grid grid-cols-2 gap-4">
               {[
@@ -125,7 +124,7 @@ export default function ExperiencePage() {
       </Section>
 
       {/* TRANSPARENCY */}
-      <Section className="bg-sand lg:py-[110px]" containerClassName="grid grid-cols-1 items-start gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-[72px]">
+      <Section className="bg-sand lg:py-[110px]" containerClassName="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-[72px]">
         <div>
           <Eyebrow>To be transparent</Eyebrow>
           <Heading size="md" className="mb-6">TEL&apos;s two founders are both men.</Heading>
@@ -133,7 +132,9 @@ export default function ExperiencePage() {
             What drew us to support women, beyond what we&apos;ve shared here, comes from meaningful life experiences that
             we&apos;re always more than happy to share.
           </p>
-          <div className="mt-10 border-l-2 border-rosewood pl-6 md:pl-7">
+        </div>
+        <div>
+          <div className="border-l-2 border-rosewood pl-6 md:pl-7">
             <p className="mb-5 text-[16px] leading-[1.8] text-obsidian/80 md:text-[17px]">
               We&apos;ve watched the most important women in our lives fight harder than the men around them just to be taken
               seriously. We&apos;ve seen them build something remarkable, then carry all of it on their own shoulders,
@@ -149,44 +150,6 @@ export default function ExperiencePage() {
             </p>
           </div>
         </div>
-        <div className="flex flex-col gap-7">
-          <div className="border-t border-rule pt-[22px]">
-            <h3 className="mb-2 font-heading text-[21px] font-normal md:text-[22px]">TEL hasn&apos;t launched yet. It launches in late 2027.</h3>
-            <p className="text-[15px] leading-[1.75] text-obsidian/70">
-              What you&apos;ll read here comes from our experience to date. We witnessed every case on this page first-hand
-              and contributed to each one directly: two business owners we coached and three businesses we helped lead.
-            </p>
-            <p className="mt-3.5 text-[15px] leading-[1.75] text-obsidian/70">
-              Ahead of launch, each founder is working 1:1 with up to three owners, starting with the complimentary
-              Diagnostic and a results call.
-            </p>
-            <p className="mt-3.5 text-[15px] leading-[1.75] text-obsidian/80">
-              To explore the opportunity to work with us right now, click{" "}
-              <Link href="/working-with-tel" className={`${inlineLink} font-semibold`}>
-                here
-              </Link>
-              .
-            </p>
-          </div>
-          <div className="border-t border-rule pt-[22px]">
-            <h3 className="mb-2 font-heading text-[21px] font-normal md:text-[22px]">Full names stay private for now.</h3>
-            <p className="text-[15px] leading-[1.75] text-obsidian/70">
-              To protect the people involved, we and every business described remain anonymous. You&apos;ll learn our names
-              on your introductory phone call (see{" "}
-              <Link href="/working-with-tel#what-happens-next" className={inlineLink}>
-                What happens next
-              </Link>
-              ).
-            </p>
-          </div>
-          <div className="border-t border-rule pt-[22px]">
-            <h3 className="mb-2 font-heading text-[21px] font-normal md:text-[22px]">The figures are on file.</h3>
-            <p className="text-[15px] leading-[1.75] text-obsidian/70">
-              Businesses are anonymous. The figures are held in an evidence file you can ask to review under
-              confidentiality.
-            </p>
-          </div>
-        </div>
       </Section>
 
       {/* HOW WOMEN LEAD */}
@@ -194,6 +157,7 @@ export default function ExperiencePage() {
         <div className="mb-12 lg:mb-16">
           <Eyebrow>How women lead</Eyebrow>
           <Heading>The fruits of elevating your self.</Heading>
+          <p className={`${body} mt-4`}>From women we worked with in our first business.</p>
         </div>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map(([quote, name]) => (
@@ -245,14 +209,9 @@ export default function ExperiencePage() {
           </div>
           <div>
             <p className={`${body} mb-[22px]`}>
-              That was a choice. Behind the businesses we coached, we saw men struggling with their mental health, often
-              without the support or understanding to talk about it. We saw the toll it took on relationships, families and
-              marriages, and we saw too many of those marriages end. We wanted to help, and we did.
-            </p>
-            <p className={`${body} mb-[22px]`}>
-              Then the same message kept coming back to us. Owner after owner told us their partners, sisters and friends
-              were carrying the same weight, often more of it, with even less support. There needed to be something like
-              this for women.
+              That was a choice. Behind the businesses we coached, we saw men struggling with their mental health, and the
+              toll it took on their families. We wanted to help, and we did. Then owner after owner told us the women in
+              their lives were carrying the same weight, often more, with even less support.
             </p>
             <p className="text-[16px] font-medium leading-[1.8] md:text-[17px]">
               We didn&apos;t need convincing. We&apos;d been watching the women closest to us go through exactly the same
@@ -260,7 +219,7 @@ export default function ExperiencePage() {
             </p>
           </div>
         </div>
-        <div className="mt-16 grid grid-cols-1 gap-5 md:grid-cols-3 lg:mt-[88px]">
+        <div className="mt-16 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-[88px]">
           {whyMenCards.map(([label, text]) => (
             <div key={label} className="rounded-md bg-ivory p-8 md:p-9">
               <Kicker className="mb-3.5">{label}</Kicker>
@@ -391,13 +350,8 @@ export default function ExperiencePage() {
             />
             <div className="flex flex-col gap-[18px] text-[15px] leading-[1.75] text-obsidian/70">
               <p>
-                He changed how he recruited and led people, making clear who was responsible for what, what good
-                performance looked like and how each person could succeed.
-              </p>
-              <p>Better training gave the team the skills to perform consistently, and clearer expectations built commitment and ownership.</p>
-              <p>
-                Weekly and monthly team meetings with defined agendas created a consistent operating rhythm and gave people a
-                platform to raise challenges and help improve how the business operated.
+                He made clear who was responsible for what and what good looked like, trained the team to perform
+                consistently, and set weekly and monthly meetings that gave people a voice in improving the business.
               </p>
               <p>
                 After three and a half years of struggling to keep people, the business had no team departures over the
@@ -467,16 +421,11 @@ export default function ExperiencePage() {
             </dl>
           </div>
           <div>
-            <p className="mb-[18px] text-[16px] leading-[1.8] text-warm-stone">
-              In another established business, we took over leadership of eight people who lacked the structure, training
-              and resources to operate as a team. We redesigned how the team was structured, developed recruitment and
-              training, and grew the team from eight to 35 people in under two years. In one of those years, the team won
-              more than 3,000 new clients, generating over $10 million in direct revenue.
-            </p>
             <p className="mb-6 text-[16px] leading-[1.8] text-warm-stone">
-              With the team led day to day, the owner stepped back from managing it directly and turned his attention to
-              fulfilment and service delivery. Over those two years, the company&apos;s headcount grew tenfold. Freed from
-              managing people, the owner moved overseas for an extended period.
+              In another established business, we took over leadership of eight people who lacked the structure, training
+              and resources to work as a team. We rebuilt the structure, recruitment and training, and grew the team to 35
+              in under two years, winning more than 3,000 new clients and over $10 million in direct revenue in one year.
+              Freed from managing people, the owner moved overseas for an extended period.
             </p>
             <p className="font-heading text-[20px] italic leading-[1.45] md:text-[22px]">
               Growth came with a team that could carry it, not simply more for its owner to manage.
@@ -515,29 +464,59 @@ export default function ExperiencePage() {
             </div>
           </div>
           <div>
-            <p className="mb-[18px] text-[16px] leading-[1.8] text-warm-stone">
-              In a third business, growth was constrained by its founder&apos;s delivery capacity. Demand was growing, yet the
-              founder remained solely responsible for delivering the service to every client. The commercial opportunity
-              existed. The organisational capability required to realise it did not.
-            </p>
-            <p className="mb-[18px] text-[16px] leading-[1.8] text-warm-stone">
-              We began by developing a successor to lead client acquisition, which let us move into general management and
-              build the delivery function. The delivery team grew to five, each member taking responsibility for their own
-              group of clients, and responsibility for designing and presenting the service progressively moved beyond the
-              founder.
-            </p>
             <p className="mb-6 text-[16px] leading-[1.8] text-warm-stone">
-              The founder kept some involvement in delivery while gaining capacity to focus on marketing, brand development
-              and the future of his business.
+              In a third business, demand was growing, but the founder still delivered the service to every client himself.
+              We developed a successor to lead client acquisition and built a delivery team of five, each responsible for
+              their own clients. The founder kept some involvement while gaining room to focus on marketing, brand and the
+              future of his business.
             </p>
             <p className="font-heading text-[20px] italic leading-[1.45] md:text-[22px]">
               Growth came with greater organisational capability, not simply greater responsibility for the founder.
             </p>
           </div>
         </div>
-        <p className="mt-16 text-[12px] text-warm-stone/60">
-          Businesses are anonymous. The figures are held in an evidence file you can ask to review under confidentiality.
-        </p>
+      </Section>
+
+      {/* BEFORE YOU GO FURTHER: the practical facts, gathered in one calm place */}
+      <Section className="bg-sand lg:py-[110px]">
+        <Eyebrow>Before you go further</Eyebrow>
+        <Heading size="md" className="mb-10 lg:mb-12">A few things worth knowing.</Heading>
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
+          <div className="border-t border-rule pt-[22px]">
+            <h3 className="mb-2 font-heading text-[21px] font-normal md:text-[22px]">TEL launches in late 2027.</h3>
+            <p className="text-[15px] leading-[1.75] text-obsidian/70">
+              What you&apos;ve read here comes from our experience to date. We witnessed every case on this page first-hand
+              and contributed to each one directly: two business owners we coached and three businesses we helped lead.
+            </p>
+            <p className="mt-3.5 text-[15px] leading-[1.75] text-obsidian/70">
+              Ahead of launch, each founder is working 1:1 with up to three owners. Our founding group will be among the
+              first women to work through TEL&apos;s full methodology.
+            </p>
+            <p className="mt-3.5 text-[15px] leading-[1.75] text-obsidian/80">
+              Places in the founding group are open now.{" "}
+              <Link href={CTA_LINKS.diagnostic} className={`${inlineLink} font-semibold`}>
+                Start with the Diagnostic →
+              </Link>
+            </p>
+          </div>
+          <div className="border-t border-rule pt-[22px]">
+            <h3 className="mb-2 font-heading text-[21px] font-normal md:text-[22px]">Names stay private online.</h3>
+            <p className="text-[15px] leading-[1.75] text-obsidian/70">
+              To protect the owners and businesses we&apos;ve worked with, we keep their identities, and ours, private
+              online. You&apos;ll know exactly who you&apos;re speaking with on your{" "}
+              <Link href="/working-with-tel#what-happens-next" className={inlineLink}>
+                introductory call
+              </Link>
+              , before you share anything about your business.
+            </p>
+          </div>
+          <div className="border-t border-rule pt-[22px]">
+            <h3 className="mb-2 font-heading text-[21px] font-normal md:text-[22px]">The figures are on file.</h3>
+            <p className="text-[15px] leading-[1.75] text-obsidian/70">
+              Every figure on this page is held in an evidence file you can ask to review under confidentiality.
+            </p>
+          </div>
+        </div>
       </Section>
 
       {/* CTA */}
