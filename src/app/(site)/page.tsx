@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { HERO_BLUR } from "@/lib/images";
-import { EditorialImage } from "@/components/ui/EditorialImage";
+import { LeverSymbol } from "@/components/ui/LeverSymbol";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow, Kicker } from "@/components/ui/Eyebrow";
@@ -47,21 +47,21 @@ const shares = [
 const dimensions = [
   {
     reveal: "focus",
-    image: "/images/editorial-webp/diagnostic-hero-editorial.webp",
+    lever: "self" as const,
     label: "01 · How you lead",
     title: "Elevate Your Self",
     text: "The subconscious beliefs and patterns behind how you read situations, make decisions and lead under pressure, plus your capacity to think, perform and recover from daily demands. This part is designed solely for women.",
   },
   {
     reveal: "build",
-    image: "/images/editorial-webp/structure-lever-editorial.webp",
+    lever: "structure" as const,
     label: "02 · How the business is designed",
     title: "Streamline Your Structure",
     text: "Clear vision and direction, a sharper focus on the work that best fits that direction, and the foresight to know where effort will count most.",
   },
   {
     reveal: "sweep",
-    image: "/images/editorial-webp/leverage-lever-editorial.webp",
+    lever: "leverage" as const,
     label: "03 · How the business runs",
     title: "Unlock Your Leverage",
     text: "A team and ways of working that let the business run, own its results and improve, without everything coming back to you.",
@@ -313,13 +313,7 @@ export default function HomePage() {
                 style={{ "--m-i": i * 2 } as React.CSSProperties}
                 className="relative mb-7 aspect-[4/5] overflow-hidden rounded"
               >
-                <EditorialImage
-                  src={d.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                  className="object-cover"
-                />
+                <LeverSymbol lever={d.lever} />
               </div>
               <Kicker>{d.label}</Kicker>
               <h3 className="mb-3 font-heading text-[26px] font-normal md:text-[28px]">{d.title}</h3>
