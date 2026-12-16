@@ -234,7 +234,7 @@ export const PACK_W: Pack = {
     bullets: [
       "Where the business still relies on you most.",
       "Where your effort isn't matched by what you get back.",
-      "Where your instinct differs from your answers.",
+      "Where what you sense and what your answers show don't match.",
       "The strengths your business already runs on.",
     ],
     exampleHeading: "What you'll receive",
@@ -243,9 +243,9 @@ export const PACK_W: Pack = {
       title: "Where your business depends on you",
       subtitle: "How much of the business still rests on you, across the three areas that decide whether it can carry more without you.",
       rows: [
-        { area: "Your leadership style", line: "Perception · Presence · Intelligence", level: "Relies heavily on you" },
-        { area: "Your business structure", line: "Alignment · Precision · Clarity", level: "Partly relies on you" },
-        { area: "Your operational rhythm", line: "Flow · Empower · Harmonise", level: "Carries this without you" },
+        { area: "How you lead", line: "Perception · Presence · Intelligence", level: "Relies heavily on you" },
+        { area: "How the business is designed", line: "Alignment · Precision · Clarity", level: "Partly relies on you" },
+        { area: "How it operates", line: "Flow · Empower · Harmonise", level: "Carries this without you" },
       ],
       insight:
         "Your instinct places the pressure in operations. Your answers place it in how you lead: decisions still return to you because the authority to make them was never fully handed over. Until that shifts, each new hire adds to what you carry rather than relieving it.",

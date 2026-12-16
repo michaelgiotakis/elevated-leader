@@ -3,7 +3,7 @@ import { Diagnostic } from "@/components/fbd/Diagnostic";
 import { Shell } from "@/components/fbd/Shell";
 
 const DESCRIPTION =
-  "A complimentary 10-minute diagnostic for female founders of established businesses. See where your business still depends on you most, and where it doesn't need to.";
+  "A complimentary 10-minute diagnostic for female founders of established businesses. See where your business still leans on you most, and where it doesn't need to.";
 
 // The women's landing is public and indexable. The layout keeps everything else in the
 // Diagnostic (/m, results links, unsubscribe) hidden from search.

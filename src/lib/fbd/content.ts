@@ -283,14 +283,14 @@ export function callTimePhrase(times: readonly string[]): string {
 export const COPY = {
   landing: {
     eyebrow: "Freedom By Design Diagnostic",
-    headline: "See where your business still depends on you most, and where it doesn't need to.",
+    headline: "See where your business still leans on you most, and where it doesn't need to.",
     intro:
-      "Two questions about your priorities, 27 statements about the last 90 days, and two final questions. Your results appear on screen straight away.",
+      "If everything still comes back to you, this shows you where, and why. Thirty-one questions about the last 90 days. Your results appear on screen straight away.",
     button: "Begin your diagnostic",
-    meta: "No more than 10 minutes · Complimentary · No preparation required",
+    meta: "No more than 10 minutes · Complimentary · No preparation required · Your answers stay private",
     panelTitle: "What you'll see",
     panel:
-      "Where the business still relies on you most. Where your effort isn't matched by what you get back. Where your instinct differs from your answers. And the strengths your business already runs on.",
+      "Where the business still relies on you most. Where your effort isn't matched by what you get back. Where what you sense and what your answers show don't match. And the strengths your business already runs on.",
   },
   footer: "Lead a business that carries more without you.",
   c01: {
@@ -326,7 +326,7 @@ export const COPY = {
     firstName: "First name",
     email: "Email",
     phone: "Mobile number",
-    phoneHint: "So a TEL founder can reach you about your results.",
+    phoneHint: "We only call if you request it from your results.",
     consent:
       "Yes, send me three short emails that go deeper into my results, and other occasional leadership and business insights. I can unsubscribe at any time.",
     back: "Back",

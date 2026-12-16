@@ -179,7 +179,7 @@ export default function WorkingPage() {
           <Eyebrow>Your next step towards Freedom by Design</Eyebrow>
           <Heading className="mb-[22px]">Take the Freedom by Design Diagnostic</Heading>
           <p className="mb-7 font-heading text-[20px] italic leading-[1.5] text-rosewood md:text-[22px]">
-            See where your business still depends on you most, and where it doesn&apos;t need to.
+            See where your business still leans on you most, and where it doesn&apos;t need to.
           </p>
           <p className="mb-9 text-[16px] leading-[1.8] text-obsidian/70">
             Available now, ahead of launch: your personalised results, and the option of a results call with one of
