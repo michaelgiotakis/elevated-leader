@@ -12,7 +12,7 @@ import { CTA_LINKS } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Our Experience",
   description:
-    "We know this weight from the inside. The two bodies of work behind TEL, and the results we've seen first-hand.",
+    "Close to a decade of helping owners step out of the centre. The two bodies of work behind TEL, and the results we've seen first-hand.",
   alternates: { canonical: "/our-experience" },
 };
 
@@ -67,7 +67,7 @@ export default function ExperiencePage() {
       <Section className="pb-10 pt-20 md:pb-12 md:pt-28 lg:pb-16 lg:pt-[150px]" containerClassName="m-hero grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <div>
           <Eyebrow className="md:mb-[26px]">The experience behind the methodology</Eyebrow>
-          <PageTitle>We know this weight from the inside.</PageTitle>
+          <PageTitle>Close to a decade of helping owners step out of the centre.</PageTitle>
         </div>
         <p className="text-[17px] leading-[1.8] text-obsidian/70 md:text-[18px]">
           TEL&apos;s two founders have worked side by side for close to a decade. Together they bring two bodies of work:
