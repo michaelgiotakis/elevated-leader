@@ -81,7 +81,7 @@ export default function MethodPage() {
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,7,8,0.25)_0%,rgba(6,7,8,0.6)_50%,#060708_100%)]" />
         <Container className="m-hero relative pb-16 pt-32 lg:pb-24">
-          <Eyebrow tone="bronze" className="md:mb-6">Why the three work together</Eyebrow>
+          <Eyebrow tone="bronze" className="md:mb-6">What makes our approach effective</Eyebrow>
           <PageTitle className="mb-6 max-w-[860px]">Improving the parts doesn&apos;t change who&apos;s at the centre.</PageTitle>
           <p className="mb-5 max-w-[680px] font-heading text-[19px] italic leading-[1.5] text-muted-rose md:text-[22px]">
             You&apos;ve probably tried fixing parts of this already: a new hire, a new system, a course on delegation. It
