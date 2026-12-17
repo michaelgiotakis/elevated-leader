@@ -68,6 +68,29 @@ const dimensions = [
   },
 ];
 
+// Each lever gets its own band in its own world: midnight for Self, warm stone for
+// Structure, eucalyptus for Leverage. The light falls on the symbol's side.
+const leverBand = {
+  self: {
+    bg: "bg-navy bg-[radial-gradient(ellipse_at_28%_50%,#323847_0%,#161D29_75%)]",
+    kicker: "gold" as const,
+    title: "text-ivory",
+    text: "text-warm-stone",
+  },
+  structure: {
+    bg: "bg-sand bg-[radial-gradient(ellipse_at_72%_50%,#F6F1E9_0%,#E9E0D3_55%,#D4C7B7_100%)]",
+    kicker: "rosewood" as const,
+    title: "text-obsidian",
+    text: "text-obsidian/70",
+  },
+  leverage: {
+    bg: "bg-eucalyptus-deep bg-[radial-gradient(ellipse_at_28%_50%,#4E7264_0%,#2C4339_80%)]",
+    kicker: "gold" as const,
+    title: "text-ivory",
+    text: "text-ivory/75",
+  },
+};
+
 const possibilities = [
   "You might spend your best hours on strategy, innovation or the work you find most meaningful.",
   "You might take the long weekend, the slow morning or the month away.",
@@ -291,8 +314,8 @@ export default function HomePage() {
       </Section>
 
       {/* THREE DIMENSIONS */}
-      <Section>
-        <div className="mb-12 flex flex-col gap-8 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
+      <Section className="pb-16 md:pb-20 lg:pb-24">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[760px]">
             <Eyebrow>The three dimensions</Eyebrow>
             <Heading className="mb-5">One approach, working on three things at once.</Heading>
@@ -305,10 +328,14 @@ export default function HomePage() {
             Explore the method →
           </TextLink>
         </div>
-        {/* Staggered: symbol and words swap sides on each row, so the eye travels down the page. */}
-        <div className="flex flex-col gap-16 md:gap-24 lg:gap-28">
-          {dimensions.map((d, i) => (
-            <article key={d.title} className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-16">
+      </Section>
+
+      {/* One band per lever, staggered: symbol and words swap sides on each band. */}
+      {dimensions.map((d, i) => {
+        const band = leverBand[d.lever];
+        return (
+          <Section key={d.title} className={`${band.bg} lg:py-[120px]`}>
+            <article className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16">
               <div
                 data-m={d.reveal}
                 className={`relative h-[130px] w-full md:h-[200px] lg:h-[230px] ${i % 2 ? "md:order-2" : ""}`}
@@ -316,14 +343,17 @@ export default function HomePage() {
                 <LeverSymbol lever={d.lever} bare />
               </div>
               <div className={`w-full max-w-[460px] justify-self-center ${i % 2 ? "md:order-1" : ""}`}>
-                <Kicker>{d.label}</Kicker>
-                <h3 className="mb-3 font-heading text-[26px] font-normal md:text-[28px]">{d.title}</h3>
-                <p className="text-[15px] leading-[1.75] text-obsidian/70">{d.text}</p>
+                <Kicker tone={band.kicker}>{d.label}</Kicker>
+                <h3 className={`mb-3 font-heading text-[26px] font-normal md:text-[28px] ${band.title}`}>{d.title}</h3>
+                <p className={`text-[15px] leading-[1.75] ${band.text}`}>{d.text}</p>
               </div>
             </article>
-          ))}
-        </div>
-        <p data-m="rise" className="mx-auto mt-16 max-w-[860px] text-center font-heading text-[22px] italic leading-[1.45] text-rosewood md:mt-20 md:text-[26px]">
+          </Section>
+        );
+      })}
+
+      <Section className="py-16 md:py-20 lg:py-24">
+        <p data-m="rise" className="mx-auto max-w-[860px] text-center font-heading text-[22px] italic leading-[1.45] text-rosewood md:text-[26px]">
           You&apos;ve already proven you can build a business. The next challenge is building one that doesn&apos;t need
           you at the centre of everything.
         </p>
