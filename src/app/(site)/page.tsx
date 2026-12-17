@@ -101,7 +101,7 @@ export default function HomePage() {
             </Eyebrow>
             <PageTitle className="mb-7">Lead a business that carries more without you</PageTitle>
             <p className="mb-10 font-heading text-[19px] italic leading-[1.5] text-muted-rose md:mb-12 md:text-[22px]">
-              You&apos;ve held it all together this far. Now build a business that can hold more of it, so you get to choose what stays yours.
+              You&apos;ve held it all together this far. Now build a business that can hold more, so you get to choose what stays yours.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-[18px]">
               <Button href={CTA_LINKS.diagnostic}>Take the 10-minute Diagnostic →</Button>
