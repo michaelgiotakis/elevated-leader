@@ -17,9 +17,27 @@ const ATMOSPHERE = {
 
 export type Lever = keyof typeof SYMBOL;
 
-/** Fills its (relative, sized) parent. `wide` suits landscape frames, where the symbol needs more height. */
-export function LeverSymbol({ lever, wide = false, className = "" }: { lever: Lever; wide?: boolean; className?: string }) {
+/** Fills its (relative, sized) parent. `wide` suits landscape frames, where the symbol needs more height.
+ *  `bare` drops the atmosphere and sets the symbol on its own, filling the parent's height. */
+export function LeverSymbol({
+  lever,
+  wide = false,
+  bare = false,
+  className = "",
+}: {
+  lever: Lever;
+  wide?: boolean;
+  bare?: boolean;
+  className?: string;
+}) {
   const s = SYMBOL[lever];
+  if (bare) {
+    return (
+      <div className={`absolute inset-0 flex items-center justify-center ${className}`}>
+        <Image src={s.src} alt="" width={s.width} height={s.height} unoptimized className="h-full w-auto max-w-full object-contain" />
+      </div>
+    );
+  }
   return (
     <div className={`absolute inset-0 flex items-center justify-center ${ATMOSPHERE[lever]} ${className}`}>
       <Image

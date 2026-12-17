@@ -305,19 +305,21 @@ export default function HomePage() {
             Explore the method →
           </TextLink>
         </div>
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">
+        {/* Staggered: symbol and words swap sides on each row, so the eye travels down the page. */}
+        <div className="flex flex-col gap-16 md:gap-24 lg:gap-28">
           {dimensions.map((d, i) => (
-            <article key={d.title}>
+            <article key={d.title} className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-16">
               <div
                 data-m={d.reveal}
-                style={{ "--m-i": i * 2 } as React.CSSProperties}
-                className="relative mb-7 aspect-[4/5] overflow-hidden rounded"
+                className={`relative h-[130px] w-full md:h-[200px] lg:h-[230px] ${i % 2 ? "md:order-2" : ""}`}
               >
-                <LeverSymbol lever={d.lever} />
+                <LeverSymbol lever={d.lever} bare />
               </div>
-              <Kicker>{d.label}</Kicker>
-              <h3 className="mb-3 font-heading text-[26px] font-normal md:text-[28px]">{d.title}</h3>
-              <p className="text-[15px] leading-[1.75] text-obsidian/70">{d.text}</p>
+              <div className={`w-full max-w-[460px] justify-self-center ${i % 2 ? "md:order-1" : ""}`}>
+                <Kicker>{d.label}</Kicker>
+                <h3 className="mb-3 font-heading text-[26px] font-normal md:text-[28px]">{d.title}</h3>
+                <p className="text-[15px] leading-[1.75] text-obsidian/70">{d.text}</p>
+              </div>
             </article>
           ))}
         </div>
