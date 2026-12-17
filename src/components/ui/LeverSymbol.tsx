@@ -18,30 +18,34 @@ const ATMOSPHERE = {
 export type Lever = keyof typeof SYMBOL;
 
 /** Fills its (relative, sized) parent. `wide` suits landscape frames, where the symbol needs more height.
- *  `bare` drops the atmosphere and sets the symbol on its own, filling the parent's height. */
+ *  `bare` drops the atmosphere and sets the symbol on its own, filling the parent's height.
+ *  `metallic` uses the brushed rose-bronze finish from the brand's symbol set. */
 export function LeverSymbol({
   lever,
   wide = false,
   bare = false,
+  metallic = false,
   className = "",
 }: {
   lever: Lever;
   wide?: boolean;
   bare?: boolean;
+  metallic?: boolean;
   className?: string;
 }) {
   const s = SYMBOL[lever];
+  const src = metallic ? s.src.replace(".svg", "-metallic.svg") : s.src;
   if (bare) {
     return (
       <div className={`absolute inset-0 flex items-center justify-center ${className}`}>
-        <Image src={s.src} alt="" width={s.width} height={s.height} unoptimized className="h-full w-auto max-w-full object-contain" />
+        <Image src={src} alt="" width={s.width} height={s.height} unoptimized className="h-full w-auto max-w-full object-contain" />
       </div>
     );
   }
   return (
     <div className={`absolute inset-0 flex items-center justify-center ${ATMOSPHERE[lever]} ${className}`}>
       <Image
-        src={s.src}
+        src={src}
         alt=""
         width={s.width}
         height={s.height}

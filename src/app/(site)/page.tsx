@@ -50,6 +50,7 @@ const dimensions = [
     lever: "self" as const,
     label: "01 · How you lead",
     title: "Elevate Your Self",
+    matrix: "The Ascension Matrix",
     text: "The subconscious beliefs and patterns behind how you read situations, make decisions and lead under pressure, plus your capacity to think, perform and recover from daily demands. This part is designed solely for women.",
   },
   {
@@ -57,6 +58,7 @@ const dimensions = [
     lever: "structure" as const,
     label: "02 · How the business is designed",
     title: "Streamline Your Structure",
+    matrix: "The Stability Matrix",
     text: "Clear vision and direction, a sharper focus on the work that best fits that direction, and the foresight to know where effort will count most.",
   },
   {
@@ -64,6 +66,7 @@ const dimensions = [
     lever: "leverage" as const,
     label: "03 · How the business runs",
     title: "Unlock Your Leverage",
+    matrix: "The Freedom Matrix",
     text: "A team and ways of working that let the business run, own its results and improve, without everything coming back to you.",
   },
 ];
@@ -75,18 +78,21 @@ const leverBand = {
     bg: "bg-navy bg-[radial-gradient(ellipse_at_28%_50%,#323847_0%,#161D29_75%)]",
     kicker: "gold" as const,
     title: "text-ivory",
+    matrix: "text-warm-stone",
     text: "text-warm-stone",
   },
   structure: {
     bg: "bg-sand bg-[radial-gradient(ellipse_at_72%_50%,#F6F1E9_0%,#E9E0D3_55%,#D4C7B7_100%)]",
     kicker: "rosewood" as const,
     title: "text-obsidian",
+    matrix: "text-obsidian/75",
     text: "text-obsidian/70",
   },
   leverage: {
     bg: "bg-eucalyptus-deep bg-[radial-gradient(ellipse_at_28%_50%,#4E7264_0%,#2C4339_80%)]",
     kicker: "gold" as const,
     title: "text-ivory",
+    matrix: "text-ivory/80",
     text: "text-ivory/75",
   },
 };
@@ -336,15 +342,26 @@ export default function HomePage() {
         return (
           <Section key={d.title} className={`${band.bg} lg:py-[120px]`}>
             <article className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16">
-              <div
-                data-m={d.reveal}
-                className={`relative h-[130px] w-full md:h-[200px] lg:h-[230px] ${i % 2 ? "md:order-2" : ""}`}
-              >
-                <LeverSymbol lever={d.lever} bare />
+              {/* The symbol lockup: metallic symbol, name, matrix and a gold rule, as in the brand set. */}
+              <div className={`flex flex-col items-center text-center ${i % 2 ? "md:order-2" : ""}`}>
+                <div data-m={d.reveal} className="relative h-[130px] w-full md:h-[170px] lg:h-[190px]">
+                  <LeverSymbol lever={d.lever} bare metallic />
+                </div>
+                <h3
+                  className={`mt-8 font-heading text-[22px] font-medium uppercase leading-[1.3] tracking-[0.2em] md:text-[24px] ${band.title}`}
+                >
+                  {d.title.split(" ")[0]}
+                  <br />
+                  {d.title.split(" ").slice(1).join(" ")}
+                </h3>
+                <p className={`mt-2 font-heading text-[19px] italic md:text-[20px] ${band.matrix}`}>{d.matrix}</p>
+                <span
+                  aria-hidden
+                  className="mt-5 block h-px w-14 bg-[linear-gradient(90deg,#AA703A,#F2B784_50%,#AA703A)]"
+                />
               </div>
               <div className={`w-full max-w-[460px] justify-self-center ${i % 2 ? "md:order-1" : ""}`}>
                 <Kicker tone={band.kicker}>{d.label}</Kicker>
-                <h3 className={`mb-3 font-heading text-[26px] font-normal md:text-[28px] ${band.title}`}>{d.title}</h3>
                 <p className={`text-[15px] leading-[1.75] ${band.text}`}>{d.text}</p>
               </div>
             </article>
