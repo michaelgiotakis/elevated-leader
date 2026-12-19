@@ -78,28 +78,30 @@ const changes = [
 export default function EcosystemPage() {
   return (
     <>
-      {/* HERO. Stand-in image until the new photography is made. */}
-      <section className="relative flex min-h-[560px] items-end overflow-hidden text-ivory lg:min-h-[680px]">
-        <Image
-          src="/images/editorial-webp/ecosystem-hero-editorial.webp"
-          alt=""
-          fill
-          preload
-          fetchPriority="high"
-          placeholder="blur"
-          blurDataURL={HERO_BLUR}
-          unoptimized
-          sizes="100vw"
-          className="object-cover object-[center_40%]"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,7,8,0.25)_0%,rgba(6,7,8,0.62)_45%,#060708_100%)]" />
-        <Container className="m-hero relative pb-16 pt-32 lg:pb-20">
+      {/* HERO. Below lg the photograph sits above the words, so they never cross her face. */}
+      <section className="relative flex min-h-[560px] items-end overflow-hidden bg-obsidian text-ivory lg:min-h-[680px]">
+        <div className="absolute inset-x-0 top-0 h-[250px] md:h-[460px] lg:h-full">
+          <Image
+            src="/images/editorial-webp/ecosystem-founder-hero.webp"
+            alt=""
+            fill
+            preload
+            fetchPriority="high"
+            placeholder="blur"
+            blurDataURL={HERO_BLUR}
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-[right_30%]"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,7,8,0)_55%,#060708_100%)] lg:bg-[linear-gradient(90deg,rgba(6,7,8,0.88)_0%,rgba(6,7,8,0.6)_42%,rgba(6,7,8,0)_72%),linear-gradient(180deg,rgba(6,7,8,0)_70%,#060708_100%)]" />
+        </div>
+        <Container className="m-hero relative pb-16 pt-[232px] md:pt-[430px] lg:pb-20 lg:pt-32">
           <Eyebrow tone="bronze" className="md:mb-6">The Elevated Leader Ecosystem</Eyebrow>
           <PageTitle className="mb-6 max-w-[860px]">Build a business that can carry more</PageTitle>
-          <p className="mb-5 max-w-[640px] font-heading text-[19px] italic leading-[1.5] text-muted-rose md:text-[22px]">
+          <p className="mb-5 max-w-[640px] font-heading lg:max-w-[540px] xl:max-w-[640px] text-[19px] italic leading-[1.5] text-muted-rose md:text-[22px]">
             An ecosystem designed to build yours, so you have greater choice over what you carry.
           </p>
-          <p className="mb-10 max-w-[620px] text-[16px] leading-[1.8] text-warm-stone md:text-[17px]">
+          <p className="mb-10 max-w-[620px] lg:max-w-[540px] xl:max-w-[620px] text-[16px] leading-[1.8] text-warm-stone md:text-[17px]">
             Develop the leader. Design the business. Embed capability. Created specifically for established female founders.
           </p>
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-[18px]">
@@ -131,9 +133,8 @@ export default function EcosystemPage() {
           </div>
         </div>
         <div className="mt-14 grid grid-cols-1 items-center gap-10 lg:mt-20 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
-          {/* Stand-in image: to become light through a misty rainforest canopy. */}
           <div className="relative aspect-[6/5] overflow-hidden rounded">
-            <EditorialImage src="/images/editorial-webp/ecosystem-canopy.webp" alt="" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+            <EditorialImage src="/images/editorial-webp/ecosystem-rainforest.webp" alt="" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
           </div>
           <div>
             <p data-m="rise" className="mb-8 font-heading text-[24px] leading-[1.4] md:text-[30px]">
@@ -548,9 +549,8 @@ export default function EcosystemPage() {
             </p>
           </div>
         </div>
-        {/* Stand-in image: to become a founder in an open, light-filled setting. */}
         <div className="relative aspect-[3/2] overflow-hidden rounded">
-          <EditorialImage src="/images/editorial-webp/ecosystem-horizon.webp" alt="" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+          <EditorialImage src="/images/editorial-webp/ecosystem-terrace.webp" alt="" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
         </div>
       </Section>
 

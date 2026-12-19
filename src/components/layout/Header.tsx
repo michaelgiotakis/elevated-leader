@@ -22,13 +22,13 @@ export function Header() {
             />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-9">
             <NavLinks />
             <a
               href={CTA_LINKS.diagnostic}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded bg-bronze px-[22px] py-[13px] text-[14px] font-semibold tracking-[0.04em] text-obsidian transition-colors duration-200 hover:bg-[#A07848]"
+              className="rounded bg-bronze px-4 xl:px-[22px] py-[13px] text-[14px] font-semibold tracking-[0.04em] text-obsidian transition-colors duration-200 hover:bg-[#A07848]"
             >
               The Diagnostic →
             </a>
