@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { HERO_BLUR } from "@/lib/images";
-import { DimensionPanel } from "@/components/sections/DimensionPanel";
+import { Dimension } from "@/components/sections/Dimension";
 import { EcosystemDiagram } from "@/components/sections/EcosystemDiagram";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { LeverSymbol } from "@/components/ui/LeverSymbol";
@@ -118,40 +118,41 @@ export default function EcosystemPage() {
 
       {/* THE PROBLEM */}
       <Section>
-        <div className="max-w-[860px]">
-          <Heading className="mb-8">Improving the parts doesn&apos;t change who&apos;s at the centre</Heading>
-          <div className={`${body} max-w-[720px] space-y-5 text-pretty text-obsidian/75`}>
-            <p>You&apos;ve built something that works: capable people, established processes, loyal clients.</p>
-            <p>
-              You may also have tried the usual fixes. A key hire, a new system, a delegation course. Each helped for a
-              while. Yet decisions, standards and problems still find their way back to you.
-            </p>
-            <p>
-              That isn&apos;t a failure of effort. How you lead, how your business is designed and how it runs shape one
-              another, so improving one in isolation rarely holds.
-            </p>
-          </div>
-        </div>
-        <div className="mt-14 grid grid-cols-1 items-center gap-10 lg:mt-20 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
-          <div className="relative aspect-[6/5] overflow-hidden rounded">
-            <EditorialImage src="/images/editorial-webp/ecosystem-rainforest.webp" alt="" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
-          </div>
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
-            <p data-m="rise" className="mb-8 font-heading text-[24px] leading-[1.4] md:text-[30px]">
+            <Heading className="mb-8">Improving the parts doesn&apos;t change who&apos;s at the centre</Heading>
+            <div className={`${body} space-y-5 text-pretty text-obsidian/75`}>
+              <p>You&apos;ve built something that works: capable people, established processes, loyal clients.</p>
+              <p>
+                You may also have tried the usual fixes. A key hire, a new system, a delegation course. Each helped for a
+                while. Yet decisions, standards and problems still find their way back to you.
+              </p>
+              <p>
+                That isn&apos;t a failure of effort. How you lead, how your business is designed and how it runs shape one
+                another, so improving one in isolation rarely holds.
+              </p>
+            </div>
+            <p className="mt-8 text-balance font-heading text-[20px] italic leading-[1.5] text-rosewood md:text-[22px]">
               A rainforest&apos;s strength comes from how its parts sustain one another. Your business works the same way.
             </p>
-            <p data-m="rise" className="border-l-2 border-muted-rose/60 pl-6 font-heading text-[19px] italic leading-[1.5] text-rosewood md:text-[21px]">
-              The goal isn&apos;t only for you to become more capable. It&apos;s for your business to become more capable in
-              its own right.
-            </p>
+          </div>
+          <div className="relative aspect-[6/5] overflow-hidden rounded-md lg:aspect-[4/5]">
+            <EditorialImage src="/images/editorial-webp/ecosystem-rainforest.webp" alt="" fill sizes="(min-width: 1024px) 900px, 100vw" className="object-cover object-[42%_50%]" />
           </div>
         </div>
+        <p data-m="rise" className="mt-12 max-w-[920px] text-balance font-heading text-[24px] leading-[1.35] md:text-[30px] lg:mt-16">
+          The goal isn&apos;t only for you to become more capable. It&apos;s for your business to become more capable in its
+          own right.
+        </p>
       </Section>
 
       {/* THE ECOSYSTEM */}
       <Section id="how-it-works" className="scroll-mt-16 bg-sand">
-        <div className="mb-14 grid grid-cols-1 gap-8 lg:mb-20 lg:grid-cols-2 lg:gap-20">
-          <Heading>What we&apos;ve designed, and what you&apos;ll build</Heading>
+        <Heading className="mb-8">
+          What we&apos;ve designed, <br className="hidden md:block" />
+          and what you&apos;ll build
+        </Heading>
+        <div className="mb-14 grid grid-cols-1 gap-8 lg:mb-16 lg:grid-cols-2 lg:gap-16">
           <div className={`${body} space-y-5 text-pretty text-obsidian/75`}>
             <p>
               At The Elevated Leader (TEL), we work on three things as one: how you lead as a woman in business, how your
@@ -161,10 +162,10 @@ export default function EcosystemPage() {
               They&apos;re there to help you build an ecosystem of your own: a business where people, decisions and ways of
               working support each other, so more of the weight is shared.
             </p>
-            <p className="font-heading text-[20px] italic leading-[1.5] text-rosewood md:text-[22px]">
-              The aim isn&apos;t reliance on us. It&apos;s a business that relies less on any one person, including you.
-            </p>
           </div>
+          <p className="text-balance font-heading text-[23px] leading-[1.4] text-rosewood md:text-[27px]">
+            The aim isn&apos;t reliance on us. It&apos;s a business that relies less on any one person, including you.
+          </p>
         </div>
         <EcosystemDiagram />
       </Section>
@@ -205,18 +206,18 @@ export default function EcosystemPage() {
 
       {/* THE THREE DIMENSIONS */}
       <Section className="lg:py-[130px]">
-        <div className="mb-12 max-w-[860px] lg:mb-16">
+        <div className="mb-12 max-w-[860px] lg:mb-14">
           <Eyebrow>The three dimensions</Eyebrow>
-          <Heading size="md" className="mb-6 lg:leading-[1.25]">Three dimensions. One approach.</Heading>
-          <p className="font-heading text-[20px] italic leading-[1.5] text-rosewood md:text-[24px]">
+          <Heading className="mb-6">Three dimensions. One approach.</Heading>
+          <p className={`${body} max-w-[660px] text-pretty text-obsidian/75`}>
             Not simply more people. Not simply better processes. And not simply becoming a more capable founder. The next
             stage of your business needs all three, developing together.
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-px border border-warm-stone bg-warm-stone md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-md border border-warm-stone bg-warm-stone md:grid-cols-3">
           {dimensionLinks.map((d) => (
-            <a key={d.lever} href={`#${d.lever}`} className="group flex flex-col bg-ivory px-7 py-9 transition-colors duration-200 hover:bg-sand md:px-8 md:py-10">
-              <span className="relative mb-7 block h-[72px] w-[84px]">
+            <a key={d.lever} href={`#${d.lever}`} className="group flex flex-col bg-[#FFFDF8] px-7 py-8 transition-colors duration-200 hover:bg-ivory md:px-8 md:py-9">
+              <span className="relative mb-6 block h-[60px] w-[70px] *:justify-start">
                 <LeverSymbol lever={d.lever} bare metallic />
               </span>
               <Kicker>{d.label}</Kicker>
@@ -232,42 +233,40 @@ export default function EcosystemPage() {
 
       {/* 01 SELF */}
       <Section id="self" className="scroll-mt-16 bg-navy bg-[radial-gradient(ellipse_at_28%_30%,#323847_0%,#161D29_75%)] text-ivory">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-          <div className="flex flex-col items-center">
-            <div data-m="focus" className="relative h-[170px] w-full md:h-[230px] lg:h-[270px]">
-              <LeverSymbol lever="self" bare metallic />
-            </div>
-            <p className="mt-8 font-heading text-[20px] italic md:text-[22px] text-warm-stone">The Ascension Matrix</p>
-            <span aria-hidden className="mt-5 block h-px w-14 bg-[linear-gradient(90deg,#AA703A,#F2B784_50%,#AA703A)]" />
-          </div>
-          <div>
-            <Eyebrow tone="rose">The first dimension · How you lead</Eyebrow>
-            <Heading size="xl" className="mb-4">Elevate Your Self</Heading>
-            <p className="mb-7 text-balance font-heading text-[20px] italic text-blush md:text-[24px]">
-              Become the leader who builds a business that carries more.
-            </p>
-            <p className={`${body} mb-5 text-sand`}>
-              A business takes its cue from the person leading it. Not only from what you know, but from how you read
-              situations, handle pressure and use judgement. Under pressure, most of us fall back on what&apos;s familiar:
-            </p>
-            <ul className="mb-6 flex flex-col gap-2.5 text-[15px] leading-[1.6] text-warm-stone">
-              <li>— Taking control when others could take ownership.</li>
-              <li>— Overcommitting to meet everyone&apos;s expectations.</li>
-              <li>— Letting urgent demands crowd out important priorities.</li>
-              <li>— Or hesitating on decisions because the stakes feel personal.</li>
-            </ul>
-            <p className="font-heading text-[19px] italic text-muted-rose md:text-[20px]">
-              Over time, these patterns shape what the business learns to expect.
-            </p>
-            <p className="mt-6 text-[15px] leading-[1.75] text-sand">
-              The patterns are human. The pressures behind them often aren&apos;t the same. Many women in business have
-              learned to over-prepare to be taken seriously, to keep everyone comfortable, to carry the business and the
-              home at once, and to treat rest as something to be earned. Elevate Your Self is built around those
-              pressures, not adapted from programs designed for men.
-            </p>
-          </div>
-        </div>
-        <DimensionPanel sectionId="self" name="Elevate Your Self" className="text-gold">
+        <Dimension
+          lever="self"
+          name="Elevate Your Self"
+          matrix="The Ascension Matrix"
+          toggleClassName="text-gold"
+          intro={
+            <>
+              <Eyebrow tone="rose">The first dimension · How you lead</Eyebrow>
+              <Heading size="xl" className="mb-4">Elevate Your Self</Heading>
+              <p className="mb-7 text-balance font-heading text-[20px] italic text-blush md:text-[24px]">
+                Become the leader who builds a business that carries more.
+              </p>
+              <p className={`${body} mb-5 text-sand`}>
+                A business takes its cue from the person leading it. Not only from what you know, but from how you read
+                situations, handle pressure and use judgement. Under pressure, most of us fall back on what&apos;s familiar:
+              </p>
+              <ul className="mb-6 flex flex-col gap-2.5 text-[15px] leading-[1.6] text-warm-stone">
+                <li>— Taking control when others could take ownership.</li>
+                <li>— Overcommitting to meet everyone&apos;s expectations.</li>
+                <li>— Letting urgent demands crowd out important priorities.</li>
+                <li>— Or hesitating on decisions because the stakes feel personal.</li>
+              </ul>
+              <p className="font-heading text-[19px] italic text-muted-rose md:text-[20px]">
+                Over time, these patterns shape what the business learns to expect.
+              </p>
+              <p className="mt-6 text-[15px] leading-[1.75] text-sand">
+                The patterns are human. The pressures behind them often aren&apos;t the same. Many women in business have
+                learned to over-prepare to be taken seriously, to keep everyone comfortable, to carry the business and the
+                home at once, and to treat rest as something to be earned. Elevate Your Self is built around those
+                pressures, not adapted from programs designed for men.
+              </p>
+            </>
+          }
+        >
           <div className="mt-12 grid grid-cols-1 gap-8 border-y border-warm-stone/25 py-10 lg:mt-16 lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:py-12">
             <p className="font-heading text-[24px] leading-[1.35] md:text-[28px]">
               Knowing what to do isn&apos;t the same as being able to do it consistently.
@@ -299,32 +298,30 @@ export default function EcosystemPage() {
           <p className="mx-auto mt-6 max-w-[760px] text-balance text-center font-heading text-[19px] italic leading-[1.45] text-muted-rose md:text-[21px]">
             You stop bracing for every decision, and lead from steadiness instead of pressure.
           </p>
-        </DimensionPanel>
+        </Dimension>
       </Section>
 
       {/* 02 STRUCTURE */}
       <Section id="structure" className="scroll-mt-16 bg-sand bg-[radial-gradient(ellipse_at_72%_30%,#F6F1E9_0%,#E9E0D3_55%,#D4C7B7_100%)]">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-          <div className="order-2 lg:order-1">
-            <Eyebrow>The second dimension · How the business is designed</Eyebrow>
-            <Heading size="xl" className="mb-4">Streamline Your Structure</Heading>
-            <p className="mb-7 text-balance font-heading text-[20px] italic text-rosewood md:text-[24px]">
-              Design a business that supports the future you want.
-            </p>
-            <p className={`${body} text-obsidian/70`}>
-              Without deliberate design, a business can grow and still become harder to lead, and harder to live with.
-              Streamline Your Structure works on three connected elements.
-            </p>
-          </div>
-          <div className="flex flex-col items-center order-1 lg:order-2">
-            <div data-m="build" className="relative h-[170px] w-full md:h-[230px] lg:h-[270px]">
-              <LeverSymbol lever="structure" bare metallic />
-            </div>
-            <p className="mt-8 font-heading text-[20px] italic md:text-[22px] text-obsidian/75">The Stability Matrix</p>
-            <span aria-hidden className="mt-5 block h-px w-14 bg-[linear-gradient(90deg,#AA703A,#F2B784_50%,#AA703A)]" />
-          </div>
-        </div>
-        <DimensionPanel sectionId="structure" name="Streamline Your Structure" className="text-rosewood">
+        <Dimension
+          lever="structure"
+          name="Streamline Your Structure"
+          matrix="The Stability Matrix"
+          toggleClassName="text-rosewood"
+          intro={
+            <>
+              <Eyebrow>The second dimension · How the business is designed</Eyebrow>
+              <Heading size="xl" className="mb-4">Streamline Your Structure</Heading>
+              <p className="mb-7 text-balance font-heading text-[20px] italic text-rosewood md:text-[24px]">
+                Design a business that supports the future you want.
+              </p>
+              <p className={`${body} text-obsidian/70`}>
+                Without deliberate design, a business can grow and still become harder to lead, and harder to live with.
+                Streamline Your Structure works on three connected elements.
+              </p>
+            </>
+          }
+        >
           <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3 lg:mt-16">
             {structureElements.map(([label, title, lead, text]) => (
               <div key={title} className="rounded-md bg-ivory p-8 md:p-10">
@@ -406,32 +403,30 @@ export default function EcosystemPage() {
           <p className="mx-auto mt-6 max-w-[760px] text-balance text-center font-heading text-[19px] italic leading-[1.45] text-obsidian/70 md:text-[21px]">
             You know what to say yes to, what to say no to, and why.
           </p>
-        </DimensionPanel>
+        </Dimension>
       </Section>
 
       {/* 03 LEVERAGE */}
       <Section id="leverage" className="scroll-mt-16 bg-obsidian bg-[radial-gradient(ellipse_at_28%_30%,#1B1D21_0%,#060708_75%)] text-ivory">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-          <div className="flex flex-col items-center">
-            <div data-m="sweep" className="relative h-[170px] w-full md:h-[230px] lg:h-[270px]">
-              <LeverSymbol lever="leverage" bare metallic />
-            </div>
-            <p className="mt-8 font-heading text-[20px] italic md:text-[22px] text-ivory/80">The Freedom Matrix</p>
-            <span aria-hidden className="mt-5 block h-px w-14 bg-[linear-gradient(90deg,#AA703A,#F2B784_50%,#AA703A)]" />
-          </div>
-          <div>
-            <Eyebrow tone="gold">The third dimension · How the business runs</Eyebrow>
-            <Heading size="xl" className="mb-4">Unlock Your Leverage</Heading>
-            <p className="mb-7 text-balance font-heading text-[20px] italic text-gold md:text-[24px]">
-              Build a business that can operate, own and improve without you.
-            </p>
-            <p className={`${body} text-sand`}>
-              Hiring more people doesn&apos;t, on its own, mean less lands on you. Sometimes it means more. More people can
-              get more done, but they don&apos;t automatically make the business less reliant on you.
-            </p>
-          </div>
-        </div>
-        <DimensionPanel sectionId="leverage" name="Unlock Your Leverage" className="text-gold">
+        <Dimension
+          lever="leverage"
+          name="Unlock Your Leverage"
+          matrix="The Freedom Matrix"
+          toggleClassName="text-gold"
+          intro={
+            <>
+              <Eyebrow tone="gold">The third dimension · How the business runs</Eyebrow>
+              <Heading size="xl" className="mb-4">Unlock Your Leverage</Heading>
+              <p className="mb-7 text-balance font-heading text-[20px] italic text-gold md:text-[24px]">
+                Build a business that can operate, own and improve without you.
+              </p>
+              <p className={`${body} text-sand`}>
+                Hiring more people doesn&apos;t, on its own, mean less lands on you. Sometimes it means more. More people can
+                get more done, but they don&apos;t automatically make the business less reliant on you.
+              </p>
+            </>
+          }
+        >
           <p className={`${body} mx-auto mt-12 max-w-[860px] text-sand lg:mt-16`}>
             People need reliable ways of working. They need clear responsibilities, proper training and agreed standards.
             They need the skill to make sound decisions, and the authority to act without checking with you first. And the
@@ -455,86 +450,86 @@ export default function EcosystemPage() {
           <p className="mx-auto mt-16 max-w-[760px] text-balance text-center font-heading text-[19px] italic leading-[1.45] text-gold md:mt-[72px] md:text-[21px]">
             You take the week away and come back to a business that kept moving.
           </p>
-        </DimensionPanel>
+        </Dimension>
       </Section>
 
       {/* HOW THEY BUILD */}
-      <Section containerClassName="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <Section
+        className="bg-navy bg-[linear-gradient(180deg,#323847_0%,#161D29_100%)] text-ivory"
+        containerClassName="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20"
+      >
         <div>
-          <Eyebrow>How they build on each other</Eyebrow>
-          <Heading className="mb-7">The aim isn&apos;t to make the founder better at carrying everything.</Heading>
-          <p className={`${body} mb-[18px] text-obsidian/75`}>
+          <Eyebrow tone="gold">How they build on each other</Eyebrow>
+          <Heading size="xl" className="mb-7">The aim isn&apos;t to make the founder better at carrying everything.</Heading>
+          <p className={`${body} mb-6 text-sand`}>
             How you lead shapes how the business is designed. That design builds capability into your team, and each keeps
             growing with the others. The changes that suit a business depend on its starting point, its people, how it
             operates and what you want from it.
           </p>
-          <p className="font-heading text-[20px] italic leading-[1.45] text-rosewood md:text-[22px]">
+          <p className="text-balance font-heading text-[21px] italic leading-[1.45] text-blush md:text-[24px]">
             It&apos;s to help create a business that no longer requires her to.
           </p>
         </div>
-        <div>
-          <ol className="relative flex flex-col items-stretch gap-2.5 pr-12 text-center md:pr-16" aria-label="How the three dimensions build on each other">
-            {["How you lead", "How the business is designed", "How the business runs"].map((step) => (
-              <li key={step} className="flex flex-col gap-2.5">
-                <span className="flex h-[76px] items-center justify-center rounded border border-warm-stone px-4 font-heading text-[19px] leading-[1.25] md:text-[22px]">{step}</span>
-                <span aria-hidden="true" className="h-[26px] text-[20px] leading-[26px] text-bronze">↓</span>
-              </li>
-            ))}
-            <li className="text-balance rounded bg-navy p-6 font-heading text-[20px] italic text-ivory md:text-[24px]">
-              A business that carries more without you
-            </li>
-            {/* The way back: how the business runs feeds how you lead. Spans the middle of step 1 to the middle of step 3. */}
-            <li aria-hidden="true" className="absolute right-0 top-[38px] h-[245px] w-12 md:w-16">
-              <svg viewBox="0 0 64 245" preserveAspectRatio="none" className="h-full w-full">
-                <path d="M6 244C78 232 78 14 8 2" fill="none" stroke="#B8864C" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+        <div className="pr-8 text-center md:pr-11">
+          <div className="relative rounded-md border border-warm-stone/20 p-4 md:p-5">
+            <ol aria-label="How the three dimensions build on each other">
+              {["How you lead", "How the business is designed", "How the business runs"].map((step, i) => (
+                <li key={step}>
+                  {i > 0 && <span aria-hidden="true" className="block py-2.5 text-[18px] leading-none text-gold">↓</span>}
+                  <span className="flex min-h-[68px] items-center justify-center rounded border border-warm-stone/30 px-4 py-3 font-heading text-[19px] leading-[1.25] md:text-[22px]">{step}</span>
+                </li>
+              ))}
+            </ol>
+            {/* The way back: how the business runs feeds how you lead. */}
+            <span aria-hidden="true" className="absolute bottom-[50px] left-full top-[50px] w-8 rounded-r-[18px] border-[1.5px] border-l-0 border-bronze md:w-11">
+              <svg viewBox="0 0 12 12" className="absolute -left-px -top-[7px] h-3 w-3">
+                <path d="M11 1L2 6l9 5" fill="none" stroke="#B8864C" strokeWidth="1.5" />
               </svg>
-              <svg viewBox="0 0 12 12" className="absolute -top-[5px] left-[3px] h-3 w-3">
-                <path d="M11 1L2 5l7 6" fill="none" stroke="#B8864C" strokeWidth="1.5" />
-              </svg>
-            </li>
-          </ol>
-          <p className="mt-5 pr-12 text-center font-heading text-[17px] italic text-rosewood md:pr-16">Each strengthens the others.</p>
+            </span>
+          </div>
+          <span aria-hidden="true" className="block py-3 text-[18px] leading-none text-gold">↓</span>
+          <p className="text-balance rounded-md bg-ivory px-5 py-6 font-heading text-[20px] italic leading-[1.3] text-obsidian md:text-[22px]">
+            A business that carries more without you
+          </p>
+          <p className="mt-5 font-heading text-[18px] italic text-gold">Each strengthens the others.</p>
         </div>
       </Section>
 
-      {/* WHAT CHANGES */}
-      <Section className="bg-sand">
-        <div className="mb-12 max-w-[820px] lg:mb-16">
+      {/* WHAT CHANGES. A two-column comparison; on phones each pair stacks, before above after. */}
+      <Section>
+        <div className="mb-10 max-w-[760px] lg:mb-12">
           <Eyebrow>What changes</Eyebrow>
           <Heading>From capability you hold to capability your business holds</Heading>
         </div>
-        <table className="block w-full text-left md:table md:table-fixed md:border-collapse">
-          <thead className="sr-only md:not-sr-only md:table-header-group">
-            <tr>
-              <th scope="col" className="pb-5 pr-10 align-bottom text-[12px] font-semibold uppercase tracking-[0.16em] text-obsidian/65">
-                When capability is concentrated
-              </th>
-              <th scope="col" className="rounded-t-md bg-ivory px-10 pb-5 pt-8 text-[12px] font-semibold uppercase tracking-[0.16em] text-rosewood">
-                When capability is embedded
-              </th>
-            </tr>
-          </thead>
-          <tbody className="block space-y-4 md:table-row-group">
-            {changes.map(([before, after]) => (
-              <tr key={before} className="block overflow-hidden rounded-md max-md:bg-ivory md:table-row">
-                <td className="block px-6 pb-2 pt-6 text-[16px] leading-[1.6] text-obsidian/65 md:table-cell md:border-t md:border-rule md:px-0 md:py-6 md:pr-10 md:text-[17px]">
-                  {before}
-                  <span aria-hidden="true" className="mt-2 block text-[18px] leading-none text-bronze md:hidden">↓</span>
-                </td>
-                <td className="block px-6 pb-6 font-heading text-[20px] leading-[1.4] md:table-cell md:border-t md:border-warm-stone md:bg-ivory md:px-10 md:py-6 md:text-[22px]">
-                  {after}
-                </td>
+        <div className="md:overflow-hidden md:rounded-md md:border md:border-warm-stone">
+          <table className="block w-full text-left md:table md:table-fixed md:border-collapse">
+            <thead className="sr-only md:not-sr-only md:table-header-group">
+              <tr className="text-[12px] uppercase tracking-[0.14em]">
+                <th scope="col" className="bg-sand px-8 py-5 font-semibold text-obsidian/70">When capability is concentrated</th>
+                <th scope="col" className="bg-obsidian px-8 py-5 font-semibold text-gold">When capability is embedded</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        <p data-m="rise" className="mx-auto mt-14 max-w-[820px] text-balance text-center font-heading text-[22px] italic leading-[1.45] text-rosewood md:mt-[72px] md:text-[28px]">
+            </thead>
+            <tbody className="block space-y-4 md:table-row-group">
+              {changes.map(([before, after]) => (
+                <tr key={before} className="block overflow-hidden rounded-md max-md:border max-md:border-warm-stone md:table-row">
+                  <td className="block bg-[#FFFDF8] px-6 py-4 text-[16px] leading-[1.6] text-obsidian/70 md:table-cell md:border-t md:border-warm-stone md:px-8 md:py-5">
+                    {before}
+                  </td>
+                  <td className="block bg-[#14130F] px-6 py-4 text-[16px] leading-[1.6] text-ivory md:table-cell md:border-t md:border-warm-stone/15 md:px-8 md:py-5">
+                    {after}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p data-m="rise" className="mt-12 max-w-[820px] text-balance font-heading text-[24px] leading-[1.35] text-rosewood md:text-[30px] lg:mt-14">
           You remain the leader. More of what you take on becomes your choice.
         </p>
       </Section>
 
       {/* DESIGNED TO EVOLVE */}
-      <Section containerClassName="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+      <Section className="bg-sand" containerClassName="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div>
           <Heading className="mb-7">Your business will change. Your development can evolve with it.</Heading>
           <div className={`${body} space-y-5 text-pretty text-obsidian/75`}>

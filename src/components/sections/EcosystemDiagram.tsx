@@ -4,22 +4,24 @@ const point = (cx: number, cy: number, r: number, deg: number) => {
 };
 
 // Nine connected elements, each joined to its neighbours and across the circle.
-const NINE = Array.from({ length: 9 }, (_, i) => point(100, 100, 74, i * 40));
+const NINE = Array.from({ length: 9 }, (_, i) => point(80, 80, 72, i * 40));
 // Three parts holding one another up, with nobody needed at the centre.
-const THREE = [0, 120, 240].map((d) => point(100, 108, 42, d));
+const THREE = [0, 120, 240].map((d) => point(80, 88, 39, d));
+
+const motifClass = "h-[88px] w-[88px] shrink-0 md:h-[112px] md:w-[112px]";
 
 function TelMotif() {
   return (
-    <svg viewBox="0 0 200 200" aria-hidden="true" className="h-[150px] w-[150px] md:h-[180px] md:w-[180px]">
-      <g fill="none" stroke="#E3C08F">
-        <circle cx="100" cy="100" r="74" strokeWidth="1" opacity="0.55" />
+    <svg viewBox="0 0 160 160" aria-hidden="true" className={motifClass}>
+      <g fill="none" stroke="#B8864C">
+        <circle cx="80" cy="80" r="72" strokeWidth="1.4" opacity="0.7" />
         {NINE.map(([x, y], i) => {
           const [x2, y2] = NINE[(i + 3) % 9];
-          return <line key={i} x1={x} y1={y} x2={x2} y2={y2} strokeWidth="0.8" opacity="0.35" />;
+          return <line key={i} x1={x} y1={y} x2={x2} y2={y2} strokeWidth="1.1" opacity="0.45" />;
         })}
       </g>
       {NINE.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="5" fill="#B8864C" />
+        <circle key={i} cx={x} cy={y} r="6" fill="#B8864C" />
       ))}
     </svg>
   );
@@ -27,47 +29,49 @@ function TelMotif() {
 
 function BusinessMotif() {
   return (
-    <svg viewBox="0 0 200 200" aria-hidden="true" className="h-[150px] w-[150px] md:h-[180px] md:w-[180px]">
-      <g fill="none" stroke="#B8864C" strokeWidth="1.6">
+    <svg viewBox="0 0 160 160" aria-hidden="true" className={motifClass}>
+      <g fill="#E3C08F" fillOpacity="0.08" stroke="#E3C08F" strokeWidth="1.8">
         {THREE.map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r="46" fill="#B8864C" fillOpacity="0.07" />
+          <circle key={i} cx={x} cy={y} r="43" />
         ))}
       </g>
       {THREE.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="5" fill="#7B4444" />
+        <circle key={i} cx={x} cy={y} r="6" fill="#C98C8C" />
       ))}
     </svg>
   );
 }
 
-const panels = {
-  tel: {
+const panels = [
+  {
+    Motif: TelMotif,
     eyebrow: "Designed by TEL",
     title: "The Elevated Leader Ecosystem",
     items: ["Nine connected elements", "Structured development", "Practical application"],
+    tone: { box: "border-warm-stone bg-[#FFFDF8]", eyebrow: "text-rosewood", item: "border-rosewood/20 text-obsidian/80" },
   },
-  you: {
+  {
+    Motif: BusinessMotif,
     eyebrow: "Built by you",
     title: "Your business ecosystem",
     items: ["A more capable leader", "A deliberately designed business", "A more autonomous organisation"],
+    tone: { box: "border-obsidian bg-obsidian text-ivory", eyebrow: "text-gold", item: "border-warm-stone/20 text-warm-stone" },
   },
-};
+];
 
-function Panel({ side }: { side: "tel" | "you" }) {
-  const p = panels[side];
-  const dark = side === "tel";
+function Panel({ Motif, eyebrow, title, items, tone }: (typeof panels)[number]) {
   return (
-    <div
-      className={`flex flex-col items-center rounded-md px-7 py-10 text-center md:px-10 md:py-12 ${
-        dark ? "bg-[radial-gradient(ellipse_at_50%_30%,#323847_0%,#161D29_80%)] text-ivory" : "bg-ivory text-obsidian"
-      }`}
-    >
-      {dark ? <TelMotif /> : <BusinessMotif />}
-      <p className={`mt-7 text-[12px] font-semibold uppercase tracking-[0.16em] ${dark ? "text-gold" : "text-rosewood"}`}>{p.eyebrow}</p>
-      <h3 className="mb-6 mt-2.5 font-heading text-[24px] font-normal leading-[1.25] md:text-[27px]">{p.title}</h3>
-      <ul className="w-full max-w-[320px]">
-        {p.items.map((item) => (
-          <li key={item} className={`border-t py-3.5 text-[15px] ${dark ? "border-warm-stone/25 text-sand" : "border-warm-stone text-obsidian/75"}`}>
+    <div className={`rounded-md border px-7 py-7 md:px-9 md:py-8 ${tone.box}`}>
+      <div className="mb-6 flex items-center justify-between gap-5">
+        <div>
+          <p className={`mb-3 text-[12px] font-semibold uppercase tracking-[0.16em] ${tone.eyebrow}`}>{eyebrow}</p>
+          <h3 className="text-balance font-heading text-[23px] font-normal leading-[1.25] md:text-[27px]">{title}</h3>
+        </div>
+        <Motif />
+      </div>
+      <ul>
+        {items.map((item) => (
+          <li key={item} className={`border-t py-3.5 text-[15px] last:pb-0 md:text-[16px] ${tone.item}`}>
             {item}
           </li>
         ))}
@@ -79,18 +83,20 @@ function Panel({ side }: { side: "tel" | "you" }) {
 /** What TEL has designed, and what the founder builds with it. */
 export function EcosystemDiagram() {
   return (
-    <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[1fr_170px_1fr] lg:gap-7">
-      <Panel side="tel" />
-      <div className="flex flex-col items-center justify-center gap-3 text-center">
-        <p className="max-w-[170px] font-heading text-[17px] italic leading-[1.35] text-rosewood">Capability development and transfer</p>
-        <svg viewBox="0 0 120 12" aria-hidden="true" className="hidden w-[120px] lg:block">
-          <path d="M0 6H118M112 1l6 5-6 5" fill="none" stroke="#B8864C" strokeWidth="1.4" />
+    <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1fr_170px_1fr] lg:gap-5">
+      <Panel {...panels[0]} />
+      <div className="flex flex-col items-center gap-3 text-center">
+        <svg viewBox="0 0 160 12" aria-hidden="true" className="hidden w-full lg:block">
+          <path d="M0 6H158M152 1l6 5-6 5" fill="none" stroke="#B8864C" strokeWidth="1.4" />
         </svg>
-        <svg viewBox="0 0 12 48" aria-hidden="true" className="h-12 lg:hidden">
-          <path d="M6 0V46M1 40l5 6 5-6" fill="none" stroke="#B8864C" strokeWidth="1.4" />
+        <p className="max-w-[170px] text-[12px] font-semibold uppercase leading-[1.55] tracking-[0.14em] text-rosewood">
+          Capability development and transfer
+        </p>
+        <svg viewBox="0 0 12 40" aria-hidden="true" className="h-10 lg:hidden">
+          <path d="M6 0V38M1 32l5 6 5-6" fill="none" stroke="#B8864C" strokeWidth="1.4" />
         </svg>
       </div>
-      <Panel side="you" />
+      <Panel {...panels[1]} />
     </div>
   );
 }
