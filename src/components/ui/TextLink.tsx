@@ -13,7 +13,7 @@ const tones = {
   bronze: "text-bronze border-bronze hover:text-warm-stone",
 };
 
-/** Underlined editorial link, e.g. "Explore the method →". */
+/** Underlined editorial link, e.g. "Explore the ecosystem →". */
 export function TextLink({ href, children, tone = "rosewood", className }: TextLinkProps) {
   return (
     <Link

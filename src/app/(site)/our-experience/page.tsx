@@ -397,9 +397,9 @@ export default function ExperiencePage() {
           ))}
         </div>
         <p className="mt-6 text-[13px] text-warm-stone/60">
-          The selling story is told on{" "}
-          <Link href="/method#structure" className="text-bronze hover:text-warm-stone">
-            The Method
+          The selling story is told in full on{" "}
+          <Link href="/ecosystem#selling-story" className="text-bronze hover:text-warm-stone">
+            How It Works
           </Link>
           . The other two follow.
         </p>

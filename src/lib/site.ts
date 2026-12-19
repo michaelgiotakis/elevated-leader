@@ -11,7 +11,7 @@ export interface NavItem {
 
 export const NAV_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "The Method", href: "/method" },
+  { label: "How It Works", href: "/ecosystem" },
   { label: "Our Experience", href: "/our-experience" },
   { label: "Working With TEL", href: "/working-with-tel" },
 ];

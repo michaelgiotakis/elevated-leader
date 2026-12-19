@@ -137,8 +137,8 @@ export default function HomePage() {
               <p className="mb-2 text-[13px] leading-[1.6] text-warm-stone/75 sm:order-last sm:mb-0 sm:basis-full">
                 Freedom By Design Diagnostic · 10 minutes · Complimentary · Results on screen
               </p>
-              <Button href="/method" variant="ghost">
-                Explore the method
+              <Button href="/ecosystem" variant="ghost">
+                Explore the ecosystem
               </Button>
             </div>
           </div>
@@ -330,8 +330,8 @@ export default function HomePage() {
               their involvement in the businesses they&apos;ve built. It works on three dimensions together.
             </p>
           </div>
-          <TextLink href="/method" className="self-start lg:self-auto">
-            Explore the method →
+          <TextLink href="/ecosystem" className="self-start lg:self-auto">
+            Explore the ecosystem →
           </TextLink>
         </div>
       </Section>

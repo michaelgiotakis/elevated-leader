@@ -5,8 +5,9 @@ import type { NextConfig } from "next";
 const mainSiteOnly = [{ type: "host" as const, value: "^(?!diagnostic\\.).*" }];
 
 const legacyRedirects: { source: string; destination: string }[] = [
-  { source: "/courses", destination: "/method" },
-  { source: "/courses/:path*", destination: "/method" },
+  { source: "/method", destination: "/ecosystem" },
+  { source: "/courses", destination: "/ecosystem" },
+  { source: "/courses/:path*", destination: "/ecosystem" },
   { source: "/flagship", destination: "/working-with-tel" },
   { source: "/checkout", destination: "/working-with-tel" },
   { source: "/faq", destination: "/working-with-tel" },
