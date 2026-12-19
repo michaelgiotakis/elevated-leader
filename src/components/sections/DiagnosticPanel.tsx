@@ -21,9 +21,12 @@ export function DiagnosticPanel({ title, note, className }: DiagnosticPanelProps
         <p className="mb-1.5 font-heading text-[22px] leading-[1.4] md:text-[26px]">{title}</p>
         {note && <p className="text-[14px] text-obsidian/60">{note}</p>}
       </div>
-      <Button href={CTA_LINKS.diagnostic} className="shrink-0">
-        Take the 10-minute Diagnostic →
-      </Button>
+      <div className="flex shrink-0 flex-col md:max-w-[300px]">
+        <Button href={CTA_LINKS.diagnostic}>See where my business leans on&nbsp;me&nbsp;→</Button>
+        <p className="mt-4 text-[13px] leading-[1.6] text-obsidian/65 md:text-center">
+          Freedom By Design Diagnostic · 10 minutes · Complimentary · Results on screen
+        </p>
+      </div>
     </div>
   );
 }

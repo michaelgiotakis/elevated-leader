@@ -286,7 +286,7 @@ export const COPY = {
     headline: "See where your business still leans on you most, and where it doesn't need to.",
     intro:
       "If everything still comes back to you, this shows you where, and why. Thirty-one questions about the last 90 days. Your results appear on screen straight away.",
-    button: "Begin your diagnostic",
+    button: "Begin my diagnostic",
     meta: "No more than 10 minutes · Complimentary · No preparation required · Your answers stay private",
     panelTitle: "What you'll see",
     panel:

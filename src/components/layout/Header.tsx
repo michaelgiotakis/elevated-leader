@@ -30,7 +30,7 @@ export function Header() {
               rel="noopener noreferrer"
               className="rounded bg-bronze px-[22px] py-[13px] text-[14px] font-semibold tracking-[0.04em] text-obsidian transition-colors duration-200 hover:bg-[#A07848]"
             >
-              Take the Diagnostic
+              The Diagnostic →
             </a>
           </nav>
 

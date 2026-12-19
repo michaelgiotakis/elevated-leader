@@ -525,11 +525,14 @@ export default function ExperiencePage() {
           Wondering what this could look like in your business?
         </p>
         <p className="mb-10 text-[17px] leading-[1.8] text-obsidian/70">
-          See where your business still leans on you most. Complimentary. No preparation required.
+          See where your business still leans on you most. No preparation required.
         </p>
         <Button href={CTA_LINKS.diagnostic} className="md:px-[34px] md:py-[19px]">
-          Take the 10-minute Diagnostic →
+          See where my business leans on&nbsp;me&nbsp;→
         </Button>
+        <p className="mt-4 text-[13px] leading-[1.6] text-obsidian/65">
+          Freedom By Design Diagnostic · 10 minutes · Complimentary · Results on screen
+        </p>
       </Section>
     </>
   );

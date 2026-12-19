@@ -72,7 +72,7 @@ const dimensions = [
 ];
 
 // Each lever gets its own band in its own world: midnight for Self, warm stone for
-// Structure, eucalyptus for Leverage. The light falls on the symbol's side.
+// Structure, obsidian for Leverage. The light falls on the symbol's side.
 const leverBand = {
   self: {
     bg: "bg-navy bg-[radial-gradient(ellipse_at_28%_50%,#323847_0%,#161D29_75%)]",
@@ -89,7 +89,7 @@ const leverBand = {
     text: "text-obsidian/70",
   },
   leverage: {
-    bg: "bg-eucalyptus-deep bg-[radial-gradient(ellipse_at_28%_50%,#4E7264_0%,#2C4339_80%)]",
+    bg: "bg-obsidian bg-[radial-gradient(ellipse_at_28%_50%,#1B1D21_0%,#060708_75%)]",
     kicker: "gold" as const,
     title: "text-ivory",
     matrix: "text-ivory/80",
@@ -133,14 +133,14 @@ export default function HomePage() {
               You&apos;ve held it all together this far. Now build a business that can hold more, so you get to choose what stays yours.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-[18px]">
-              <Button href={CTA_LINKS.diagnostic}>Take the 10-minute Diagnostic →</Button>
+              <Button href={CTA_LINKS.diagnostic}>See where my business leans on&nbsp;me&nbsp;→</Button>
+              <p className="mb-2 text-[13px] leading-[1.6] text-warm-stone/75 sm:order-last sm:mb-0 sm:basis-full">
+                Freedom By Design Diagnostic · 10 minutes · Complimentary · Results on screen
+              </p>
               <Button href="/method" variant="ghost">
                 Explore the method
               </Button>
             </div>
-            <p className="mt-7 text-[13px] text-warm-stone/75">
-              Complimentary · No preparation required · Personalised results on screen
-            </p>
           </div>
         </Container>
       </section>
@@ -265,7 +265,7 @@ export default function HomePage() {
         <DiagnosticPanel
           className="mt-16 lg:mt-[72px]"
           title="See where your business still leans on you most, and what it would take to put some of it down."
-          note="Complimentary. No preparation required."
+          note="No preparation required."
         />
       </Section>
 
@@ -395,12 +395,13 @@ export default function HomePage() {
           <p className="mb-5 font-heading text-[20px] italic md:text-[22px]">
             Wondering what this could look like in your business?
           </p>
-          <div className="flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-7">
-            <Button href={CTA_LINKS.diagnostic}>Take the 10-minute Diagnostic →</Button>
-            <TextLink href="/our-experience" tone="bronze" className="self-start sm:self-auto">
-              Read the case studies →
-            </TextLink>
-          </div>
+          <Button href={CTA_LINKS.diagnostic}>See where my business leans on&nbsp;me&nbsp;→</Button>
+          <p className="mt-4 text-[13px] leading-[1.6] text-warm-stone/75">
+            Freedom By Design Diagnostic · 10 minutes · Complimentary · Results on screen
+          </p>
+          <TextLink href="/our-experience" tone="bronze" className="mt-7 inline-block">
+            Read the case studies →
+          </TextLink>
         </div>
         <CaseStats
           stats={[
@@ -482,7 +483,7 @@ export default function HomePage() {
             See where your business still leans on you most, and what it would take to put some of it down.
           </p>
           <Button href={CTA_LINKS.diagnostic} className="md:px-[34px] md:py-[19px]">
-            Begin your Diagnostic →
+            Get my Freedom By Design results&nbsp;→
           </Button>
         </Container>
       </section>

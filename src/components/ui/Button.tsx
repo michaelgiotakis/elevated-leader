@@ -20,7 +20,7 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const base =
-  "inline-flex items-center justify-center text-center rounded px-7 py-4 md:px-[30px] md:py-[18px] font-sans text-[15px] leading-snug transition-colors duration-200";
+  "inline-flex items-center justify-center text-center rounded px-7 py-4 md:px-[30px] md:py-[18px] font-sans text-[15px] leading-snug text-balance transition-colors duration-200";
 
 /** Links starting with http open in a new tab; internal links use next/link. */
 export function Button({ href, variant = "primary", children, className }: ButtonProps) {

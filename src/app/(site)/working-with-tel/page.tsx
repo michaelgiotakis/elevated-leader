@@ -187,7 +187,7 @@ export default function WorkingPage() {
           </p>
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
             <Button href={CTA_LINKS.diagnostic} className="md:px-[34px] md:py-[19px]">
-              Begin your Diagnostic →
+              Get my Freedom By Design results&nbsp;→
             </Button>
             <span className="text-[14px] text-obsidian/60">{DIAGNOSTIC_HOST}</span>
           </div>

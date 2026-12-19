@@ -384,7 +384,7 @@ export default function MethodPage() {
           The Diagnostic helps you answer it in no more than 10 minutes.
         </p>
         <Button href={CTA_LINKS.diagnostic} className="md:px-[34px] md:py-[19px]">
-          Take the 10-minute Diagnostic →
+          Get my Freedom By Design results&nbsp;→
         </Button>
       </Section>
     </>

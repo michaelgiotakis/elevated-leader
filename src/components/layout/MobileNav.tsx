@@ -99,11 +99,8 @@ export function MobileNav() {
             onClick={() => setIsOpen(false)}
             className="block w-full rounded bg-bronze py-5 text-center text-[15px] font-semibold text-obsidian"
           >
-            Take the 10-minute Diagnostic →
+            The Diagnostic →
           </a>
-          <p className="mt-4 text-center text-[13px] text-warm-stone/70">
-            Complimentary · No preparation required
-          </p>
         </div>
       </div>
     </div>
